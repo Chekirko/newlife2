@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Image, { type ImageLoaderProps } from 'next/image'
 import { clsx } from 'clsx'
 import { ImageLightbox, type PhotoItem } from '@/components'
+import { useBatchFocus } from '../../components/useBatchFocus'
 
 // =========================================
 // PhotoGallery — bento mosaic of all ministry photos. Fixed-height cells +
@@ -34,6 +35,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
   const [active, setActive] = useState<number | null>(null)
 
   const shown = photos.slice(0, visible)
+  const { grid, focusNextBatch } = useBatchFocus(shown.length)
   const hasMore = visible < photos.length
 
   if (photos.length === 0) {
@@ -48,11 +50,11 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
 
   return (
     <>
-      <p className="mb-6 text-center text-sm text-gray-500" aria-live="polite">
+      <p className="mb-6 text-center text-sm text-gray-500" role="status" aria-atomic="true">
         Показано {shown.length} з {photos.length}
       </p>
 
-      <div className="grid grid-flow-row-dense grid-cols-2 gap-3 auto-rows-[160px] sm:auto-rows-[200px] lg:grid-cols-3 lg:auto-rows-[240px] lg:gap-4">
+      <div ref={grid} className="grid grid-flow-row-dense grid-cols-2 gap-3 auto-rows-[160px] sm:auto-rows-[200px] lg:grid-cols-3 lg:auto-rows-[240px] lg:gap-4">
         {shown.map((photo, idx) => (
           <button
             key={photo.id}
@@ -86,7 +88,10 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
         <div className="mt-12 flex justify-center">
           <button
             type="button"
-            onClick={() => setVisible((v) => v + PER_PAGE)}
+            onClick={(event) => {
+              if (event.detail === 0) focusNextBatch(event.currentTarget)
+              setVisible((v) => v + PER_PAGE)
+            }}
             className="bg-grad-readable inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold text-white shadow-sm transition-[background-position] duration-300"
           >
             <i className="fas fa-arrow-down" /> Завантажити ще
