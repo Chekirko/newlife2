@@ -148,6 +148,8 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(churchJsonLd) }}
       />
 
+      <h1 className="sr-only">{settings.name}</h1>
+
       {/* HERO SECTION - HeroSlider з Larexa (slides from Sanity homepage singleton) */}
       <HeroSlider
         slides={homepage.heroSlides}
