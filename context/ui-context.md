@@ -55,7 +55,8 @@ Bright `.bg-grad` remains for decoration. Ministry card captions use an **opaque
 - Global `:focus-visible` outline (2px `--color-primary-text`, 2px offset) is defined in the base layer; its white 2px halo is unlayered so utility shadows cannot hide it. Form fields retain the outline and an opaque dark green focus border; never re-add `outline:none`/`ring-0` without a visible replacement.
 - `prefers-reduced-motion: reduce` damps animations/transitions globally.
 - Skip-link (`Перейти до вмісту`) targets `<main id="main-content">` in `app/(front)/layout.tsx`.
-- Header nav: active item gets `aria-current="page"` (via `usePathname()`); the "Про нас" dropdown is a keyboard-operable disclosure (`aria-haspopup`/`aria-expanded`, opens on click+hover, closes on Escape/blur); mobile toggle has `aria-expanded`. Decorative `<i class="fa…">` icons are `aria-hidden="true"`.
+- Header nav: active item gets `aria-current="page"` (via `usePathname()`); the "Про нас" dropdown is a keyboard-operable disclosure (`aria-haspopup`/`aria-expanded`, opens on click+hover, closes on Escape/blur); mobile toggle has `aria-expanded`. The closed mobile menu is inert. Escape returns focus to the toggle. Moving focus outside the header closes the menu. Decorative `<i class="fa…">` icons are `aria-hidden="true"`.
+- Homepage FAQ uses grouped native `details` and `summary` with the first answer open initially. The “Як нас знайти” link targets `/contact#map` with clearance for the fixed header.
 - Section heroes (`PageHero` + news/events detail) render the background via `next/image` (`fill priority`), not CSS `background-image`.
 
 ## Typography

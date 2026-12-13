@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
@@ -43,6 +43,7 @@ const TOP_BAR_HEIGHT = 44
 export default function ChurchHeader({ settings }: { settings: SiteSettings }) {
   const [scrollY, setScrollY] = useState(0)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const mobileToggle = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
 
   const { phone, phoneDisplay, email, social } = settings
@@ -131,6 +132,17 @@ export default function ChurchHeader({ settings }: { settings: SiteSettings }) {
       {/* Main Header — always white, opaque */}
       <header 
         className="fixed left-0 right-0 z-[1000] bg-white"
+        onKeyDown={(event) => {
+          if (isMobileMenuOpen && event.key === 'Escape') {
+            setIsMobileMenuOpen(false)
+            mobileToggle.current?.focus()
+          }
+        }}
+        onBlur={(event) => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+            setIsMobileMenuOpen(false)
+          }
+        }}
         style={{ 
           top: isSticky ? 0 : TOP_BAR_HEIGHT,
           boxShadow: '0 2px 20px rgba(0,0,0,0.08)',
@@ -181,6 +193,7 @@ export default function ChurchHeader({ settings }: { settings: SiteSettings }) {
 
             {/* Mobile Toggle */}
             <button
+              ref={mobileToggle}
               type="button"
               className="lg:hidden p-2 z-50"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -216,9 +229,10 @@ export default function ChurchHeader({ settings }: { settings: SiteSettings }) {
         {/* Mobile Menu */}
         <div
           id="mobile-menu"
-          className="lg:hidden bg-white shadow-lg absolute top-full left-0 right-0 z-50 overflow-hidden"
+          inert={!isMobileMenuOpen}
+          className="lg:hidden bg-white shadow-lg absolute top-full left-0 right-0 z-50 overflow-y-auto"
           style={{
-            maxHeight: isMobileMenuOpen ? '500px' : '0',
+            maxHeight: isMobileMenuOpen ? `calc(100dvh - 100% - ${isSticky ? 0 : TOP_BAR_HEIGHT}px)` : '0',
             opacity: isMobileMenuOpen ? 1 : 0,
             transition: 'max-height 0.3s ease, opacity 0.3s ease'
           }}
