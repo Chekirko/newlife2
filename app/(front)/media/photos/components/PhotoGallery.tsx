@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
+import Image, { type ImageLoaderProps } from 'next/image'
 import { clsx } from 'clsx'
 import { ImageLightbox, type PhotoItem } from '@/components'
 
@@ -17,6 +17,13 @@ import { ImageLightbox, type PhotoItem } from '@/components'
 export type { PhotoItem } from '@/components'
 
 const PER_PAGE = 12
+
+// Next builds the responsive srcset, Sanity resizes each candidate once.
+function thumbnailLoader({ src, width }: ImageLoaderProps) {
+  const url = new URL(src)
+  url.searchParams.set('w', String(width))
+  return url.href
+}
 
 interface PhotoGalleryProps {
   photos: PhotoItem[]
@@ -60,10 +67,12 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
           >
             <Image
               src={photo.thumbUrl}
-              unoptimized
+              loader={thumbnailLoader}
               alt={photo.alt}
               fill
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
+              sizes={idx % 6 === 0
+                ? '(min-width: 1280px) 774px, (min-width: 1024px) 63vw, 50vw'
+                : '(min-width: 1280px) 379px, (min-width: 1024px) 31vw, 50vw'}
               placeholder={photo.lqip ? 'blur' : 'empty'}
               blurDataURL={photo.lqip}
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

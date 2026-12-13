@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types'
 import { PageHero } from '@/components'
 import { client } from '@/sanity/lib/client'
-import { originalImageUrl } from '@/sanity/lib/image'
+import { originalImageUrl, urlFor } from '@/sanity/lib/image'
 import { getPageHeroes } from '@/lib/page-heroes'
 import { MINISTRY_GALLERIES_QUERY } from './queries'
 import { PhotoGallery, type PhotoItem } from './components/PhotoGallery'
@@ -38,7 +38,7 @@ export default async function PhotosPage() {
   const photos: PhotoItem[] = data.flatMap((group) =>
     (group.gallery ?? []).filter((img) => img.asset?._ref).map((img, i) => ({
       id: img._key ?? `${group.ministry}-${i}`,
-      thumbUrl: originalImageUrl(img as SanityImageSource),
+      thumbUrl: urlFor(img as SanityImageSource).ignoreImageParams().fit('max').auto('format').quality(80).url(),
       fullUrl: originalImageUrl(img as SanityImageSource),
       lqip: img.lqip ?? undefined,
       alt: group.ministry ? `Фото — ${group.ministry}` : 'Фото служіння',
