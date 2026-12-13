@@ -1,10 +1,5 @@
 // =========================================
-// FAQ_FALLBACK — typed default homepage FAQ items.
-//
-// Pure data, no runtime dependencies (the FAQItem import is type-only and
-// erased at build time). Importable from BOTH the Sanity-aware `lib/homepage.ts`
-// (fallback when the CMS array is empty) and the standalone `scripts/seed-faq.ts`
-// node script. Also the canonical SHAPE.
+// Initial FAQ items for scripts/seed-faq.ts only.
 // =========================================
 
 import type { FAQItem } from '../app/(front)/components/FAQSplit'

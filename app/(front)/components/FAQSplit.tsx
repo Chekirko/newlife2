@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import React from 'react'
+import { jsonLdHtml } from '@/lib/utils'
 
 // =========================================
 // FAQ ITEM INTERFACE
@@ -35,8 +37,24 @@ export const FAQSplit = ({
   contactButtonHref,
   className,
 }: FAQSplitProps) => {
+  if (!items.length) return null
+
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  }
+
   return (
     <section className={className}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd) }}
+      />
       <div className="container-larexa">
         <div className="flex flex-wrap -mx-4">
           {/* FAQ side */}
