@@ -26,8 +26,8 @@ All components must use CSS custom property tokens from `globals.css` — no har
 | Surface / section | `--color-gray-100`   | `#f7f8f9` |
 | Border            | `--border-color`     | `rgba(0,0,0,0.1)` |
 | Text primary      | `--color-gray-800`   | `#343a40` |
-| Text body         | `--color-gray-600`   | `#6b7177` (AA ≥4.5:1 on white) |
-| Text muted        | `--color-gray-500`   | `#6f757a` (AA ≥4.5:1 on white) |
+| Text body         | `--color-gray-600`   | `#6b7177` (AA on white and 4.64:1 on gray-100, used for testimonial positions and news tags) |
+| Text muted        | `--color-gray-500`   | `#6f757a` (AA on white, only 4.39:1 on gray-100) |
 | Success           | `--color-success`    | `#28a745` |
 | Danger            | `--color-danger`     | `#dc3545` |
 | Warning           | `--color-warning`    | `#ffc107` |

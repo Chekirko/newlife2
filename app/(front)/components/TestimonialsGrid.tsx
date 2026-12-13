@@ -89,7 +89,7 @@ export const TestimonialsGrid = ({
                   <div>
                     <h6 className="m-0 font-bold">{testimonial.name}</h6>
                     {testimonial.position && (
-                      <small className="text-gray-500">{testimonial.position}</small>
+                      <small className="text-gray-600">{testimonial.position}</small>
                     )}
                   </div>
                 </div>

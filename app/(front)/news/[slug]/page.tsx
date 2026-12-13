@@ -206,7 +206,7 @@ export default async function NewsDetailPage({
                 news.categories.map((cat) => (
                   <span
                     key={cat}
-                    className="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded"
+                    className="text-xs text-gray-600 bg-gray-100 px-2.5 py-1 rounded"
                   >
                     {cat}
                   </span>
