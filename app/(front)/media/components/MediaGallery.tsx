@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useTransition } from 'react'
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import { clsx } from 'clsx'
 import { MediaCard, type MediaCardItem } from './MediaCard'
 import { Lightbox } from './Lightbox'
@@ -45,6 +45,7 @@ export function MediaGallery({
   q: initialQ,
 }: MediaGalleryProps) {
   const [isPending, startTransition] = useTransition()
+  const filterVersion = useRef(0)
 
   // Committed filter state (drives the server action + the shallow URL).
   const [category, setCategory] = useState(initialCategory)
@@ -57,26 +58,29 @@ export function MediaGallery({
   const [active, setActive] = useState<MediaCardItem | null>(null)
 
   // Apply a new filter: update state, sync the URL shallowly, fetch the first page.
-  const applyFilter = (next: { category: string; speaker: string; q: string }) => {
+  const applyFilter = useCallback((next: { category: string; speaker: string; q: string }) => {
+    const version = ++filterVersion.current
     setCategory(next.category)
     setSpeaker(next.speaker)
     setQ(next.q)
-    window.history.replaceState(null, '', buildUrl(next))
     startTransition(async () => {
       const res = await searchMedia(next)
+      if (version !== filterVersion.current) return
+      // Replacing history during an in-flight action can interrupt Next's action queue.
+      window.history.replaceState(null, '', buildUrl(next))
       setCards(res.cards)
       setTotal(res.total)
     })
-  }
+  }, [startTransition])
 
-  // Debounce the search box into a committed query.
+  // A tab or speaker change commits the current text and cancels the pending search.
   useEffect(() => {
     if (search === q) return
     const t = setTimeout(() => {
       applyFilter({ category, speaker, q: search })
     }, 350)
     return () => clearTimeout(t)
-  }, [search]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [search, q, category, speaker, applyFilter])
 
   const onCategory = (value: string) => {
     // Speaker filter only applies to sermons — drop it when leaving that tab.
@@ -85,8 +89,10 @@ export function MediaGallery({
   const onSpeaker = (value: string) => applyFilter({ category, speaker: value, q: search })
 
   const loadMore = () => {
+    const version = filterVersion.current
     startTransition(async () => {
       const more = await loadMoreMedia({ category, speaker, q, start: cards.length })
+      if (version !== filterVersion.current) return
       setCards((prev) => [...prev, ...more])
     })
   }
