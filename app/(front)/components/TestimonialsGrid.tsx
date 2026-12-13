@@ -1,6 +1,7 @@
 'use client'
 
 import { clsx } from 'clsx'
+import React from 'react'
 import Image, { StaticImageData } from 'next/image'
 
 // =========================================
@@ -36,6 +37,8 @@ export const TestimonialsGrid = ({
   columns = 3,
   className,
 }: TestimonialsGridProps) => {
+  if (!testimonials.length) return null
+
   const columnClasses = {
     2: 'md:w-1/2',
     3: 'md:w-1/2 lg:w-1/3',

@@ -60,14 +60,16 @@ export async function getHomepage(): Promise<{
     }))
 
   const cmsTestimonials = (data?.testimonials ?? [])
-    .filter((t) => t.quote && t.name)
+    .filter((t) => t?.quote?.trim() && t.name?.trim())
+    // The original demo quotes were also seeded into Sanity.
+    .filter((t) => !TESTIMONIALS_FALLBACK.some(example => example.quote === t.quote?.trim()))
     .map((t, i): TestimonialData => ({
       id: String(i),
       quote: t.quote!,
       name: t.name!,
       position: opt(t.position),
       rating: typeof t.rating === 'number' ? t.rating : undefined,
-      avatar: t.avatar ? urlFor(t.avatar).width(100).height(100).url() : undefined,
+      avatar: t.avatar?.asset?._ref ? urlFor(t.avatar).width(100).height(100).url() : undefined,
     }))
 
   const cmsFaq = (data?.faq ?? [])
@@ -91,7 +93,7 @@ export async function getHomepage(): Promise<{
 
   return {
     heroSlides: cmsSlides.length > 0 ? cmsSlides : HERO_SLIDES_FALLBACK,
-    testimonials: cmsTestimonials.length > 0 ? cmsTestimonials : TESTIMONIALS_FALLBACK,
+    testimonials: cmsTestimonials,
     faq: cmsFaq.length > 0 ? cmsFaq : FAQ_FALLBACK,
     whatYouFind: cmsWhatYouFind.length > 0 ? cmsWhatYouFind : WHAT_YOU_FIND_FALLBACK,
     // Manually-picked "Актуальне слово" (a weak ref → may be null if unset/deleted).

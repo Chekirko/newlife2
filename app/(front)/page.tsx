@@ -251,13 +251,15 @@ export default async function HomePage() {
       )}
 
       {/* TESTIMONIALS - TestimonialsGrid з Larexa */}
-      <TestimonialsGrid
-        preTitle="Свідчення"
-        title="Що кажуть наші члени"
-        testimonials={homepage.testimonials}
-        columns={2}
-        className="py-16 lg:py-24 bg-gray-100"
-      />
+      {homepage.testimonials.length > 0 && (
+        <TestimonialsGrid
+          preTitle="Свідчення"
+          title="Що кажуть наші члени"
+          testimonials={homepage.testimonials}
+          columns={2}
+          className="py-16 lg:py-24 bg-gray-100"
+        />
+      )}
 
       {/* FAQ - FAQSplit з Larexa */}
       <FAQSplit
