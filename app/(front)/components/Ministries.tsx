@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import React from 'react'
 import { clsx } from 'clsx'
 
 // =========================================
@@ -10,7 +11,7 @@ export interface MinistryItem {
   icon: string
   title: string
   description: string
-  image: string
+  image?: string
   link?: string
   linkText?: string
 }
@@ -32,6 +33,8 @@ export const Ministries = ({
   columns = 3,
   className,
 }: MinistriesProps) => {
+  if (!items.length) return null
+
   const columnClasses = {
     2: 'sm:w-1/2',
     3: 'sm:w-1/2 lg:w-1/3',
@@ -66,23 +69,22 @@ export const Ministries = ({
           {items.map((item, idx) => (
             <div key={idx} className={clsx('w-full px-3 lg:px-4 mb-6 lg:mb-8', columnClasses[columns])}>
               <div className="group relative h-full bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
-                {/* Icon - slides in from left on hover */}
-                <div className="absolute top-4 -left-14 group-hover:left-4 z-10 transition-all duration-300 ease-out">
-                  <div className="w-12 h-12 rounded-full bg-grad flex items-center justify-center shadow-lg">
-                    <i className={clsx(item.icon, 'text-white text-lg')} />
+                {item.image && (
+                  <div className="relative h-48 overflow-hidden">
+                    {item.icon && (
+                      <div aria-hidden="true" className="absolute top-4 -left-14 group-hover:left-4 z-10 transition-all duration-300 ease-out">
+                        <div className="w-12 h-12 rounded-full bg-grad flex items-center justify-center shadow-lg">
+                          <i className={clsx(item.icon, 'text-white text-lg')} />
+                        </div>
+                      </div>
+                    )}
+                    <div
+                      className="absolute inset-0 bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-110"
+                      style={{ backgroundImage: `url(${item.image})` }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-br from-[var(--gradient-start)]/30 to-[var(--gradient-end)]/30 transition-opacity duration-300 group-hover:opacity-0" />
                   </div>
-                </div>
-
-                {/* Image container */}
-                <div className="relative h-48 overflow-hidden">
-                  {/* Image with zoom effect */}
-                  <div 
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-110"
-                    style={{ backgroundImage: `url(${item.image})` }}
-                  />
-                  {/* Green overlay - fades out on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-[var(--gradient-start)]/30 to-[var(--gradient-end)]/30 transition-opacity duration-300 group-hover:opacity-0" />
-                </div>
+                )}
 
                 {/* Content */}
                 <div className="p-5 lg:p-6">

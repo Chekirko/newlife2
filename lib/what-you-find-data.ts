@@ -1,15 +1,10 @@
 // =========================================
-// WHAT_YOU_FIND_FALLBACK — typed default "Що ви знайдете" cards.
-//
-// Pure data, no runtime dependencies (the MinistryItem import is type-only and
-// erased at build time). Importable from BOTH the Sanity-aware `lib/homepage.ts`
-// (fallback when the CMS array is empty) and the standalone
-// `scripts/seed-homepage-sections.ts` node script. Also the canonical SHAPE.
+// Initial cards for scripts/seed-homepage-sections.ts only.
 // =========================================
 
 import type { MinistryItem } from '../app/(front)/components/Ministries'
 
-export const WHAT_YOU_FIND_FALLBACK: MinistryItem[] = [
+export const WHAT_YOU_FIND_FALLBACK = [
   {
     icon: 'fas fa-book-bible',
     title: 'Проповідь Слова Божого',
@@ -51,4 +46,4 @@ export const WHAT_YOU_FIND_FALLBACK: MinistryItem[] = [
     description: 'Місце, де вас приймуть такими, якими ви є, без осуду. Божа любов для кожного.',
     image: '/images/action6.jpg',
   },
-]
+] satisfies MinistryItem[]

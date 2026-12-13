@@ -21,7 +21,6 @@ import type { FAQItem } from '@/app/(front)/components/FAQSplit'
 import type { MinistryItem } from '@/app/(front)/components/Ministries'
 import { HERO_SLIDES_FALLBACK } from '@/lib/hero-slides-data'
 import { TESTIMONIALS_FALLBACK } from '@/lib/testimonials-data'
-import { WHAT_YOU_FIND_FALLBACK } from '@/lib/what-you-find-data'
 
 export { HERO_SLIDES_FALLBACK }
 
@@ -80,21 +79,21 @@ export async function getHomepage(): Promise<{
     }))
 
   const cmsWhatYouFind = (data?.whatYouFind ?? [])
-    .filter((w) => w.title && w.description)
+    .filter((w) => w?.title?.trim() && w.description?.trim())
     .map((w): MinistryItem => ({
       icon: w.icon ?? '',
       title: w.title!,
       description: w.description!,
-      image: w.image
+      image: w.image?.asset?._ref
         ? urlFor(w.image).width(600).height(400).url()
-        : '/images/placeholder.jpg',
+        : undefined,
     }))
 
   return {
     heroSlides: cmsSlides.length > 0 ? cmsSlides : HERO_SLIDES_FALLBACK,
     testimonials: cmsTestimonials,
     faq: cmsFaq,
-    whatYouFind: cmsWhatYouFind.length > 0 ? cmsWhatYouFind : WHAT_YOU_FIND_FALLBACK,
+    whatYouFind: cmsWhatYouFind,
     // Manually-picked "Актуальне слово" (a weak ref → may be null if unset/deleted).
     featuredSermon: (data?.featuredSermon as RawMediaItem | null) ?? null,
   }
