@@ -44,7 +44,7 @@ export function toMediaCard(m: RawMediaItem): MediaCardItem {
   const thumbnailUrl = m.image
     ? urlFor(m.image).width(800).height(450).url()
     : youtubeId
-      ? getYouTubeThumbnail(youtubeId, 'max')
+      ? getYouTubeThumbnail(youtubeId, 'hq')
       : '/images/placeholder.jpg'
   return {
     _id: m._id,
