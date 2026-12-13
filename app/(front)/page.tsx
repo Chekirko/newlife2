@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import {
-  HeroSlider,
   HeroGradientImage,
   NewsSlider,
   LiveBanner,
@@ -9,6 +8,7 @@ import dynamic from 'next/dynamic'
 const TestimonialsGrid = dynamic(() => import('./components/TestimonialsGrid').then(m => m.TestimonialsGrid))
 const FAQSplit = dynamic(() => import('./components/FAQSplit').then(m => m.FAQSplit))
 const ActionBoxFullWidth = dynamic(() => import('./components/ActionBoxFullWidth').then(m => m.ActionBoxFullWidth))
+import { HomeHero } from './components/HomeHero'
 import { PastorGreeting } from './components/PastorGreeting'
 import { OurVision } from './components/OurVision'
 import { Ministries } from './components/Ministries'
@@ -148,17 +148,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(churchJsonLd) }}
       />
 
-      <h1 className="sr-only">{settings.name}</h1>
-
-      {/* HERO SECTION - HeroSlider з Larexa (slides from Sanity homepage singleton) */}
-      <HeroSlider
-        slides={homepage.heroSlides}
-        height="h-[500px] lg:h-[750px]"
-        autoplay={true}
-        autoplaySpeed={6000}
-        showArrows={true}
-        showDots={true}
-      />
+      <HomeHero hero={homepage.hero} />
 
       {/* LIVE BANNER — directly under the hero, only while the channel is live */}
       {liveVideoId && settings.liveStream && (

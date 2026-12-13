@@ -11,10 +11,7 @@ export { PhotoViewer } from './ui/PhotoViewer'
 
 // Section Components - Hero (only used variants)
 export {
-  HeroSlider,
   HeroGradientImage,
-  type HeroSliderProps,
-  type HeroSlide,
   type HeroGradientImageProps,
 } from './sections/Hero'
 

@@ -15,7 +15,7 @@
 ## Core User Flow
 
 1. Відвідувач потрапляє на головну сторінку
-2. Бачить hero-слайдер, найближчі події, привітання пастора
+2. Бачить статичний Hero, найближчі події, привітання пастора
 3. Ознайомлюється зі служіннями, розкладом, новинами
 4. Переходить на сторінку конкретного служіння або новини
 5. Знаходить контактну інформацію / розклад богослужінь
@@ -27,7 +27,7 @@
 - У галереї новини можна як завантажити кілька нових файлів, так і позначити кілька вже наявних у Studio фотографій через `Select — вибрати фото зі Studio` та додати добірку одним натисканням. Доступні пошук, прев’ю, дозавантаження списку; загальний максимум — 10 додаткових фото. Controls мають помітні hover/focus стани. Штатне перепідключення Sanity після idle timeout не перекриває локальну Studio dev-вікном помилки; live sync продовжує перепідключатися.
 
 ### Головна сторінка
-- Hero-слайдер з CTA-кнопками
+- Статичний Hero з переходами до карти й розділу «Про нас»
 - Slider подій (дані з Sanity)
 - Секція «Хто ми» (OurVision)
 - Привітання пастора
@@ -90,7 +90,7 @@
 ### In Scope
 - Публічний фронтенд (SSG/SSR)
 - Sanity Studio (вбудований на /studio) — з медіа-бібліотекою (`sanity-plugin-media`): вкладка «Media» + у кожному полі фото діалог «Select» із прев'юшками, прокруткою, пошуком і сортуванням за датою/розміром/назвою
-- CMS-моделі: siteSettings (singleton — контакти/розклад/соцмережі/SEO), homepage (singleton — hero-слайдер/testimonials/FAQ/stats), pageHeroes (singleton — hero-фони сторінок), aboutPage (singleton — увесь контент /about), ministry, news, event (події + оголошення: type/startDate/activeUntil/location/body), teamMember
+- CMS-моделі: siteSettings (singleton — контакти/розклад/соцмережі/SEO), homepage (singleton — hero/testimonials/FAQ/stats), pageHeroes (singleton — hero-фони сторінок), aboutPage (singleton — увесь контент /about), ministry, news, event (події + оголошення: type/startDate/activeUntil/location/body), teamMember
 - SEO-метадані для кожної сторінки
 - Адаптивний дизайн (mobile → desktop)
 - Автоматична генерація типів (Sanity TypeGen)

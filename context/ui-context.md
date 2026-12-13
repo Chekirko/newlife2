@@ -106,6 +106,10 @@ Bright `.bg-grad` remains for decoration. Ministry card captions use an **opaque
 </div>
 ```
 
+### Головна · HomeHero
+
+Статичний серверний блок з одним видимим H1, фото громади й двома посиланнями на `/contact#map` та `/about`. У Studio відкрийте «Головна сторінка» → «Перший екран». Фото, точка фокуса, тексти та підписи обох кнопок редагуються у `hero`. Маршрути задано в компоненті. Для екранів до 767 px використовується кадр 4:5, для ширших — 16:9. `getImageProps` формує адаптивні варіанти напряму через Sanity CDN з якістю 90.
+
 ### Frosted Glass Hero (PageHero component)
 Used on: History, Ministry Detail pages
 ```

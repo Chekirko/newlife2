@@ -63,25 +63,15 @@ export const PAGE_HEROES_QUERY = defineQuery(`
   }
 `)
 
-/** Homepage singleton (editable homepage content; hero slider for now)
- *  Used on: homepage. Read through `getHomepage()` in `lib/homepage.ts`,
- *  which falls back to `lib/homepage.ts` defaults when the array is empty.
- */
+/** Editable homepage singleton. */
 export const HOMEPAGE_QUERY = defineQuery(`
   *[_type == "homepage"][0]{
     featuredSermon->{
       _id, title, category, youtubeUrl, scripture, description, date, image, speaker, tags
     },
-    heroSlides[]{
-      preTitle,
-      title,
-      subtitle,
-      buttonText,
-      buttonHref,
-      secondaryButtonText,
-      secondaryButtonHref,
-      align,
-      image
+    hero{
+      preTitle, title, subtitle, buttonText, secondaryButtonText,
+      "image": select(defined(image.asset->_id) => image)
     },
     testimonials[]{
       quote,
