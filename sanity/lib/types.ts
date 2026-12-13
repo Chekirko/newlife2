@@ -28,12 +28,12 @@ export interface SanityGalleryImage {
 export interface SanityMinistry extends SanityMinistryCard {
   imageDimensions?: { width: number; height: number } | null
   fullDescription: PortableTextBlock[] | null
-  leaders: {
+  leaders: Array<{
     _id: string
     name: string
     slug: string
     photo: SanityImageSource
-  }[] | null
+  } | null> | null
   gallery: SanityGalleryImage[] | null
   bibleQuoteText: string | null
   bibleQuoteReference: string | null

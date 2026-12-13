@@ -60,7 +60,9 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
 
   if (!ministry) notFound()
 
-  const leaders = ministry.leaders ?? []
+  const leaders = (ministry.leaders ?? [])
+    .filter((leader) => leader != null)
+    .filter((leader) => leader.name?.trim() && leader.slug?.trim())
 
   // Transform news for NewsSlider
   const newsData = newsRaw.map((n) => ({
