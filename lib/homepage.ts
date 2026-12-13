@@ -21,8 +21,6 @@ import type { FAQItem } from '@/app/(front)/components/FAQSplit'
 import type { MinistryItem } from '@/app/(front)/components/Ministries'
 import { HERO_SLIDES_FALLBACK } from '@/lib/hero-slides-data'
 import { TESTIMONIALS_FALLBACK } from '@/lib/testimonials-data'
-import { FAQ_FALLBACK } from '@/lib/faq-data'
-import { WHAT_YOU_FIND_FALLBACK } from '@/lib/what-you-find-data'
 
 export { HERO_SLIDES_FALLBACK }
 
@@ -60,18 +58,20 @@ export async function getHomepage(): Promise<{
     }))
 
   const cmsTestimonials = (data?.testimonials ?? [])
-    .filter((t) => t.quote && t.name)
+    .filter((t) => t?.quote?.trim() && t.name?.trim())
+    // The original demo quotes were also seeded into Sanity.
+    .filter((t) => !TESTIMONIALS_FALLBACK.some(example => example.quote === t.quote?.trim()))
     .map((t, i): TestimonialData => ({
       id: String(i),
       quote: t.quote!,
       name: t.name!,
       position: opt(t.position),
       rating: typeof t.rating === 'number' ? t.rating : undefined,
-      avatar: t.avatar ? urlFor(t.avatar).width(100).height(100).url() : undefined,
+      avatar: t.avatar?.asset?._ref ? urlFor(t.avatar).width(100).height(100).url() : undefined,
     }))
 
   const cmsFaq = (data?.faq ?? [])
-    .filter((f) => f.question && f.answer)
+    .filter((f) => f?.question?.trim() && f.answer?.trim())
     .map((f, i): FAQItem => ({
       id: String(i),
       question: f.question!,
@@ -79,21 +79,21 @@ export async function getHomepage(): Promise<{
     }))
 
   const cmsWhatYouFind = (data?.whatYouFind ?? [])
-    .filter((w) => w.title && w.description)
+    .filter((w) => w?.title?.trim() && w.description?.trim())
     .map((w): MinistryItem => ({
       icon: w.icon ?? '',
       title: w.title!,
       description: w.description!,
-      image: w.image
+      image: w.image?.asset?._ref
         ? urlFor(w.image).width(600).height(400).url()
-        : '/images/placeholder.jpg',
+        : undefined,
     }))
 
   return {
     heroSlides: cmsSlides.length > 0 ? cmsSlides : HERO_SLIDES_FALLBACK,
-    testimonials: cmsTestimonials.length > 0 ? cmsTestimonials : TESTIMONIALS_FALLBACK,
-    faq: cmsFaq.length > 0 ? cmsFaq : FAQ_FALLBACK,
-    whatYouFind: cmsWhatYouFind.length > 0 ? cmsWhatYouFind : WHAT_YOU_FIND_FALLBACK,
+    testimonials: cmsTestimonials,
+    faq: cmsFaq,
+    whatYouFind: cmsWhatYouFind,
     // Manually-picked "Актуальне слово" (a weak ref → may be null if unset/deleted).
     featuredSermon: (data?.featuredSermon as RawMediaItem | null) ?? null,
   }

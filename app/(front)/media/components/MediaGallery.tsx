@@ -1,14 +1,15 @@
 'use client'
 
-import { useEffect, useState, useTransition } from 'react'
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import { clsx } from 'clsx'
 import { MediaCard, type MediaCardItem } from './MediaCard'
 import { Lightbox } from './Lightbox'
 import { loadMoreMedia, searchMedia } from '../actions'
+import { useBatchFocus } from './useBatchFocus'
 
 // =========================================
 // MediaGallery — media library with SERVER-side search/filter that updates only
-// the grid (no full-page navigation). Tab / speaker / search changes call the
+// the grid (no full-page navigation). Category / speaker / search changes call the
 // searchMedia server action inside a transition; the grid dims while loading and
 // the result set swaps in place (no remount, so no flicker/stale frame). The URL
 // is synced shallowly (history.replaceState) so links stay shareable. The first
@@ -16,7 +17,7 @@ import { loadMoreMedia, searchMedia } from '../actions'
 // appends the next batch via loadMoreMedia. Clicking a card opens the Lightbox.
 // =========================================
 
-const TABS = [
+const CATEGORIES = [
   { value: '', label: 'Всі' },
   { value: 'трансляція', label: 'Трансляції' },
   { value: 'проповідь', label: 'Проповіді' },
@@ -45,6 +46,8 @@ export function MediaGallery({
   q: initialQ,
 }: MediaGalleryProps) {
   const [isPending, startTransition] = useTransition()
+  const filterVersion = useRef(0)
+  const selectedCategory = useRef<HTMLButtonElement>(null)
 
   // Committed filter state (drives the server action + the shallow URL).
   const [category, setCategory] = useState(initialCategory)
@@ -53,45 +56,64 @@ export function MediaGallery({
   const [search, setSearch] = useState(initialQ) // search-box value (debounced into q)
 
   const [cards, setCards] = useState(initialCards)
+  const { grid, focusNextBatch } = useBatchFocus(cards.length)
+  const [failure, setFailure] = useState<'filter' | 'more' | null>(null)
   const [total, setTotal] = useState(initialTotal)
   const [active, setActive] = useState<MediaCardItem | null>(null)
 
   // Apply a new filter: update state, sync the URL shallowly, fetch the first page.
-  const applyFilter = (next: { category: string; speaker: string; q: string }) => {
+  const applyFilter = useCallback((next: { category: string; speaker: string; q: string }) => {
+    const version = ++filterVersion.current
     setCategory(next.category)
     setSpeaker(next.speaker)
     setQ(next.q)
-    window.history.replaceState(null, '', buildUrl(next))
     startTransition(async () => {
-      const res = await searchMedia(next)
+      const res = await searchMedia(next).catch(() => null)
+      if (version !== filterVersion.current) return
+      if (!res) return setFailure('filter')
+      setFailure(null)
+      // Replacing history during an in-flight action can interrupt Next's action queue.
+      window.history.replaceState(null, '', buildUrl(next))
       setCards(res.cards)
       setTotal(res.total)
     })
-  }
+  }, [startTransition])
 
-  // Debounce the search box into a committed query.
+  // A category or speaker change commits the current text and cancels the pending search.
   useEffect(() => {
     if (search === q) return
     const t = setTimeout(() => {
       applyFilter({ category, speaker, q: search })
     }, 350)
     return () => clearTimeout(t)
-  }, [search]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [search, q, category, speaker, applyFilter])
 
   const onCategory = (value: string) => {
-    // Speaker filter only applies to sermons — drop it when leaving that tab.
+    // Speaker filter only applies to sermons.
     applyFilter({ category: value, speaker: value === 'проповідь' ? speaker : '', q: search })
   }
   const onSpeaker = (value: string) => applyFilter({ category, speaker: value, q: search })
 
-  const loadMore = () => {
+  const loadMore = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (isPending) return
+    const trigger = event.detail === 0 ? event.currentTarget : null
+    const version = filterVersion.current
     startTransition(async () => {
-      const more = await loadMoreMedia({ category, speaker, q, start: cards.length })
+      const more = await loadMoreMedia({ category, speaker, q, start: cards.length }).catch(() => null)
+      if (version !== filterVersion.current) return
+      if (!more) return setFailure('more')
+      setFailure(null)
+      if (!more.length) return setTotal(cards.length)
+      if (trigger && document.activeElement === trigger) focusNextBatch(trigger)
       setCards((prev) => [...prev, ...more])
     })
   }
 
   const hasMore = cards.length < total
+  let status = total > 0 ? `Показано ${cards.length} з ${total}` : 'Знайдено 0 відео'
+  if (isPending) status = 'Завантаження…'
+  else if (failure === 'filter') status = 'Не вдалося оновити результати. Залишено попередню добірку.'
+  else if (failure === 'more') status = 'Не вдалося завантажити більше відео. Спробуйте ще раз.'
 
   return (
     <>
@@ -113,28 +135,28 @@ export function MediaGallery({
         </div>
       </div>
 
-      {/* Category tabs — segmented pill control */}
+      {/* Category filters */}
       <div className="flex justify-center">
         <div
-          role="tablist"
+          role="group"
           aria-label="Фільтр медіа за категорією"
           className="inline-flex flex-wrap justify-center gap-1 rounded-full border border-gray-200 bg-white p-1.5 shadow-sm"
         >
-          {TABS.map((tab) => {
-            const isActive = category === tab.value
+          {CATEGORIES.map((option) => {
+            const isActive = category === option.value
             return (
               <button
-                key={tab.value}
+                key={option.value}
+                ref={isActive ? selectedCategory : null}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => onCategory(tab.value)}
+                aria-pressed={isActive}
+                onClick={() => onCategory(option.value)}
                 className={clsx(
                   'rounded-full px-5 py-2 text-sm font-semibold transition-colors',
                   isActive ? 'bg-grad-readable text-white' : 'text-gray-600 hover:text-gray-900',
                 )}
               >
-                {tab.label}
+                {option.label}
               </button>
             )
           })}
@@ -164,21 +186,35 @@ export function MediaGallery({
       )}
 
       {/* Results count — announced to screen readers */}
-      <p className="mt-6 text-center text-sm text-gray-500" aria-live="polite">
-        {total > 0 ? `Показано ${cards.length} з ${total}` : ''}
+      <p className="mt-6 text-center text-sm text-gray-500" role="status" aria-atomic="true">
+        {status}
       </p>
+      {failure === 'filter' && (
+        <button
+          type="button"
+          className="mx-auto mt-2 block text-primary-text underline"
+          disabled={isPending}
+          onClick={() => {
+            selectedCategory.current?.focus()
+            applyFilter({ category, speaker, q: search })
+          }}
+        >
+          Спробувати ще раз
+        </button>
+      )}
 
       {/* Grid — dims (opacity) while a new filter is loading, then the result set
           swaps in place and brightens. No remount/exit animation, so cards never
           flicker or briefly show the previous (stale) set. */}
       <div
+        aria-busy={isPending}
         className={clsx(
           'mt-4 transition-opacity duration-200 motion-reduce:transition-none',
           isPending && 'pointer-events-none opacity-50',
         )}
       >
         {cards.length > 0 ? (
-          <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div ref={grid} className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {cards.map((item) => (
               <MediaCard key={item._id} item={item} onPlay={setActive} />
             ))}
@@ -193,13 +229,13 @@ export function MediaGallery({
       </div>
 
       {/* Load more */}
-      {hasMore && (
+      {hasMore && failure !== 'filter' && (
         <div className="mt-12 flex justify-center">
           <button
             type="button"
             onClick={loadMore}
-            disabled={isPending}
-            className="bg-grad-readable inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold text-white shadow-sm transition-[background-position] duration-300 disabled:opacity-60"
+            aria-disabled={isPending}
+            className="bg-grad-readable inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold text-white shadow-sm transition-[background-position] duration-300 aria-disabled:opacity-60"
           >
             {isPending ? (
               <>

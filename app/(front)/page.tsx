@@ -141,26 +141,11 @@ export default async function HomePage() {
     .map((s) => `${s.day} ${s.time}${s.endTime ? `–${s.endTime}` : ''} — ${s.label}`)
     .join(' | ')
 
-  // FAQPage JSON-LD — built from the same homepage FAQ data shown on the page.
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: homepage.faq.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: item.answer },
-    })),
-  }
-
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(churchJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd) }}
       />
 
       {/* HERO SECTION - HeroSlider з Larexa (slides from Sanity homepage singleton) */}
@@ -251,13 +236,15 @@ export default async function HomePage() {
       )}
 
       {/* TESTIMONIALS - TestimonialsGrid з Larexa */}
-      <TestimonialsGrid
-        preTitle="Свідчення"
-        title="Що кажуть наші члени"
-        testimonials={homepage.testimonials}
-        columns={2}
-        className="py-16 lg:py-24 bg-gray-100"
-      />
+      {homepage.testimonials.length > 0 && (
+        <TestimonialsGrid
+          preTitle="Свідчення"
+          title="Що кажуть наші члени"
+          testimonials={homepage.testimonials}
+          columns={2}
+          className="py-16 lg:py-24 bg-gray-100"
+        />
+      )}
 
       {/* FAQ - FAQSplit з Larexa */}
       <FAQSplit

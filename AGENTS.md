@@ -6,6 +6,7 @@ Read context files lazily to save tokens. If a new chat starts or you receive a 
 
 ## Rules
 
+- **CRITICAL (Karpathy Coder)** Before writing, editing, or reviewing any code, you MUST read [karpathy-coder](.agents/skills/karpathy-coder/SKILL.md) and apply its four principles. This includes a one-line change in a single file. Load any other skills required by the task as well.
 - **CRITICAL (Lazy Skill Loading)**: Before implementing any task, check the **Skill Registry** table below. If your task matches a trigger domain, you MUST read the corresponding `SKILL.md` file to load the skill's workflow, standards, and decision framework. Read `references/` files from the same directory ONLY when you need deep implementation patterns (e.g., JSON-LD templates, WCAG criteria details, profiling recipes). Never load all skills at once — load only what the current task requires.
 - **CRITICAL (Six-File Context System)**: You MUST automatically adhere to the Six-File Context model. At the end of EVERY completed task, you MUST autonomously update `context/progress-tracker.md` with the new state. If your implementation alters any architecture or UI conventions, update the corresponding context file(s) before concluding your turn.
 - Always use `defineQuery()` from `next-sanity` for GROQ queries.
@@ -35,7 +36,7 @@ Load the actual skill files **on-demand** based on what your task involves. Path
 |--------|-------------|----------------------|----------------------------|
 | **Frontend (React/Next.js)** | Any new page/route, new component with client-side state or animations, `next/dynamic` usage, RSC↔client boundary decisions, Tailwind layout issues | `./.agents/skills/senior-frontend/SKILL.md` | `frontend_best_practices.md`; `nextjs_optimization_guide.md`; `react_patterns.md` |
 | **Fullstack Architecture** | New Sanity schema type, adding API routes, major data flow changes, adding a new integration | `./.agents/skills/senior-fullstack/SKILL.md` | `architecture_patterns.md`; `development_workflows.md`; `tech_stack_guide.md` |
-| **Clean Coding (Karpathy)** | Any change touching 3+ files, refactoring existing code, code review request, extracting shared logic | `./.agents/skills/karpathy-coder/SKILL.md` | `karpathy-principles.md`; `anti-patterns.md`; `enforcement-patterns.md` |
+| **Clean Coding (Karpathy)** | Required for all code writing, editing, refactoring, and review, regardless of change size | `./.agents/skills/karpathy-coder/SKILL.md` | `karpathy-principles.md`; `anti-patterns.md`; `enforcement-patterns.md` |
 | **Security** | Contact form changes, `.env` / token modifications, any user input handling, adding external scripts/embeds | `./.agents/skills/security-guidance/SKILL.md` | `pretooluse_hook_canon.md` — 12 anti-pattern detectors |
 | **Chaos Engineering** | Testing system limits, error boundaries, failure modes, checking system stability | `./.agents/skills/chaos-engineering/SKILL.md` | _(standalone, no references)_ |
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import { ImageWithFallback } from './ImageWithFallback'
 
 // =========================================
 // Shared full-screen viewer. A native modal dialog keeps controls and focus
@@ -118,7 +119,7 @@ export function ImageLightbox({ photos, initialIndex, onClose }: ImageLightboxPr
         className="relative"
         onClick={(e) => e.stopPropagation()}
       >
-        <Image
+        <ImageWithFallback
           key={index}
           src={photo.fullUrl}
           alt={photo.alt}

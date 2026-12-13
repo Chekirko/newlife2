@@ -1,13 +1,12 @@
-import Image from 'next/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import type { SanityImageSource } from '@sanity/image-url/lib/types/types'
 
 import { ImagePlaceholder, NewsSlider, PageHero, PhotoViewer, PortableTextBody, type PhotoItem } from '@/components'
 import { PhotoGalleryGrid } from './components/PhotoGalleryGrid'
 import { client } from '@/sanity/lib/client'
-import { originalImageUrl, urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
 import {
   MINISTRY_BY_SLUG_QUERY,
   MINISTRY_SLUGS_QUERY,
@@ -60,7 +59,9 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
 
   if (!ministry) notFound()
 
-  const leaders = ministry.leaders ?? []
+  const leaders = (ministry.leaders ?? [])
+    .filter((leader) => leader != null)
+    .filter((leader) => leader.name?.trim() && leader.slug?.trim())
 
   // Transform news for NewsSlider
   const newsData = newsRaw.map((n) => ({
@@ -71,20 +72,20 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
     mainCategory: n.mainCategory,
     ministry: n.ministry ?? null,
     text: n.text,
-    image: n.image ? urlFor(n.image).width(600).height(400).url() : '/images/placeholder.jpg',
+    image: hasImageAsset(n.image) ? urlFor(n.image).width(600).height(400).url() : null,
   }))
 
   // Transform gallery images into lightbox-ready photos (thumb + full + lqip)
-  const galleryPhotos: PhotoItem[] = (ministry.gallery ?? []).filter((img) => img.asset?._ref).map((img, i) => ({
+  const galleryPhotos: PhotoItem[] = (ministry.gallery ?? []).filter(hasImageAsset).map((img, i) => ({
     id: img._key ?? `${ministry.slug}-${i}`,
-    thumbUrl: originalImageUrl(img as SanityImageSource),
-    fullUrl: originalImageUrl(img as SanityImageSource),
+    thumbUrl: originalImageUrl(img),
+    fullUrl: originalImageUrl(img),
     lqip: img.lqip ?? undefined,
     alt: `Фото — ${ministry.title}`,
     width: img.dimensions?.width ?? 1600,
     height: img.dimensions?.height ?? 1067,
   }))
-  const mainPhoto: PhotoItem | null = ministry.image ? {
+  const mainPhoto: PhotoItem | null = hasImageAsset(ministry.image) ? {
     id: 'main',
     thumbUrl: originalImageUrl(ministry.image),
     fullUrl: originalImageUrl(ministry.image),
@@ -171,7 +172,7 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
               <div className="relative rounded-xl overflow-hidden mb-8" style={{ aspectRatio: '16 / 9' }}>
                 {mainPhoto ? (
                   <PhotoViewer photos={viewerPhotos} className="absolute inset-0 h-full">
-                  <Image
+                  <ImageWithFallback
                     src={mainPhoto.fullUrl}
                     unoptimized
                     alt={ministry.title}
@@ -218,8 +219,8 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
                   className="flex items-center gap-5 bg-gray-50 rounded-xl p-6 mt-8 group hover:bg-gray-100 transition-colors no-underline"
                 >
                   <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full overflow-hidden bg-gray-200 flex-shrink-0 relative ring-2 ring-transparent group-hover:ring-primary transition-all">
-                    <Image
-                      src={urlFor(leaders[0].photo).width(160).height(160).url()}
+                    <ImageWithFallback
+                      src={hasImageAsset(leaders[0].photo) ? urlFor(leaders[0].photo).width(160).height(160).url() : null}
                       alt={leaders[0].name}
                       fill
                       sizes="80px"
@@ -246,8 +247,8 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
                         className="flex items-center gap-4 group no-underline"
                       >
                         <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full overflow-hidden bg-gray-200 flex-shrink-0 relative ring-2 ring-transparent group-hover:ring-primary transition-all">
-                          <Image
-                            src={urlFor(leader.photo).width(160).height(160).url()}
+                          <ImageWithFallback
+                            src={hasImageAsset(leader.photo) ? urlFor(leader.photo).width(160).height(160).url() : null}
                             alt={leader.name}
                             fill
                             sizes="80px"

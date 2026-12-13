@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import Image from 'next/image'
+import { ImageWithFallback } from '../ui/ImageWithFallback'
 import Link from 'next/link'
 import { clsx } from 'clsx'
 
@@ -19,7 +19,7 @@ export interface NewsItem {
   /** Optional ministry name shown compactly next to the date */
   ministry?: string | null
   text: string
-  image: string
+  image: string | null
   slug: string
 }
 
@@ -143,7 +143,7 @@ export const NewsSlider = ({
                     <div className="bg-white rounded-xl shadow-md overflow-hidden h-full hover:shadow-xl transition-shadow duration-300">
                       {/* Image */}
                       <div className="relative h-48 lg:h-52 overflow-hidden">
-                        <Image
+                        <ImageWithFallback
                           src={item.image}
                           alt={item.title}
                           fill

@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import { PhotoViewer, type PhotoItem } from '@/components'
 
 /**
@@ -57,7 +57,7 @@ export function PhotoGalleryGrid({ photos, viewerPhotos = photos, title, classNa
             index={viewerPhotos.findIndex((item) => item.id === photo.id)}
             className={`relative rounded-2xl overflow-hidden group shadow-sm bg-gray-100 ${SPANS[idx] ?? ''}`}
           >
-            <Image
+            <ImageWithFallback
               src={photo.thumbUrl}
               unoptimized
               alt={photo.alt}

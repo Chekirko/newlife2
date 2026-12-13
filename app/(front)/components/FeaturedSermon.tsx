@@ -49,8 +49,8 @@ export function FeaturedSermon({ sermon }: FeaturedSermonProps) {
               quality={90}
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               onError={() => {
-                if (sermon.youtubeId && src.includes('maxresdefault')) {
-                  setSrc(getYouTubeThumbnail(sermon.youtubeId, 'sd'))
+                if (sermon.youtubeId && src.endsWith('/hqdefault.jpg')) {
+                  setSrc(getYouTubeThumbnail(sermon.youtubeId, 'mq'))
                 }
               }}
             />

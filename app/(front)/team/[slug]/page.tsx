@@ -1,11 +1,11 @@
-import Image from 'next/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { toPlainText } from '@portabletext/react'
 import { PageHero, PhotoViewer, PortableTextBody } from '@/components'
 import { client } from '@/sanity/lib/client'
 import { getPageHeroes } from '@/lib/page-heroes'
-import { originalImageUrl, urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
 import { TEAM_MEMBER_BY_SLUG_QUERY, TEAM_MEMBER_SLUGS_QUERY } from './queries'
 import type { SanityTeamMember } from '@/sanity/lib/types'
 import { jsonLdHtml } from '@/lib/utils'
@@ -45,7 +45,8 @@ export default async function TeamMemberPage({
   ])
   if (!member) notFound()
 
-  const photoUrl = urlFor(member.photo).width(800).height(1000).url()
+  const photo = hasImageAsset(member.photo) ? member.photo : null
+  const fullUrl = photo ? originalImageUrl(photo) : null
   const roles: string[] = []
   if (member.title) roles.push(member.title)
   if (member.candidateTitle) roles.push(member.candidateTitle)
@@ -62,7 +63,7 @@ export default async function TeamMemberPage({
             '@type': 'Person',
             name: member.name,
             jobTitle: roles.join(', ') || undefined,
-            image: photoUrl,
+            image: photo ? urlFor(photo).width(800).height(1000).url() : undefined,
             worksFor: {
               '@type': 'Organization',
               name: 'Церква «Нове Життя»',
@@ -88,23 +89,23 @@ export default async function TeamMemberPage({
             {/* Photo */}
             <div className="w-full md:w-1/3 px-4 mb-8 md:mb-0">
               <div className="relative rounded-xl overflow-hidden bg-gray-100" style={{ aspectRatio: '3/4' }}>
-                <PhotoViewer photos={[{
+                <PhotoViewer photos={fullUrl ? [{
                   id: member._id,
-                  thumbUrl: originalImageUrl(member.photo),
-                  fullUrl: originalImageUrl(member.photo),
+                  thumbUrl: fullUrl,
+                  fullUrl,
                   alt: member.name,
                   width: member.photoDimensions?.width ?? 800,
                   height: member.photoDimensions?.height ?? 1000,
-                }]} className="absolute inset-0 h-full">
-                <Image
-                  src={originalImageUrl(member.photo)}
-                  unoptimized
-                  alt={member.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover"
-                  priority
-                />
+                }] : []} className="absolute inset-0 h-full">
+                  <ImageWithFallback
+                    src={fullUrl}
+                    unoptimized
+                    alt={member.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover"
+                    priority
+                  />
                 </PhotoViewer>
               </div>
             </div>

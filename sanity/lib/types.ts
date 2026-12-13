@@ -12,7 +12,7 @@ export interface SanityMinistryCard {
   title: string
   slug: string
   shortDescription: string
-  image: SanityImageSource
+  image: SanityImageSource | null
   order: number
 }
 
@@ -28,12 +28,12 @@ export interface SanityGalleryImage {
 export interface SanityMinistry extends SanityMinistryCard {
   imageDimensions?: { width: number; height: number } | null
   fullDescription: PortableTextBlock[] | null
-  leaders: {
+  leaders: Array<{
     _id: string
     name: string
     slug: string
-    photo: SanityImageSource
-  }[] | null
+    photo: SanityImageSource | null
+  } | null> | null
   gallery: SanityGalleryImage[] | null
   bibleQuoteText: string | null
   bibleQuoteReference: string | null
@@ -88,7 +88,7 @@ export interface SanityTeamMemberCard {
   title: string | null
   responsibility: string[] | null
   candidateTitle: string | null
-  photo: SanityImageSource
+  photo: SanityImageSource | null
   order: number
 }
 

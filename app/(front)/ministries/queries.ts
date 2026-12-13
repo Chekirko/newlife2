@@ -11,7 +11,7 @@ export const MINISTRIES_QUERY = defineQuery(`
     title,
     "slug": slug.current,
     shortDescription,
-    image,
+    "image": select(defined(image.asset->url) => image),
     order
   }
 `)

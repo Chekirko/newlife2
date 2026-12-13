@@ -1,6 +1,6 @@
-import Image from 'next/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import Link from 'next/link'
-import { urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import type { SanityTeamMemberCard } from '@/sanity/lib/types'
 
 interface HonorarySectionProps {
@@ -27,9 +27,9 @@ export function HonorarySection({ members, bgClass = 'bg-gray-50' }: HonorarySec
         {/* Grid — centered, harmonious sizing */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 max-w-5xl mx-auto">
           {members.map((member) => {
-            const photoUrl = member.photo
+            const photoUrl = hasImageAsset(member.photo)
               ? urlFor(member.photo).width(352).height(352).url()
-              : '/images/placeholder.jpg'
+              : null
 
             return (
               <Link
@@ -39,7 +39,7 @@ export function HonorarySection({ members, bgClass = 'bg-gray-50' }: HonorarySec
               >
                 {/* Rounded photo with hover ring effect */}
                 <div className="relative w-36 h-36 lg:w-44 lg:h-44 mx-auto mb-5 rounded-full overflow-hidden ring-2 ring-primary/30 group-hover:ring-primary group-hover:ring-4 transition-all duration-300">
-                  <Image
+                  <ImageWithFallback
                     src={photoUrl}
                     alt={member.name}
                     fill

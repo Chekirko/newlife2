@@ -1,8 +1,7 @@
-import Image from 'next/image'
+import { ImageWithFallback } from './ui/ImageWithFallback'
 import { PortableText, type PortableTextComponents } from '@portabletext/react'
 import type { PortableTextBlock } from '@portabletext/types'
-import type { SanityImageSource } from '@sanity/image-url/lib/types/types'
-import { originalImageUrl } from '@/sanity/lib/image'
+import { hasImageAsset, originalImageUrl } from '@/sanity/lib/image'
 import { PhotoViewer } from './ui/PhotoViewer'
 import type { PhotoItem } from './ui/ImageLightbox'
 
@@ -99,8 +98,8 @@ export function PortableTextBody({
 
   const photos: PhotoItem[] = (value.filter((block) => block._type === 'image') as unknown as InlineImage[])
     .flatMap((image) => {
-      if (!image.asset?._ref) return []
-      const original = originalImageUrl(image as SanityImageSource)
+      if (!hasImageAsset(image)) return []
+      const original = originalImageUrl(image)
       return [{
         id: image._key ?? image.asset._ref,
         thumbUrl: original,
@@ -120,7 +119,7 @@ export function PortableTextBody({
         if (!photo) return null
         return (
           <PhotoViewer photos={photos} index={index} className="my-6 overflow-hidden rounded-xl">
-            <Image src={photo.fullUrl} alt={photo.alt} width={photo.width} height={photo.height} unoptimized className="w-full h-auto" />
+            <ImageWithFallback src={photo.fullUrl} alt={photo.alt} width={photo.width} height={photo.height} unoptimized className="w-full h-auto" />
           </PhotoViewer>
         )
       },

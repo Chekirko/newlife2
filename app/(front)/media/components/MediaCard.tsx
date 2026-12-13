@@ -8,8 +8,6 @@ import { getYouTubeThumbnail } from '@/lib/youtube'
 // MediaCard — one media item in the /media grid. The whole card is a button
 // that opens the lightbox player. Cover image falls back to the YouTube
 // thumbnail (resolved server-side). Speaker / scripture show for sermons.
-// The high-res YouTube cover (maxresdefault) can 404 → onError falls back to
-// mqdefault (both true 16:9), so quality is best-effort without broken images.
 // =========================================
 
 export interface MediaCardItem {
@@ -48,10 +46,8 @@ export function MediaCard({ item, onPlay }: MediaCardProps) {
           quality={90}
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           onError={() => {
-            // maxresdefault missing → fall back to sddefault (640px, always exists;
-            // object-cover crops its 4:3 letterbox bars to a clean, still-sharp 16:9).
-            if (item.youtubeId && src.includes('maxresdefault')) {
-              setSrc(getYouTubeThumbnail(item.youtubeId, 'sd'))
+            if (item.youtubeId && src.endsWith('/hqdefault.jpg')) {
+              setSrc(getYouTubeThumbnail(item.youtubeId, 'mq'))
             }
           }}
         />

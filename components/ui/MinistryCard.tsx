@@ -1,7 +1,7 @@
 'use client'
 
 import { clsx } from 'clsx'
-import Image from 'next/image'
+import { ImageWithFallback } from './ImageWithFallback'
 import Link from 'next/link'
 import { ImagePlaceholder } from './ImagePlaceholder'
 
@@ -29,7 +29,7 @@ export const MinistryCard = ({
       {/* Image */}
       <div className="relative overflow-hidden" style={{ aspectRatio: '4 / 3' }}>
         {image ? (
-          <Image
+          <ImageWithFallback
             src={image}
             alt={title}
             width={600}

@@ -1,10 +1,6 @@
 // =========================================
-// TESTIMONIALS_FALLBACK — typed default homepage testimonials.
-//
-// Pure data, no runtime dependencies (the TestimonialData import is type-only
-// and erased at build time). Importable from BOTH the Sanity-aware
-// `lib/homepage.ts` (fallback when the CMS array is empty) and the standalone
-// `scripts/seed-testimonials.ts` node script. Also the canonical SHAPE.
+// Demo records for scripts/seed-testimonials.ts. The homepage excludes
+// these quotes even when they are stored in Sanity.
 // =========================================
 
 import type { TestimonialData } from '../app/(front)/components/TestimonialsGrid'
