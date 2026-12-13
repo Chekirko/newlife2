@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict'
+import { mock } from 'node:test'
+import React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import TeamMemberPage from '@/app/(front)/team/[slug]/page'
+import { TEAM_MEMBER_BY_SLUG_QUERY } from '@/app/(front)/team/[slug]/queries'
+import { HonorarySection } from '@/app/(front)/team/components/HonorarySection'
+import { TeamSection } from '@/app/(front)/team/components/TeamSection'
+import { client } from '@/sanity/lib/client'
+import type { SanityTeamMember } from '@/sanity/lib/types'
+
+// Match the standalone JSX and Next image setup in check-ministries.
+Object.assign(globalThis, { React })
+Object.assign(process.env, { NODE_ENV: 'test' })
+
+async function check() {
+  const portrait = { asset: { _ref: 'image-0123456789abcdef0123456789abcdef01234567-800x600-jpg' } }
+  const member: SanityTeamMember = {
+    _id: '1', slug: 'anna', name: 'Анна', category: ['honorary'], title: 'Диякон',
+    candidateTitle: null, responsibility: null, order: 1, bio: null, photo: portrait,
+  }
+  mock.method(client, 'fetch', async (query: string) => query === TEAM_MEMBER_BY_SLUG_QUERY ? member : null)
+  for (const photo of [null, { asset: { _ref: 'broken' } }, portrait]) {
+    member.photo = photo
+    const html = renderToStaticMarkup(await TeamMemberPage({ params: Promise.resolve({ slug: member.slug }) }))
+    const person = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1] ?? '')
+    assert.equal(person['@type'], 'Person')
+    assert.equal(person.name, member.name)
+    assert.equal(person.jobTitle, member.title)
+    assert.equal('image' in person, photo === portrait)
+    assert.equal(html.includes('aria-haspopup="dialog"'), photo === portrait)
+    assert.equal(html.includes('q=100'), photo === portrait)
+    for (const section of [
+      <HonorarySection key="honorary" members={[member]} />,
+      <TeamSection key="team" members={[member]} preTitle="" title="" subtitleField="title" />,
+    ]) {
+      const card = renderToStaticMarkup(section)
+      assert.match(card, /href="\/team\/anna"/)
+      assert.doesNotMatch(card, /placeholder\.jpg/)
+      assert.equal(card.includes('alt="Анна"'), photo === portrait)
+    }
+  }
+  console.log('Team portraits and Person JSON-LD OK')
+}
+
+void check()

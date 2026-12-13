@@ -1,11 +1,11 @@
-import Image from 'next/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import Link from 'next/link'
 
 interface TeamMemberCardProps {
   slug: string
   name: string
   subtitle: string
-  photoUrl: string
+  photoUrl: string | null
 }
 
 export function TeamMemberCard({ slug, name, subtitle, photoUrl }: TeamMemberCardProps) {
@@ -13,7 +13,7 @@ export function TeamMemberCard({ slug, name, subtitle, photoUrl }: TeamMemberCar
     <Link href={`/team/${slug}`} className="group block text-center">
       {/* Photo container with hover gradient overlay */}
       <div className="relative overflow-hidden rounded-xl mb-4 bg-gray-100" style={{ aspectRatio: '3/4' }}>
-        <Image
+        <ImageWithFallback
           src={photoUrl}
           alt={name}
           fill

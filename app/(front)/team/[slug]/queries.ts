@@ -10,8 +10,8 @@ export const TEAM_MEMBER_BY_SLUG_QUERY = defineQuery(`
     title,
     responsibility,
     candidateTitle,
-    bio[]{ ..., _type == "image" => { ..., "dimensions": asset->metadata.dimensions } },
-    photo,
+    bio[_type != "image" || defined(asset->url)]{ ..., _type == "image" => { ..., "dimensions": asset->metadata.dimensions } },
+    "photo": select(defined(photo.asset->url) => photo),
     "photoDimensions": photo.asset->metadata.dimensions,
     order
   }

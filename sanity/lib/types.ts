@@ -88,7 +88,7 @@ export interface SanityTeamMemberCard {
   title: string | null
   responsibility: string[] | null
   candidateTitle: string | null
-  photo: SanityImageSource
+  photo: SanityImageSource | null
   order: number
 }
 

@@ -13,7 +13,7 @@ const TEAM_MEMBER_FIELDS = `
   title,
   responsibility,
   candidateTitle,
-  photo,
+  "photo": select(defined(photo.asset->url) => photo),
   order
 `
 

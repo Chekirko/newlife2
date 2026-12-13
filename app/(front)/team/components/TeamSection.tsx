@@ -1,5 +1,5 @@
 import { TeamMemberCard } from './TeamMemberCard'
-import { urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import type { SanityTeamMemberCard } from '@/sanity/lib/types'
 
 interface TeamSectionProps {
@@ -41,9 +41,9 @@ export function TeamSection({ preTitle, title, members, subtitleField, bgClass =
                 name={member.name}
                 subtitle={subtitle}
                 photoUrl={
-                  member.photo
+                  hasImageAsset(member.photo)
                     ? urlFor(member.photo).width(600).height(800).url()
-                    : '/images/placeholder.jpg'
+                    : null
                 }
               />
               )
