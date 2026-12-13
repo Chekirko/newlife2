@@ -3,14 +3,6 @@ import { defineType, defineField } from 'sanity'
 // =========================================
 // HOMEPAGE — singleton document holding the homepage's editable content.
 //
-// Phase 1.2 ships the hero slider (`heroSlides`). Future homepage sections
-// (testimonials, FAQ, "what you'll find", stats) are added here as new groups
-// in later units — keeping all homepage content in one editable document.
-//
-// Enforced as a singleton via `sanity/structure.ts` (one fixed item) and
-// `sanity.config.ts` (create/delete/duplicate actions removed). The frontend
-// reads it through `getHomepage()`, which falls back to `lib/homepage.ts`
-// defaults when the array is empty.
 // =========================================
 
 export const homepageType = defineType({
@@ -19,7 +11,7 @@ export const homepageType = defineType({
   type: 'document',
   icon: () => '🏠',
   groups: [
-    { name: 'hero', title: 'Hero-слайдер', default: true },
+    { name: 'hero', title: 'Перший екран', default: true },
     { name: 'featured', title: 'Актуальне слово' },
     { name: 'testimonials', title: 'Свідчення' },
     { name: 'faq', title: 'Часті запитання' },
@@ -38,12 +30,43 @@ export const homepageType = defineType({
         'Оберіть проповідь для секції «Актуальне слово» на головній. Можна обрати лише одну. Якщо не обрано — показується найновіша.',
     }),
     defineField({
+      name: 'hero',
+      title: 'Головний банер',
+      type: 'object',
+      group: 'hero',
+      fields: [
+        defineField({
+          name: 'image',
+          title: 'Фонове фото',
+          type: 'image',
+          options: { hotspot: true },
+          description: 'Оберіть оригінал високої якості. Позначте важливу частину кадру для телефонів.',
+          validation: rule => rule.required().assetRequired(),
+        }),
+        defineField({ name: 'preTitle', title: 'Привітання', type: 'string' }),
+        defineField({
+          name: 'title', title: 'Заголовок', type: 'string',
+          validation: rule => rule.required(),
+        }),
+        defineField({ name: 'subtitle', title: 'Опис', type: 'text', rows: 2 }),
+        defineField({
+          name: 'buttonText', title: 'Кнопка переходу до карти', type: 'string',
+          validation: rule => rule.required(),
+        }),
+        defineField({
+          name: 'secondaryButtonText', title: 'Кнопка переходу до «Про нас»', type: 'string',
+          validation: rule => rule.required(),
+        }),
+      ],
+    }),
+    // Keep the previous slides intact for rollback.
+    defineField({
+      hidden: true,
+      readOnly: true,
       name: 'heroSlides',
       title: 'Слайди Hero',
       type: 'array',
       group: 'hero',
-      description:
-        'Слайди головного банера. Додавайте, прибирайте та змінюйте порядок перетягуванням.',
       of: [
         {
           type: 'object',
@@ -53,7 +76,6 @@ export const homepageType = defineType({
               title: 'Фонове зображення',
               type: 'image',
               options: { hotspot: true },
-              validation: (rule) => rule.required().error("Зображення обов'язкове"),
             }),
             defineField({
               name: 'preTitle',
@@ -65,7 +87,6 @@ export const homepageType = defineType({
               name: 'title',
               title: 'Заголовок',
               type: 'string',
-              validation: (rule) => rule.required().error("Заголовок обов'язковий"),
             }),
             defineField({
               name: 'subtitle',
