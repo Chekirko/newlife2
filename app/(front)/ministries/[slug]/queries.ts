@@ -11,16 +11,16 @@ export const MINISTRY_BY_SLUG_QUERY = defineQuery(`
     title,
     "slug": slug.current,
     shortDescription,
-    fullDescription[]{ ..., _type == "image" => { ..., "dimensions": asset->metadata.dimensions } },
-    image,
+    fullDescription[_type != "image" || defined(asset->url)]{ ..., _type == "image" => { ..., "dimensions": asset->metadata.dimensions } },
+    "image": select(defined(image.asset->url) => image),
     "imageDimensions": image.asset->metadata.dimensions,
     leaders[]->{
       _id,
       name,
       "slug": slug.current,
-      photo
+      "photo": select(defined(photo.asset->url) => photo)
     },
-    gallery[]{
+    gallery[defined(asset->url)]{
       _key,
       ...,
       "lqip": asset->metadata.lqip,
@@ -57,6 +57,6 @@ export const MINISTRY_NEWS_QUERY = defineQuery(`
     categories,
     "ministry": ministries[0]->title,
     text,
-    image
+    "image": select(defined(image.asset->url) => image)
   }
 `)

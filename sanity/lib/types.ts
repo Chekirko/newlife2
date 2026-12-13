@@ -12,7 +12,7 @@ export interface SanityMinistryCard {
   title: string
   slug: string
   shortDescription: string
-  image: SanityImageSource
+  image: SanityImageSource | null
   order: number
 }
 
@@ -32,7 +32,7 @@ export interface SanityMinistry extends SanityMinistryCard {
     _id: string
     name: string
     slug: string
-    photo: SanityImageSource
+    photo: SanityImageSource | null
   } | null> | null
   gallery: SanityGalleryImage[] | null
   bibleQuoteText: string | null

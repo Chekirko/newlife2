@@ -3,7 +3,8 @@ import { mock } from 'node:test'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import MinistryDetailPage from '@/app/(front)/ministries/[slug]/page'
-import { MINISTRY_BY_SLUG_QUERY } from '@/app/(front)/ministries/[slug]/queries'
+import { MinistryGridSection } from '@/app/(front)/ministries/components/MinistryGrid'
+import { MINISTRY_BY_SLUG_QUERY, MINISTRY_NEWS_QUERY } from '@/app/(front)/ministries/[slug]/queries'
 import { client } from '@/sanity/lib/client'
 
 // The standalone tsx runner uses the classic JSX runtime for page components.
@@ -15,8 +16,13 @@ async function check() {
   const photo = { asset: { _ref: 'image-0123456789abcdef0123456789abcdef01234567-800x600-jpg' } }
   const first = { _id: '1', name: 'Анна', slug: 'anna', photo }
   const second = { _id: '2', name: 'Іван', slug: 'ivan', photo }
-  const ministry = { title: 'Хор', slug: 'choir', leaders: [] as unknown }
-  mock.method(client, 'fetch', async (query: string) => query === MINISTRY_BY_SLUG_QUERY ? ministry : [])
+  const ministry = { title: 'Хор', slug: 'choir', leaders: [] as unknown, image: undefined as unknown, gallery: [] as unknown[] }
+  const news: unknown[] = []
+  mock.method(client, 'fetch', async (query: string) => {
+    if (query === MINISTRY_BY_SLUG_QUERY) return ministry
+    if (query === MINISTRY_NEWS_QUERY) return news
+    return []
+  })
   async function render() {
     return renderToStaticMarkup(await MinistryDetailPage({ params: Promise.resolve({ slug: ministry.slug }) }))
   }
@@ -37,6 +43,32 @@ async function check() {
   assert.match(multiple, /Відповідальні за служіння/)
   assert.deepEqual(multiple.match(/href="\/team\/[^"]+"/g), ['href="/team/ivan"', 'href="/team/anna"'])
   console.log('Ministry leader references OK')
+
+  const broken = { asset: { _ref: 'invalid' } }
+  const card = { _id: 'choir', title: ministry.title, slug: ministry.slug, shortDescription: '', order: 1 }
+  const grid = renderToStaticMarkup(<MinistryGridSection items={[{ ...card, image: broken }]} />)
+  assert.match(grid, /href="\/ministries\/choir"/)
+  assert.doesNotMatch(grid, /<img/)
+  news.push({ _id: 'news', title: 'Концерт', slug: 'concert', publishedAt: '2026-01-01', image: broken })
+  ministry.gallery = [null, {}, broken]
+  for (const image of [null, {}, broken]) {
+    ministry.image = image
+    ministry.leaders = [{ ...first, photo: image }]
+    const html = await render()
+    assert.match(html, /href="\/team\/anna"/)
+    assert.match(html, /Концерт/)
+    assert.doesNotMatch(html, /placeholder\.jpg|Фотогалерея|aria-haspopup="dialog"|cdn\.sanity\.io/)
+  }
+  ministry.gallery.push({ ...photo, _key: 'valid' })
+  ministry.leaders = [{ ...first, photo: null }, second]
+  const mixed = await render()
+  assert.equal(mixed.match(/aria-haspopup="dialog"/g)?.length, 1)
+  assert.match(mixed, /Фотогалерея/)
+  assert.match(mixed, /alt="Іван"/)
+  assert.doesNotMatch(mixed, /alt="Анна"/)
+  ministry.image = photo
+  assert.equal((await render()).match(/aria-haspopup="dialog"/g)?.length, 2)
+  console.log('Ministry images OK')
 }
 
 void check()

@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { ImageWithFallback } from '../ui/ImageWithFallback'
 import Link from 'next/link'
 
 // =========================================
@@ -29,7 +29,7 @@ export function PageHero({
       className={`relative h-[350px] lg:h-[450px] flex items-center justify-center overflow-hidden ${className || ''}`}
     >
       {/* Background image (optimized; decorative — empty alt) */}
-      <Image
+      <ImageWithFallback
         src={backgroundImage}
         alt=""
         fill
