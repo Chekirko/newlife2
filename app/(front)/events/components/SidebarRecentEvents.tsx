@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { formatDate } from '@/lib/utils'
+import { formatEventDay } from '@/lib/utils'
 
 interface RecentEvent {
   _id: string
@@ -44,7 +44,7 @@ export function SidebarRecentEvents({ events }: SidebarRecentEventsProps) {
                 {event.title}
               </Link>
               <p className="text-xs text-gray-500 mt-1">
-                {formatDate(event.startDate)}
+                {formatEventDay(event.startDate)}
               </p>
             </div>
           </div>

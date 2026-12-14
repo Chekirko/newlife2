@@ -34,6 +34,7 @@
 - `app/(front)/components/` — Компоненти ТІЛЬКИ для homepage
 - `app/(front)/news/components/` — Компоненти ТІЛЬКИ для сторінок новин
 - `app/(front)/events/` — Сторінки подій/оголошень (`/events`, `/events/[slug]`) + `components/` (EventCard, SidebarRecentEvents, EventsPagination) — структура дзеркалить `news/`
+- Для подій `lib/utils.ts` використовує `Europe/Kyiv`. На головній `startOfKyivDay(now)` дає київську північ у UTC для `$today`. У `EVENTS_QUERY` порівняння через `dateTime()` залишає подію до кінця її київської доби, а оголошення — до `activeUntil` включно або до `startDate`, якщо дедлайн відсутній.
 - `app/(front)/ministries/components/` — Компоненти ТІЛЬКИ для списку служінь
 - `app/(front)/ministries/[slug]/components/` — Компоненти для деталей служіння
 - `app/(front)/team/components/` — Компоненти для сторінки команди (TeamSection, HonorarySection, TeamPhotoBanner, TeamMemberCard)

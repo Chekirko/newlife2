@@ -32,7 +32,7 @@ import { getLiveVideoId } from '@/lib/live-stream'
 // Using actual Larexa components
 // ============================================
 
-import { formatDate, formatEventDate, jsonLdHtml } from '@/lib/utils'
+import { formatDate, formatEventDate, jsonLdHtml, startOfKyivDay } from '@/lib/utils'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -47,7 +47,7 @@ export default async function HomePage() {
   const _now = new Date()
   const eventParams = {
     now: _now.toISOString(),
-    today: new Date(_now.getFullYear(), _now.getMonth(), _now.getDate()).toISOString(),
+    today: startOfKyivDay(_now),
   }
   const [newsRaw, eventsRaw, settings, homepage, pastor, latestSermonRaw] = await Promise.all([
     client.fetch<SanityNews[]>(NEWS_QUERY),
