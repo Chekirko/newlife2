@@ -24,6 +24,11 @@ export interface RawMediaItem {
   tags: string[] | null
 }
 
+// Match URLSearchParams.get('q') when the URL contains multiple values.
+export function getMediaSearchText(q: string | string[] | undefined): string {
+  return (Array.isArray(q) ? q[0] : q) ?? ''
+}
+
 /**
  * Turn a raw search box value into a GROQ `match` argument: each word becomes a
  * prefix token ("love grace" → "love* grace*") so partial typing matches. Empty

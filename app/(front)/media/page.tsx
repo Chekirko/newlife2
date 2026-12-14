@@ -6,7 +6,7 @@ import { getPageHeroes } from '@/lib/page-heroes'
 import { getSiteSettings } from '@/lib/site-settings'
 import { jsonLdHtml } from '@/lib/utils'
 import { getYouTubeId, getYouTubeThumbnail, getYouTubeEmbedUrl } from '@/lib/youtube'
-import { toMediaCard, toMatchQuery, type RawMediaItem } from '@/lib/media'
+import { getMediaSearchText, toMediaCard, toMatchQuery, type RawMediaItem } from '@/lib/media'
 import {
   MEDIA_SEARCH_QUERY,
   MEDIA_COUNT_QUERY,
@@ -28,9 +28,10 @@ export const metadata: Metadata = {
 export default async function MediaPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; speaker?: string; q?: string }>
+  searchParams: Promise<{ category?: string; speaker?: string; q?: string | string[] }>
 }) {
-  const { category = '', speaker = '', q = '' } = await searchParams
+  const { category = '', speaker = '', q: rawQuery } = await searchParams
+  const q = getMediaSearchText(rawQuery)
   const params = {
     category,
     speaker,
