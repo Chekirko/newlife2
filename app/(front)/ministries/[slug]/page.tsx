@@ -14,7 +14,7 @@ import {
   MINISTRY_NEWS_QUERY,
 } from './queries'
 import { getPageHeroes } from '@/lib/page-heroes'
-import { SITE_URL } from '@/lib/site'
+import { pageUrls, SITE_URL } from '@/lib/site'
 import type { SanityMinistry, SanityMinistryLink, SanityNews } from '@/sanity/lib/types'
 
 // ============================================
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${ministry.title} | Церква «Нове Життя»`,
     description: ministry.shortDescription,
-    alternates: { canonical: `/ministries/${slug}` },
+    ...pageUrls(`/ministries/${slug}`),
   }
 }
 

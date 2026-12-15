@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageUrls } from '@/lib/site'
 import { redirect } from 'next/navigation'
 import { listPagination, type ListPageProps } from '@/lib/pagination'
 import Link from 'next/link'
@@ -24,7 +25,7 @@ export async function generateMetadata({ searchParams }: ListPageProps): Promise
   return {
     title: 'Події | Церква «Нове Життя»',
     description: 'Події, заходи та оголошення церкви «Нове Життя» у Бориславі.',
-    alternates: { canonical },
+    ...pageUrls(canonical),
   }
 }
 

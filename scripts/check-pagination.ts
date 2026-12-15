@@ -40,7 +40,9 @@ async function check() {
       digest: `NEXT_REDIRECT;replace;${first};307;`,
     })
     total = 0
-    assert.equal((await metadata(props())).alternates?.canonical, first)
+    const firstMetadata = await metadata(props())
+    assert.equal(firstMetadata.alternates?.canonical, first)
+    assert.equal(firstMetadata.openGraph?.url, first)
     assert.doesNotMatch(renderToStaticMarkup(await page(props())), /<article/)
     reads = 0
     await expectFirst('2')
@@ -52,7 +54,9 @@ async function check() {
     total = 7
     const html = renderToStaticMarkup(await page(props('2')))
     assert.match(html, /Сьомий запис/)
-    const url = new URL(String((await metadata(props('2'))).alternates?.canonical), 'https://example.org')
+    const secondMetadata = await metadata(props('2'))
+    assert.equal(secondMetadata.openGraph?.url, secondMetadata.alternates?.canonical)
+    const url = new URL(String(secondMetadata.alternates?.canonical), 'https://example.org')
     assert.equal(url.pathname, path)
     assert.equal(url.searchParams.get('page'), '2')
     assert.equal(url.searchParams.get('category'), path === '/news' ? category : null)

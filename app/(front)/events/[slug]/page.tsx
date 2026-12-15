@@ -9,7 +9,7 @@ import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import { PhotoViewer, PortableTextBody } from '@/components'
 import { getSiteSettings } from '@/lib/site-settings'
 import { getPageHeroes } from '@/lib/page-heroes'
-import { SITE_URL } from '@/lib/site'
+import { pageUrls, SITE_URL } from '@/lib/site'
 import { formatEventDate, jsonLdHtml } from '@/lib/utils'
 import type { SanityEvent } from '@/sanity/lib/types'
 import { EVENT_BY_SLUG_QUERY } from '../queries'
@@ -31,7 +31,7 @@ export async function generateMetadata({
   return {
     title: `${event.title} | Події | Церква «Нове Життя»`,
     description: plainDescription?.substring(0, 160),
-    alternates: { canonical: `/events/${slug}` },
+    ...pageUrls(`/events/${slug}`),
   }
 }
 

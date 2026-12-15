@@ -8,7 +8,7 @@ import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
 import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import { getPageHeroes } from '@/lib/page-heroes'
 import { getSiteSettings } from '@/lib/site-settings'
-import { SITE_URL } from '@/lib/site'
+import { pageUrls, SITE_URL } from '@/lib/site'
 import { PhotoViewer, PortableTextBody, type PhotoItem } from '@/components'
 import type { SanityNews } from '@/sanity/lib/types'
 import { defineQuery } from 'next-sanity'
@@ -54,7 +54,7 @@ export async function generateMetadata({
   return {
     title: `${news.title} | Новини | Церква «Нове Життя»`,
     description: news.text?.substring(0, 160),
-    alternates: { canonical: `/news/${slug}` },
+    ...pageUrls(`/news/${slug}`),
   }
 }
 

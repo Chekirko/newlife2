@@ -23,7 +23,7 @@ import type { SanityNews, SanityEvent } from '@/sanity/lib/types'
 import type { SENIOR_PASTOR_QUERYResult } from '@/sanity/lib/sanity.types'
 import { toMediaCard, type RawMediaItem } from '@/lib/media'
 import { hasImageAsset, urlFor } from '@/sanity/lib/image'
-import { SITE_URL } from '@/lib/site'
+import { pageUrls, SITE_URL } from '@/lib/site'
 import { getSiteSettings } from '@/lib/site-settings'
 import { getHomepage } from '@/lib/homepage'
 import { getLiveVideoId } from '@/lib/live-stream'
@@ -36,7 +36,7 @@ import { getLiveVideoId } from '@/lib/live-stream'
 import { formatDate, formatEventDate, jsonLdHtml, startOfKyivDay } from '@/lib/utils'
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/' },
+  ...pageUrls('/'),
 }
 
 export const revalidate = 60 // Revalidate page every 60 seconds

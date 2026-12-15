@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+
 /**
  * Canonical public origin of the site (no trailing slash).
  *
@@ -19,3 +21,26 @@ export const SITE_URL = (
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : 'https://newlife.church')
 ).replace(/\/+$/, '')
+
+export const defaultOpenGraph = {
+  title: 'Церква «Нове Життя»',
+  description: 'Євангельська церква в Бориславі',
+  siteName: 'Церква «Нове Життя»',
+  locale: 'uk_UA',
+  type: 'website',
+  images: [
+    {
+      url: '/images/hero-church-1.jpg',
+      width: 1920,
+      height: 1080,
+      alt: 'Церква «Нове Життя», Борислав',
+    },
+  ],
+} satisfies Metadata['openGraph']
+
+export function pageUrls(canonical: string) {
+  return {
+    alternates: { canonical },
+    openGraph: { ...defaultOpenGraph, url: canonical },
+  }
+}

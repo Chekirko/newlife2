@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageUrls } from '@/lib/site'
 import { LiveBanner, PageHero } from '@/components'
 import { client } from '@/sanity/lib/client'
 import { hasImageAsset, urlFor } from '@/sanity/lib/image'
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   title: 'Медіа | Церква «Нове Життя»',
   description:
     'Проповіді, трансляції богослужінь, пісні та відео церкви «Нове Життя» у Бориславі.',
-  alternates: { canonical: '/media' },
+  ...pageUrls('/media'),
 }
 
 export default async function MediaPage({

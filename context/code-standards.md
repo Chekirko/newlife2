@@ -110,7 +110,7 @@ Whenever a new public page or a new Sanity content type with a public detail rou
 - **Site-wide `robots.ts`** is `Disallow: /` while pre-launch; per-page `noindex` controls indexing once the site is opened at launch. Do not open site-wide indexing without explicit user go-ahead (see progress-tracker → Launch checklist).
 - **Add JSON-LD** appropriate to the new page type (load the `schema-markup` skill): Article/NewsArticle, Event, Person, BreadcrumbList, etc. Absolute URLs come from `SITE_URL` (`lib/site.ts`).
 - **Render JSON-LD safely.** Serialize with `jsonLdHtml()` from `lib/utils.ts` (escapes `<` → `<`) inside `dangerouslySetInnerHTML` — never raw `JSON.stringify`, so CMS content containing `</script>` cannot break out of the `<script>` tag.
-- **Canonical + social.** Every indexable page sets `alternates: { canonical: '/path' }` (resolved against `metadataBase`; dynamic pages build it from the slug). Root `app/layout.tsx` holds the default OpenGraph (`url`/`siteName`/`locale: uk_UA`/image) + Twitter `summary_large_image`. Do NOT set a global canonical — it would mis-canonicalize every page to one URL.
+- **Canonical + social.** Use `...pageUrls(canonical)` from `lib/site.ts` to set `alternates.canonical` and `openGraph.url` together. Build detail paths from the slug and list URLs with `listPagination`. Pages with custom Open Graph metadata such as `/about` must also match their canonical URL. Root `app/layout.tsx` sets `metadataBase`, shared Open Graph defaults and Twitter `summary_large_image`. Keep both page URLs out of the root layout.
 
 ## Security Headers & CSP
 

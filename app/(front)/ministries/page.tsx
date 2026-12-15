@@ -5,10 +5,11 @@ import { getPageHeroes } from '@/lib/page-heroes'
 import { MINISTRIES_QUERY } from './queries'
 import type { SanityMinistryCard } from '@/sanity/lib/types'
 import type { Metadata } from 'next'
+import { pageUrls } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Служіння | Церква «Нове Життя»',
-  alternates: { canonical: '/ministries' },
+  ...pageUrls('/ministries'),
 }
 
 export const revalidate = 60 // Revalidate page every 60 seconds
