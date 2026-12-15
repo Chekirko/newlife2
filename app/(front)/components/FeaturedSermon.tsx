@@ -1,9 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
-import { getYouTubeThumbnail } from '@/lib/youtube'
+import { MediaCover } from '../media/components/MediaCover'
 import { Lightbox } from '../media/components/Lightbox'
 import type { MediaCardItem } from '../media/components/MediaCard'
 
@@ -20,7 +19,6 @@ interface FeaturedSermonProps {
 
 export function FeaturedSermon({ sermon }: FeaturedSermonProps) {
   const [open, setOpen] = useState(false)
-  const [src, setSrc] = useState(sermon.thumbnailUrl)
 
   return (
     <section className="py-16 lg:py-20">
@@ -41,19 +39,7 @@ export function FeaturedSermon({ sermon }: FeaturedSermonProps) {
             aria-label={`Дивитися проповідь: ${sermon.title}`}
             className="group relative aspect-video w-full overflow-hidden bg-gray-100 disabled:cursor-default"
           >
-            <Image
-              src={src}
-              alt={sermon.title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              quality={90}
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-              onError={() => {
-                if (sermon.youtubeId && src.endsWith('/hqdefault.jpg')) {
-                  setSrc(getYouTubeThumbnail(sermon.youtubeId, 'mq'))
-                }
-              }}
-            />
+            <MediaCover item={sermon} sizes="(max-width: 1024px) 100vw, 50vw" />
             {sermon.youtubeId && (
               <span className="absolute inset-0 flex items-center justify-center bg-black/15 transition-colors group-hover:bg-black/30">
                 <span className="text-primary-text flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-md transition-transform group-hover:scale-110">

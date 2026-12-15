@@ -1,5 +1,5 @@
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types'
-import { urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import { formatDate } from '@/lib/utils'
 import { getYouTubeId, getYouTubeThumbnail } from '@/lib/youtube'
 import type { MediaCardItem } from '@/app/(front)/media/components/MediaCard'
@@ -46,11 +46,11 @@ export function toMatchQuery(q: string | undefined | null): string {
 
 export function toMediaCard(m: RawMediaItem): MediaCardItem {
   const youtubeId = getYouTubeId(m.youtubeUrl)
-  const thumbnailUrl = m.image
+  const thumbnailUrl = hasImageAsset(m.image)
     ? urlFor(m.image).width(800).height(450).url()
     : youtubeId
       ? getYouTubeThumbnail(youtubeId, 'hq')
-      : '/images/placeholder.jpg'
+      : null
   return {
     _id: m._id,
     title: m.title ?? 'Без назви',

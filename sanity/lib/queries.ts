@@ -58,7 +58,7 @@ export const PAGE_HEROES_QUERY = defineQuery(`
     historyHero,
     contactHero,
     aboutHero,
-    mediaHero,
+    "mediaHero": select(defined(mediaHero.asset->url) => mediaHero),
     privacyHero
   }
 `)
@@ -67,7 +67,8 @@ export const PAGE_HEROES_QUERY = defineQuery(`
 export const HOMEPAGE_QUERY = defineQuery(`
   *[_type == "homepage"][0]{
     featuredSermon->{
-      _id, title, category, youtubeUrl, scripture, description, date, image, speaker, tags
+      _id, title, category, youtubeUrl, scripture, description, date, speaker, tags,
+      "image": select(defined(image.asset->url) => image)
     },
     hero{
       preTitle, title, subtitle, buttonText, secondaryButtonText,

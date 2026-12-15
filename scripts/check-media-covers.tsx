@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict'
+import { mock } from 'node:test'
+import React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { FeaturedSermon } from '@/app/(front)/components/FeaturedSermon'
+import { MediaCard } from '@/app/(front)/media/components/MediaCard'
+import MediaPage from '@/app/(front)/media/page'
+import { MEDIA_SEARCH_QUERY } from '@/app/(front)/media/queries'
+import { toMediaCard, type RawMediaItem } from '@/lib/media'
+import { client } from '@/sanity/lib/client'
+
+Object.assign(globalThis, { React })
+Object.assign(process.env, { NODE_ENV: 'test' })
+
+async function check() {
+  const empty: RawMediaItem = {
+    _id: '1', title: 'Проповідь', category: 'проповідь', youtubeUrl: null, scripture: null,
+    description: null, date: null, image: null, speaker: null, tags: null,
+  }
+  const video = { ...empty, youtubeUrl: 'https://youtu.be/EczKdeesJUw' }
+  const broken = { asset: { _ref: 'broken' } }
+  const photo = { asset: { _ref: 'image-0123456789abcdef0123456789abcdef01234567-800x600-jpg' } }
+  for (const source of [empty, video]) {
+    for (const image of [null, broken, photo]) {
+      const item = toMediaCard({ ...source, image })
+      if (image === photo) assert.match(item.thumbnailUrl ?? '', /cdn\.sanity\.io/)
+      else if (source === video) assert.match(item.thumbnailUrl ?? '', /EczKdeesJUw\/hqdefault\.jpg$/)
+      else assert.equal(item.thumbnailUrl, null)
+      for (const element of [
+        <MediaCard key="card" item={item} onPlay={() => {}} />,
+        <FeaturedSermon key="featured" sermon={item} />,
+      ]) {
+        const html = renderToStaticMarkup(element)
+        assert.doesNotMatch(html, /placeholder\.jpg/)
+        assert.equal(html.includes('<img'), Boolean(item.thumbnailUrl))
+        assert.equal(html.includes('fa-play'), source === video)
+        assert.match(html, /Проповідь/)
+      }
+    }
+  }
+  mock.method(client, 'fetch', async (query: string) =>
+    query === MEDIA_SEARCH_QUERY ? [empty, { ...video, image: broken }, { ...video, image: photo }] : [])
+  const page = await MediaPage({ searchParams: Promise.resolve({}) })
+  const script = React.Children.toArray(page.props.children).find(
+    (child) => React.isValidElement(child) && child.type === 'script',
+  )
+  assert.ok(script)
+  const { itemListElement } = JSON.parse(renderToStaticMarkup(script).replace(/^<script[^>]*>|<\/script>$/g, ''))
+  assert.equal(itemListElement.length, 2)
+  assert.match(itemListElement[0].item.thumbnailUrl, /img\.youtube\.com/)
+  assert.match(itemListElement[1].item.thumbnailUrl, /cdn\.sanity\.io/)
+  console.log('Media covers OK')
+}
+
+check().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})

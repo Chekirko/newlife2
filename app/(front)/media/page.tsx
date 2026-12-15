@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { LiveBanner, PageHero } from '@/components'
 import { client } from '@/sanity/lib/client'
-import { urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import { getPageHeroes } from '@/lib/page-heroes'
 import { getSiteSettings } from '@/lib/site-settings'
 import { jsonLdHtml } from '@/lib/utils'
@@ -70,7 +70,7 @@ export default async function MediaPage({
           '@type': 'VideoObject',
           name: m.title ?? 'Відео',
           ...(m.description ? { description: m.description } : {}),
-          thumbnailUrl: m.image
+          thumbnailUrl: hasImageAsset(m.image)
             ? urlFor(m.image).width(800).height(450).url()
             : getYouTubeThumbnail(id),
           ...(m.date ? { uploadDate: m.date } : {}),
