@@ -14,7 +14,7 @@ export const EVENTS_PAGINATED_QUERY = defineQuery(`
     startDate,
     tag,
     description,
-    image,
+    "image": select(defined(image.asset->url) => image),
     "imageDimensions": image.asset->metadata.dimensions
   }
 `)
@@ -31,7 +31,7 @@ export const EVENTS_RECENT_QUERY = defineQuery(`
     title,
     "slug": slug.current,
     startDate,
-    image
+    "image": select(defined(image.asset->url) => image)
   }
 `)
 
@@ -47,8 +47,8 @@ export const EVENT_BY_SLUG_QUERY = defineQuery(`
     location,
     tag,
     description,
-    body[]{ ..., _type == "image" => { ..., "dimensions": asset->metadata.dimensions } },
-    image,
+    body[_type != "image" || defined(asset->url)]{ ..., _type == "image" => { ..., "dimensions": asset->metadata.dimensions } },
+    "image": select(defined(image.asset->url) => image),
     "imageDimensions": image.asset->metadata.dimensions
   }
 `)

@@ -10,9 +10,8 @@
 // Server-only (uses the Sanity client). Consumers: every (front) page hero.
 // =========================================
 
-import type { SanityImageSource } from '@sanity/image-url/lib/types/types'
 import { client } from '@/sanity/lib/client'
-import { urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import { PAGE_HEROES_QUERY } from '@/sanity/lib/queries'
 import type { PAGE_HEROES_QUERYResult } from '@/sanity/lib/sanity.types'
 
@@ -40,8 +39,8 @@ export async function getPageHeroes(): Promise<Record<PageHeroKey, string>> {
 
   const result = {} as Record<PageHeroKey, string>
   for (const key of Object.keys(FALLBACKS) as PageHeroKey[]) {
-    const image = data?.[key] as SanityImageSource | null | undefined
-    result[key] = image
+    const image = data?.[key]
+    result[key] = hasImageAsset(image)
       ? urlFor(image).width(1600).height(900).url()
       : FALLBACKS[key]
   }

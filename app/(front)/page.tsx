@@ -22,7 +22,7 @@ import { LATEST_SERMON_QUERY } from './media/queries'
 import type { SanityNews, SanityEvent } from '@/sanity/lib/types'
 import type { SENIOR_PASTOR_QUERYResult } from '@/sanity/lib/sanity.types'
 import { toMediaCard, type RawMediaItem } from '@/lib/media'
-import { urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import { SITE_URL } from '@/lib/site'
 import { getSiteSettings } from '@/lib/site-settings'
 import { getHomepage } from '@/lib/homepage'
@@ -87,7 +87,7 @@ export default async function HomePage() {
     _id: e._id,
     title: e.title,
     slug: e.slug,
-    image: e.image ? urlFor(e.image).width(800).height(533).url() : '/images/placeholder.jpg',
+    image: hasImageAsset(e.image) ? urlFor(e.image).width(800).height(533).url() : null,
     date: formatEventDate(e.startDate),
     tag: e.tag,
     description: e.description ?? '',

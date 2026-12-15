@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import Link from 'next/link'
 import { formatEventDay } from '@/lib/utils'
 
@@ -7,7 +7,7 @@ interface RecentEvent {
   title: string
   slug: string
   startDate: string
-  imageUrl: string
+  imageUrl: string | null
 }
 
 interface SidebarRecentEventsProps {
@@ -27,7 +27,7 @@ export function SidebarRecentEvents({ events }: SidebarRecentEventsProps) {
           <div key={event._id} className="flex gap-3 group">
             {/* Thumbnail */}
             <div className="relative w-[70px] h-[70px] flex-shrink-0 rounded-lg overflow-hidden">
-              <Image
+              <ImageWithFallback
                 src={event.imageUrl}
                 alt={event.title}
                 fill

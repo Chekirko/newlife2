@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import Link from 'next/link'
 
 interface EventCardProps {
@@ -8,7 +8,7 @@ interface EventCardProps {
   type: string
   tag: string | null
   description: string | null
-  imageUrl: string
+  imageUrl: string | null
   imageDimensions?: { width: number; height: number } | null
 }
 
@@ -19,8 +19,8 @@ export function EventCard({ title, slug, date, type, tag, description, imageUrl,
     <article className="mb-6 break-inside-avoid rounded-xl overflow-hidden bg-white shadow-card transition-shadow duration-300 hover:shadow-hover-lg">
       {/* Image */}
       <div className="bg-gray-100">
-        <Link href={`/events/${slug}`} className="block">
-          <Image
+        <Link href={`/events/${slug}`} className="block" aria-label={title}>
+          <ImageWithFallback
             src={imageUrl}
             alt={title}
             width={imageDimensions?.width || 1200}

@@ -22,7 +22,7 @@ export const EVENTS_QUERY = defineQuery(`
     startDate,
     tag,
     description,
-    image
+    "image": select(defined(image.asset->url) => image)
   }
 `)
 

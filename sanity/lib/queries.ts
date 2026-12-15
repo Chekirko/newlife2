@@ -52,7 +52,7 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
 export const PAGE_HEROES_QUERY = defineQuery(`
   *[_type == "pageHeroes"][0]{
     newsHero,
-    eventsHero,
+    "eventsHero": select(defined(eventsHero.asset->url) => eventsHero),
     "ministriesHero": select(defined(ministriesHero.asset->url) => ministriesHero),
     teamHero,
     historyHero,

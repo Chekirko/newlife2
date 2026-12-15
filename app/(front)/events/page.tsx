@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PageHero } from '@/components'
 import { client } from '@/sanity/lib/client'
-import { urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import { getPageHeroes } from '@/lib/page-heroes'
 import { formatEventDate } from '@/lib/utils'
 import type { SanityEvent } from '@/sanity/lib/types'
@@ -30,7 +30,7 @@ interface RecentEventTransformed {
   title: string
   slug: string
   startDate: string
-  imageUrl: string
+  imageUrl: string | null
 }
 
 export default async function EventsPage({
@@ -59,9 +59,9 @@ export default async function EventsPage({
     title: e.title,
     slug: e.slug,
     startDate: e.startDate,
-    imageUrl: e.image
+    imageUrl: hasImageAsset(e.image)
       ? urlFor(e.image).width(140).height(140).url()
-      : '/images/placeholder.jpg',
+      : null,
   }))
 
   return (
@@ -94,9 +94,9 @@ export default async function EventsPage({
                     tag={e.tag}
                     description={e.description}
                     imageUrl={
-                      e.image
+                      hasImageAsset(e.image)
                         ? urlFor(e.image).ignoreImageParams().width(900).fit('max').auto('format').url()
-                        : '/images/placeholder.jpg'
+                        : null
                     }
                     imageDimensions={e.imageDimensions}
                   />

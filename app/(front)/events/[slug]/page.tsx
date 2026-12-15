@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { toPlainText } from '@portabletext/react'
 import { client } from '@/sanity/lib/client'
-import { originalImageUrl, urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import { PhotoViewer, PortableTextBody } from '@/components'
 import { getSiteSettings } from '@/lib/site-settings'
 import { getPageHeroes } from '@/lib/page-heroes'
@@ -48,7 +49,8 @@ export default async function EventDetailPage({
 
   if (!event) notFound()
 
-  const imageUrl = event.image ? urlFor(event.image).width(1600).height(900).url() : null
+  const image = hasImageAsset(event.image) ? event.image : null
+  const original = image ? originalImageUrl(image) : null
 
   // Event JSON-LD — only for actual events (not announcements).
   const eventJsonLd =
@@ -77,7 +79,7 @@ export default async function EventDetailPage({
                   event.description || (event.body ? toPlainText(event.body) : undefined),
               }
             : {}),
-          ...(imageUrl ? { image: imageUrl } : {}),
+          ...(image ? { image: urlFor(image).width(1600).height(900).url() } : {}),
           organizer: { '@type': 'Organization', name: settings.name, url: SITE_URL },
         }
       : null
@@ -160,19 +162,19 @@ export default async function EventDetailPage({
             </div>
 
             {/* Image */}
-            {imageUrl && (
+            {original && (
               <PhotoViewer photos={[{
                 id: event._id,
-                thumbUrl: originalImageUrl(event.image!),
-                fullUrl: originalImageUrl(event.image!),
+                thumbUrl: original,
+                fullUrl: original,
                 alt: event.title,
                 width: event.imageDimensions?.width || 1200,
                 height: event.imageDimensions?.height || 675,
               }]}
                 className="relative rounded-xl overflow-hidden mb-8"
               >
-                <Image
-                  src={originalImageUrl(event.image!)}
+                <ImageWithFallback
+                  src={original}
                   unoptimized
                   alt={event.title}
                   width={event.imageDimensions?.width || 1200}
