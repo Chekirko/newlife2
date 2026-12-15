@@ -25,11 +25,14 @@ async function check() {
     data = input
     const { faq } = await getHomepage()
     assert.equal(faq.length, expected.length)
-    const html = renderToStaticMarkup(<FAQSplit title="Часті запитання" items={faq} />)
+    const html = renderToStaticMarkup(
+      <FAQSplit title="Часті запитання" items={faq} contactTitle="Залишились питання?" />
+    )
     if (!expected.length) {
       assert.equal(html, '')
       continue
     }
+    assert.match(html, /<h3\b[^>]*>Залишились питання\?<\/h3>/)
     const details = html.match(/<details\b[^>]*>/g) ?? []
     assert.equal(details.length, expected.length)
     assert.match(details[0], / open=/)
