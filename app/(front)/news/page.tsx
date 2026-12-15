@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
+import { listPagination, type ListPageProps } from '@/lib/pagination'
 import { PageHero } from '@/components'
 import { client } from '@/sanity/lib/client'
 import { hasImageAsset, urlFor } from '@/sanity/lib/image'
@@ -18,10 +20,13 @@ import Link from 'next/link'
 
 export const revalidate = 60 // Revalidate page every 60 seconds
 
-export const metadata: Metadata = {
-  title: 'Новини | Церква «Нове Життя»',
-  description: 'Останні новини та оновлення церкви «Нове Життя» у Бориславі.',
-  alternates: { canonical: '/news' },
+export async function generateMetadata({ searchParams }: ListPageProps): Promise<Metadata> {
+  const { canonical } = listPagination('/news', await searchParams)
+  return {
+    title: 'Новини | Церква «Нове Життя»',
+    description: 'Останні новини та оновлення церкви «Нове Життя» у Бориславі.',
+    alternates: { canonical },
+  }
 }
 
 const ITEMS_PER_PAGE = 6
@@ -39,15 +44,12 @@ interface RecentPostTransformed {
   imageUrl: string | null
 }
 
-export default async function NewsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string; category?: string }>
-}) {
-  const { page: pageStr, category } = await searchParams
-  const currentPage = Math.max(1, parseInt(pageStr || '1', 10))
+export default async function NewsPage({ searchParams }: ListPageProps) {
+  const { currentPage, category, firstPage } = listPagination('/news', await searchParams)
   const start = (currentPage - 1) * ITEMS_PER_PAGE
   const end = start + ITEMS_PER_PAGE
+  const count = client.fetch<number>(NEWS_COUNT_QUERY, { category: category || '' })
+  if (currentPage > 1 && start >= await count) redirect(firstPage)
 
   // Parallel fetches
   const [newsRaw, totalCount, recentRaw, categories, heroes] = await Promise.all([
@@ -56,9 +58,7 @@ export default async function NewsPage({
       end,
       category: category || '',
     }),
-    client.fetch<number>(NEWS_COUNT_QUERY, {
-      category: category || '',
-    }),
+    count,
     client.fetch<Array<{
       _id: string
       title: string
@@ -70,6 +70,7 @@ export default async function NewsPage({
     getPageHeroes(),
   ])
 
+  if (currentPage > 1 && !newsRaw.length) redirect(firstPage)
   const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE)
 
   // Transform recent posts for sidebar

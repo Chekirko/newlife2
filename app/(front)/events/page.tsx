@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
+import { listPagination, type ListPageProps } from '@/lib/pagination'
 import Link from 'next/link'
 import { PageHero } from '@/components'
 import { client } from '@/sanity/lib/client'
@@ -17,10 +19,13 @@ import { SidebarRecentEvents } from './components/SidebarRecentEvents'
 
 export const revalidate = 60 // Revalidate page every 60 seconds
 
-export const metadata: Metadata = {
-  title: 'Події | Церква «Нове Життя»',
-  description: 'Події, заходи та оголошення церкви «Нове Життя» у Бориславі.',
-  alternates: { canonical: '/events' },
+export async function generateMetadata({ searchParams }: ListPageProps): Promise<Metadata> {
+  const { canonical } = listPagination('/events', await searchParams)
+  return {
+    title: 'Події | Церква «Нове Життя»',
+    description: 'Події, заходи та оголошення церкви «Нове Життя» у Бориславі.',
+    alternates: { canonical },
+  }
 }
 
 const ITEMS_PER_PAGE = 6
@@ -33,25 +38,23 @@ interface RecentEventTransformed {
   imageUrl: string | null
 }
 
-export default async function EventsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string }>
-}) {
-  const { page: pageStr } = await searchParams
-  const currentPage = Math.max(1, parseInt(pageStr || '1', 10))
+export default async function EventsPage({ searchParams }: ListPageProps) {
+  const { currentPage, firstPage } = listPagination('/events', await searchParams)
   const start = (currentPage - 1) * ITEMS_PER_PAGE
   const end = start + ITEMS_PER_PAGE
+  const count = client.fetch<number>(EVENTS_COUNT_QUERY)
+  if (currentPage > 1 && start >= await count) redirect(firstPage)
 
   const [eventsRaw, totalCount, recentRaw, heroes] = await Promise.all([
     client.fetch<SanityEvent[]>(EVENTS_PAGINATED_QUERY, { start, end }),
-    client.fetch<number>(EVENTS_COUNT_QUERY),
+    count,
     client.fetch<
       Array<{ _id: string; title: string; slug: string; startDate: string; image: unknown }>
     >(EVENTS_RECENT_QUERY),
     getPageHeroes(),
   ])
 
+  if (currentPage > 1 && !eventsRaw.length) redirect(firstPage)
   const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE)
 
   const recentEvents: RecentEventTransformed[] = recentRaw.map((e) => ({
