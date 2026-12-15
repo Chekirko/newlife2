@@ -38,7 +38,7 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     address,
     geo,
     social[]{ platform, url, label },
-    services[]{ label, day, time, endTime },
+    services[]{ label, day, time, endTime, endsNextDay },
     liveStream{ channelId, label },
     defaultDescription
   }

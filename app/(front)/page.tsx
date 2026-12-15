@@ -15,6 +15,7 @@ import { Ministries } from './components/Ministries'
 import { EventsSlider } from './components/EventsSlider'
 import { FeaturedSermon } from './components/FeaturedSermon'
 import { client } from '@/sanity/lib/client'
+import { scheduleSummary } from '@/lib/service-schedule'
 import { NEWS_QUERY } from '@/sanity/lib/queries'
 import { EVENTS_QUERY, SENIOR_PASTOR_QUERY } from './queries'
 import { LATEST_SERMON_QUERY } from './media/queries'
@@ -136,11 +137,6 @@ export default async function HomePage() {
     ],
   }
 
-  // Service schedule line for the CTA — built from CMS data (single source of truth).
-  const scheduleSummary = settings.services
-    .map((s) => `${s.day} ${s.time}${s.endTime ? `–${s.endTime}` : ''} — ${s.label}`)
-    .join(' | ')
-
   return (
     <>
       <script
@@ -197,8 +193,8 @@ export default async function HomePage() {
       <HeroGradientImage
         preTitle="Приєднуйтесь до нас"
         title="Розклад богослужінь"
-        subtitle={scheduleSummary}
-        primaryButtonText="Запланувати візит"
+        subtitle={scheduleSummary(settings.services)}
+        primaryButtonText={settings.services.length ? 'Запланувати візит' : 'Контакти'}
         primaryButtonHref="/contact"
         secondaryButtonText="Як нас знайти"
         secondaryButtonHref="/contact#map"

@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "pnpm run typegen && next typegen && tsc --noEmit",
-    "test": "tsx --env-file-if-exists=.env.local scripts/check-gallery-input.tsx && node scripts/check-studio-reconnect.mjs && tsx --conditions=react-server scripts/check-contact-form.ts && tsx --env-file-if-exists=.env.local scripts/check-testimonials.tsx && tsx --env-file-if-exists=.env.local scripts/check-faq.tsx && tsx --env-file-if-exists=.env.local scripts/check-what-you-find.tsx && tsx --env-file-if-exists=.env.local scripts/check-ministries.tsx && tsx --env-file-if-exists=.env.local scripts/check-team.tsx && tsx --env-file-if-exists=.env.local scripts/check-home-hero.tsx && tsx --env-file-if-exists=.env.local scripts/check-media-search.ts && tsx scripts/check-event-dates.ts",
+    "test": "tsx --env-file-if-exists=.env.local scripts/check-gallery-input.tsx && node scripts/check-studio-reconnect.mjs && tsx --conditions=react-server scripts/check-contact-form.ts && tsx --env-file-if-exists=.env.local scripts/check-testimonials.tsx && tsx --env-file-if-exists=.env.local scripts/check-faq.tsx && tsx --env-file-if-exists=.env.local scripts/check-what-you-find.tsx && tsx --env-file-if-exists=.env.local scripts/check-ministries.tsx && tsx --env-file-if-exists=.env.local scripts/check-team.tsx && tsx --env-file-if-exists=.env.local scripts/check-home-hero.tsx && tsx --env-file-if-exists=.env.local scripts/check-media-search.ts && tsx scripts/check-event-dates.ts && tsx scripts/check-service-schedule.ts",
     "migrate": "tsx scripts/migrate.ts",
     "seed:site": "tsx scripts/seed-site-settings.ts",
     "seed:homepage": "tsx scripts/seed-homepage.ts",

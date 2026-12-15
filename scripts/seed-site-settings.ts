@@ -57,13 +57,6 @@ const doc = {
     platform: s.platform,
     url: s.url,
   })),
-  services: CHURCH.services.map((s, i) => ({
-    _key: `service-${i}`,
-    label: s.label,
-    day: s.day,
-    time: s.time,
-    endTime: s.endTime,
-  })),
 }
 
 async function runSeed() {
@@ -79,9 +72,13 @@ async function runSeed() {
   }
 
   try {
-    // createOrReplace is idempotent — safe to re-run; overwrites the singleton.
-    const result = await client.createOrReplace(doc)
-    console.log(`✓ siteSettings document written (_id: ${result._id})`)
+    // Seed only the fields above, preserving the editor's schedule on repeat runs.
+    const { _id, _type, ...fields } = doc
+    await client.transaction()
+      .createIfNotExists({ _id, _type })
+      .patch(_id, { set: fields })
+      .commit()
+    console.log(`✓ siteSettings document written (_id: ${_id})`)
   } catch (err) {
     console.error('Error writing siteSettings document:', err)
     process.exit(1)
