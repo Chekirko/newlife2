@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import HomePage from '@/app/(front)/page'
 import NewsPage from '@/app/(front)/news/page'
 import NewsDetailPage from '@/app/(front)/news/[slug]/page'
-import { NEWS_COUNT_QUERY, NEWS_PAGINATED_QUERY, NEWS_RECENT_QUERY } from '@/app/(front)/news/queries'
+import { NEWS_CATEGORIES_QUERY, NEWS_COUNT_QUERY, NEWS_PAGINATED_QUERY, NEWS_RECENT_QUERY } from '@/app/(front)/news/queries'
 import { NewsSlider } from '@/components/sections/NewsSlider'
 import { client } from '@/sanity/lib/client'
 import { NEWS_QUERY } from '@/sanity/lib/queries'
@@ -24,6 +24,7 @@ async function check() {
   mock.method(client, 'fetch', async (query: string, params?: { slug?: string }) => {
     if (params?.slug === news.slug) return news
     if (query === NEWS_COUNT_QUERY) return 1
+    if (query === NEWS_CATEGORIES_QUERY) return ['Свята']
     if (query === NEWS_QUERY || query === NEWS_PAGINATED_QUERY || query === NEWS_RECENT_QUERY) return [news]
     return []
   })
@@ -31,6 +32,7 @@ async function check() {
   for (const image of [null, {}, broken, photo]) {
     news.image = image
     const list = renderToStaticMarkup(await NewsPage({ searchParams: Promise.resolve({}) }))
+    assert.deepEqual(list.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2', '<h2', '<h2'])
     assert.doesNotMatch(list, /placeholder\.jpg/)
     assert.match(list, /href="\/news\/meeting"/)
     for (const width of [140, 1200]) assert.equal(list.includes(`w%3D${width}`), image === photo)

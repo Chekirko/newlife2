@@ -31,22 +31,29 @@ async function check() {
     ministry.leaders = leaders
     const html = await render()
     assert.ok(html.includes('Хор'))
+    assert.deepEqual(html.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2', '<h2'])
+    assert.match(html, /<h2\b[^>]*>Інші служіння<\/h2>/)
+    assert.match(html, /<h2\b[^>]*>Хочете долучитися\?<\/h2>/)
     assert.doesNotMatch(html, /Відповідальн|href="\/team\//)
   }
   ministry.leaders = [null, first, null]
   const single = await render()
   assert.match(single, /Відповідальний за служіння/)
+  assert.match(single, /<h3\b[^>]*>Анна<\/h3>/)
   assert.equal(single.match(/href="\/team\/[^"]+"/g)?.join(), 'href="/team/anna"')
 
   ministry.leaders = [second, null, first]
   const multiple = await render()
-  assert.match(multiple, /Відповідальні за служіння/)
+  assert.match(multiple, /<h3\b[^>]*>Відповідальні за служіння<\/h3>/)
+  assert.deepEqual(multiple.match(/<h[34]\b/g), ['<h3', '<h4', '<h4'])
   assert.deepEqual(multiple.match(/href="\/team\/[^"]+"/g), ['href="/team/ivan"', 'href="/team/anna"'])
   console.log('Ministry leader references OK')
 
   const broken = { asset: { _ref: 'invalid' } }
   const card = { _id: 'choir', title: ministry.title, slug: ministry.slug, shortDescription: '', order: 1 }
-  const grid = renderToStaticMarkup(<MinistryGridSection items={[{ ...card, image: broken }]} />)
+  const grid = renderToStaticMarkup(<MinistryGridSection title="Чим ми займаємося" items={[{ ...card, image: broken }]} />)
+  assert.deepEqual(grid.match(/<h[1-6]\b/g), ['<h2', '<h3'])
+  assert.match(grid, /<h3\b[^>]*>Хор<\/h3>/)
   assert.match(grid, /href="\/ministries\/choir"/)
   assert.doesNotMatch(grid, /<img/)
   news.push({ _id: 'news', title: 'Концерт', slug: 'concert', publishedAt: '2026-01-01', image: broken })

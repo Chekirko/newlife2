@@ -37,6 +37,8 @@ async function check() {
       <TeamSection key="team" members={[member]} preTitle="" title="" subtitleField="title" />,
     ]) {
       const card = renderToStaticMarkup(section)
+      assert.deepEqual(card.match(/<h[1-6]\b/g), ['<h2', '<h3'])
+      assert.match(card, /<h3\b[^>]*>Анна<\/h3>/)
       assert.match(card, /href="\/team\/anna"/)
       assert.doesNotMatch(card, /placeholder\.jpg/)
       assert.equal(card.includes('alt="Анна"'), photo === portrait)

@@ -6,6 +6,8 @@
 
 ## Обкладинки відео
 
+На `/media` назви карток і повідомлення «Нічого не знайдено» мають рівень H2 під H1 сторінки. Кожна картка містить одну кнопку на всю площу. Її `aria-labelledby` посилається на окремий видимий заголовок. Порядок кнопок у сітці визначає, куди переходить фокус після довантаження.
+
 Медіатека й «Актуальне слово» використовують `MediaCover`. Спочатку показуємо фото редактора, потім пробуємо обкладинки YouTube у розмірах HQ та MQ. Якщо нічого не завантажилося, показуємо заглушку. Для розпізнаного відео залишаємо кнопку відтворення навіть без фото. Без розпізнаного відео картка зберігає текст, але не відкриває програвач.
 
 ## Фото новин
@@ -95,6 +97,7 @@ Bright `.bg-grad` remains for decoration. Ministry card captions use an **opaque
 | Accent/Alt  | Playfair Display  | `--font-alt`     |
 
 - Headings: Poppins, weight 500, line-height 1.2
+- Each section in `ChurchFooter` has an H2 so its level stays independent of the last heading in `main`. The `footer-title` class controls its size.
 - Body: Roboto, 14px (0.875rem), line-height 1.6
 - Pre-titles: Playfair Display, italic, `text-2xl`
 

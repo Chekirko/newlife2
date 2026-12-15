@@ -42,14 +42,14 @@ export function NewsCard({ title, slug, date, mainCategory, text, imageUrl }: Ne
         </div>
 
         {/* Title */}
-        <h4 className="text-lg font-semibold mb-3 leading-snug">
+        <h2 className="text-lg font-semibold mb-3 leading-snug">
           <Link
             href={`/news/${slug}`}
             className="text-gray-800 hover:text-primary-text transition-colors"
           >
             {title}
           </Link>
-        </h4>
+        </h2>
 
         {/* Excerpt */}
         <p className="text-gray-600 text-sm leading-relaxed mb-4 line-clamp-3">

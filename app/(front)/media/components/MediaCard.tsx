@@ -1,10 +1,11 @@
 'use client'
 
+import { useId } from 'react'
 import { MediaCover } from './MediaCover'
 
 // =========================================
-// MediaCard — one media item in the /media grid. The whole card is a button
-// that opens the lightbox player. Cover image falls back to the YouTube
+// MediaCard — a full-card button labelled by the visible heading opens
+// the lightbox player. Cover image falls back to the YouTube
 // thumbnail (resolved server-side). Speaker / scripture show for sermons.
 // =========================================
 
@@ -27,15 +28,11 @@ interface MediaCardProps {
 }
 
 export function MediaCard({ item, onPlay }: MediaCardProps) {
+  const titleId = useId()
   return (
-    <button
-      type="button"
-      aria-disabled={!item.youtubeId}
-      onClick={() => item.youtubeId && onPlay(item)}
-      className="group block w-full overflow-hidden rounded-2xl bg-white text-left shadow-sm ring-1 ring-gray-100 transition-shadow hover:shadow-md"
-    >
+    <div className="group relative min-w-0 rounded-2xl bg-white text-left shadow-sm ring-1 ring-gray-100 transition-shadow hover:shadow-md">
       {/* Cover with play overlay */}
-      <div className="relative aspect-video w-full overflow-hidden bg-gray-100">
+      <div className="relative aspect-video w-full overflow-hidden rounded-t-2xl bg-gray-100">
         <MediaCover
           item={item}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -66,9 +63,9 @@ export function MediaCard({ item, onPlay }: MediaCardProps) {
             </span>
           )}
         </div>
-        <h3 className="mb-2 line-clamp-2 h-14 text-lg font-bold leading-snug text-gray-800 transition-colors group-hover:text-primary-text">
+        <h2 id={titleId} className="mb-2 line-clamp-2 h-14 text-lg font-bold leading-snug text-gray-800 transition-colors group-hover:text-primary-text">
           {item.title}
-        </h3>
+        </h2>
         <p className="line-clamp-2 h-11 text-sm text-gray-600">{item.description}</p>
         {item.tags && item.tags.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1.5">
@@ -83,6 +80,14 @@ export function MediaCard({ item, onPlay }: MediaCardProps) {
           </div>
         )}
       </div>
-    </button>
+      <button
+        type="button"
+        aria-labelledby={titleId}
+        aria-haspopup="dialog"
+        aria-disabled={!item.youtubeId}
+        onClick={() => item.youtubeId && onPlay(item)}
+        className="absolute inset-0 rounded-2xl"
+      />
+    </div>
   )
 }

@@ -43,7 +43,9 @@ async function check() {
     const firstMetadata = await metadata(props())
     assert.equal(firstMetadata.alternates?.canonical, first)
     assert.equal(firstMetadata.openGraph?.url, first)
-    assert.doesNotMatch(renderToStaticMarkup(await page(props())), /<article/)
+    const empty = renderToStaticMarkup(await page(props()))
+    assert.doesNotMatch(empty, /<article/)
+    assert.deepEqual(empty.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2'])
     reads = 0
     await expectFirst('2')
     total = 6
@@ -53,6 +55,7 @@ async function check() {
     assert.equal(reads, 0)
     total = 7
     const html = renderToStaticMarkup(await page(props('2')))
+    assert.deepEqual(html.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2'])
     assert.match(html, /Сьомий запис/)
     const secondMetadata = await metadata(props('2'))
     assert.equal(secondMetadata.openGraph?.url, secondMetadata.alternates?.canonical)

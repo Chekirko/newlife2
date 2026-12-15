@@ -32,6 +32,7 @@ async function check() {
   for (const image of [null, {}, { asset: { _ref: 'broken' } }, photo]) {
     event.image = image
     const list = renderToStaticMarkup(await EventsPage({ searchParams: Promise.resolve({}) }))
+    assert.deepEqual(list.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2', '<h2'])
     const detail = renderToStaticMarkup(await EventDetailPage({ params: Promise.resolve({ slug: event.slug }) }))
     const data = JSON.parse(detail.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1] ?? '')
     assert.equal('image' in data, image === photo)
