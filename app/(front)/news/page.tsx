@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { PageHero } from '@/components'
 import { client } from '@/sanity/lib/client'
-import { urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import { getPageHeroes } from '@/lib/page-heroes'
 import {
   NEWS_PAGINATED_QUERY,
@@ -36,7 +36,7 @@ interface RecentPostTransformed {
   title: string
   slug: string
   publishedAt: string
-  imageUrl: string
+  imageUrl: string | null
 }
 
 export default async function NewsPage({
@@ -78,9 +78,9 @@ export default async function NewsPage({
     title: p.title,
     slug: p.slug,
     publishedAt: p.publishedAt,
-    imageUrl: p.image
+    imageUrl: hasImageAsset(p.image)
       ? urlFor(p.image).width(140).height(140).url()
-      : '/images/placeholder.jpg',
+      : null,
   }))
 
   return (
@@ -130,9 +130,9 @@ export default async function NewsPage({
                     mainCategory={n.mainCategory}
                     text={n.text}
                     imageUrl={
-                      n.image
-                      ? urlFor(n.image).width(1200).height(675).url()
-                        : '/images/placeholder.jpg'
+                      hasImageAsset(n.image)
+                        ? urlFor(n.image).width(1200).height(675).url()
+                        : null
                     }
                   />
                 ))}

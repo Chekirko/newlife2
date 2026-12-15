@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { toPlainText } from '@portabletext/react'
 import { client } from '@/sanity/lib/client'
-import { originalImageUrl, urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import { getPageHeroes } from '@/lib/page-heroes'
 import { getSiteSettings } from '@/lib/site-settings'
 import { SITE_URL } from '@/lib/site'
@@ -26,10 +27,10 @@ const NEWS_BY_SLUG_QUERY = defineQuery(`
     mainCategory,
     categories,
     text,
-    body[]{ ..., _type == "image" => { ..., "dimensions": asset->metadata.dimensions } },
-    image,
+    body[_type != "image" || defined(asset->url)]{ ..., _type == "image" => { ..., "dimensions": asset->metadata.dimensions } },
+    "image": select(defined(image.asset->url) => image),
     "imageDimensions": image.asset->metadata.dimensions,
-    gallery[defined(asset->_id)][0...10]{
+    gallery[defined(asset->url)][0...10]{
       _key,
       asset,
       alt,
@@ -72,8 +73,9 @@ export default async function NewsDetailPage({
   if (!news) notFound()
 
   const galleryPhotos: PhotoItem[] = (news.gallery ?? []).flatMap((photo, index) => {
+    if (!hasImageAsset(photo)) return []
     const { width, height } = photo.dimensions ?? {}
-    if (!photo.asset?._ref || !width || !height) return []
+    if (!width || !height) return []
     const original = originalImageUrl(photo)
     return [{
       id: photo._key ?? `gallery-${index}`,
@@ -85,10 +87,11 @@ export default async function NewsDetailPage({
       lqip: photo.lqip ?? undefined,
     }]
   }).slice(0, 10)
-  const mainPhoto: PhotoItem | null = news.image ? {
+  const image = hasImageAsset(news.image) ? news.image : null
+  const mainPhoto: PhotoItem | null = image ? {
     id: 'main',
-    thumbUrl: originalImageUrl(news.image),
-    fullUrl: originalImageUrl(news.image),
+    thumbUrl: originalImageUrl(image),
+    fullUrl: originalImageUrl(image),
     alt: news.title,
     width: news.imageDimensions?.width ?? 1200,
     height: news.imageDimensions?.height ?? 675,
@@ -96,8 +99,8 @@ export default async function NewsDetailPage({
   const photos = mainPhoto ? [mainPhoto, ...galleryPhotos] : galleryPhotos
 
   const articleUrl = `${SITE_URL}/news/${news.slug}`
-  const articleImage = news.image
-    ? urlFor(news.image).width(1200).height(675).url()
+  const articleImage = image
+    ? urlFor(image).width(1200).height(675).url()
     : undefined
   const articleDescription =
     news.text?.trim() || (news.body ? toPlainText(news.body).slice(0, 160) : undefined)
@@ -218,7 +221,7 @@ export default async function NewsDetailPage({
               <PhotoViewer photos={photos}
                 className="relative rounded-xl overflow-hidden mb-8"
               >
-                <Image
+                <ImageWithFallback
                   src={mainPhoto.fullUrl}
                   alt={news.title}
                   width={mainPhoto.width}

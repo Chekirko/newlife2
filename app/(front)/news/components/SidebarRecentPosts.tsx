@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import Link from 'next/link'
 
 interface RecentPost {
@@ -6,7 +6,7 @@ interface RecentPost {
   title: string
   slug: string
   publishedAt: string
-  imageUrl: string
+  imageUrl: string | null
 }
 
 interface SidebarRecentPostsProps {
@@ -28,7 +28,7 @@ export function SidebarRecentPosts({ posts }: SidebarRecentPostsProps) {
           <div key={post._id} className="flex gap-3 group">
             {/* Thumbnail */}
             <div className="relative w-[70px] h-[70px] flex-shrink-0 rounded-lg overflow-hidden">
-              <Image
+              <ImageWithFallback
                 src={post.imageUrl}
                 alt={post.title}
                 fill

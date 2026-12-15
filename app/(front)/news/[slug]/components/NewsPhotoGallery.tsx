@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import { PhotoViewer, type PhotoItem } from '@/components'
 
 interface NewsPhotoGalleryProps {
@@ -25,7 +25,7 @@ export function NewsPhotoGallery({ photos, startIndex }: NewsPhotoGalleryProps) 
       <div className={`${columns} gap-4`}>
         {gallery.map((photo, index) => (
           <PhotoViewer key={photo.id} photos={photos} index={startIndex + index} className="mb-4 break-inside-avoid overflow-hidden rounded-xl bg-gray-100">
-            <Image
+            <ImageWithFallback
               src={photo.fullUrl}
               alt={photo.alt}
               unoptimized

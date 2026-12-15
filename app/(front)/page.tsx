@@ -80,7 +80,7 @@ export default async function HomePage() {
     mainCategory: n.mainCategory,
     ministry: n.ministry ?? null,
     text: n.text,
-    image: n.image ? urlFor(n.image).width(600).height(400).url() : '/images/placeholder.jpg',
+    image: hasImageAsset(n.image) ? urlFor(n.image).width(600).height(400).url() : null,
   }))
 
   const eventsData = eventsRaw.map((e) => ({

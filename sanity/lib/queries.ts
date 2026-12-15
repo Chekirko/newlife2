@@ -18,7 +18,7 @@ export const NEWS_QUERY = defineQuery(`
     categories,
     "ministry": ministries[0]->title,
     text,
-    image
+    "image": select(defined(image.asset->url) => image)
   }
 `)
 
@@ -51,7 +51,7 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
  */
 export const PAGE_HEROES_QUERY = defineQuery(`
   *[_type == "pageHeroes"][0]{
-    newsHero,
+    "newsHero": select(defined(newsHero.asset->url) => newsHero),
     "eventsHero": select(defined(eventsHero.asset->url) => eventsHero),
     "ministriesHero": select(defined(ministriesHero.asset->url) => ministriesHero),
     teamHero,
