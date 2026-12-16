@@ -67,7 +67,7 @@ export default async function HistoryPage() {
         backgroundImage={heroes.historyHero}
         breadcrumbs={[
           { label: 'Головна', href: '/' },
-          { label: 'Про нас' },
+          { label: 'Про нас', href: '/about' },
           { label: 'Історія' },
         ]}
       />

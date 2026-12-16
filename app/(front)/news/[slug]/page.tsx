@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -9,7 +8,7 @@ import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import { getPageHeroes } from '@/lib/page-heroes'
 import { getSiteSettings } from '@/lib/site-settings'
 import { pageUrls, SITE_URL } from '@/lib/site'
-import { PhotoViewer, PortableTextBody, type PhotoItem } from '@/components'
+import { PageHero, PhotoViewer, PortableTextBody, type PhotoItem } from '@/components'
 import type { SanityNews } from '@/sanity/lib/types'
 import { defineQuery } from 'next-sanity'
 import { jsonLdHtml } from '@/lib/utils'
@@ -142,50 +141,15 @@ export default async function NewsDetailPage({
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(breadcrumbJsonLd) }}
       />
 
-      {/* Hero */}
-      <section className="relative h-[350px] lg:h-[450px] flex items-center justify-center overflow-hidden">
-        <Image
-          src={heroes.newsHero}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover -z-10"
-        />
-        <div className="absolute inset-0 bg-black/55" />
-        <div
-          className="relative z-10 text-center mx-6 sm:mx-0 w-full sm:w-auto sm:min-w-[360px] lg:min-w-[480px] px-6 py-4 lg:px-10 lg:py-6 rounded-2xl"
-          style={{
-            background:
-              'linear-gradient(135deg, rgba(151,199,78,0.15) 0%, rgba(42,185,165,0.15) 100%)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
-            border: '1px solid rgba(255,255,255,0.22)',
-            boxShadow: '0 4px 24px rgba(0,0,0,0.3)',
-          }}
-        >
-          <h1 className="text-white font-bold text-xl sm:text-2xl lg:text-4xl mb-2 leading-tight">
-            {news.title}
-          </h1>
-          <nav>
-            <ol className="flex items-center justify-center gap-1.5 text-white/75 text-xs sm:text-sm">
-              <li>
-                <Link href="/" className="hover:text-white transition-colors">
-                  Головна
-                </Link>
-              </li>
-              <li className="text-white/40">/</li>
-              <li>
-                <Link href="/news" className="hover:text-white transition-colors">
-                  Новини
-                </Link>
-              </li>
-              <li className="text-white/40">/</li>
-              <li className="text-white/55">{news.title}</li>
-            </ol>
-          </nav>
-        </div>
-      </section>
+      <PageHero
+        title={news.title}
+        backgroundImage={heroes.newsHero}
+        breadcrumbs={[
+          { label: 'Головна', href: '/' },
+          { label: 'Новини', href: '/news' },
+          { label: news.title },
+        ]}
+      />
 
       {/* Content */}
       <section className="py-12 lg:py-20">

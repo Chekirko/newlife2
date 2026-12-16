@@ -84,7 +84,7 @@ Bright `.bg-grad` remains for decoration. Ministry card captions use an **opaque
 - Header nav: active item gets `aria-current="page"` (via `usePathname()`); the "Про нас" dropdown is a keyboard-operable disclosure (`aria-haspopup`/`aria-expanded`, opens on click+hover, closes on Escape/blur); mobile toggle has `aria-expanded`. The closed mobile menu is inert. Escape returns focus to the toggle. Moving focus outside the header closes the menu. Decorative `<i class="fa…">` icons are `aria-hidden="true"`.
 - «Що ви знайдете» на головній зникає разом із заголовком, якщо немає карток із назвою й описом. Без фото картка показує текст без порожнього місця для зображення та без іконки при наведенні.
 - Homepage FAQ uses grouped native `details` and `summary` with the first answer open initially. Without a complete question and answer, the entire section including its contact sidebar is hidden. The “Як нас знайти” link targets `/contact#map` with clearance for the fixed header.
-- Section heroes (`PageHero` + news/events detail) render the background via `next/image` (`fill priority`), not CSS `background-image`.
+- `PageHero` renders the background through `ImageWithFallback` and `next/image` (`fill priority`).
 
 ## Typography
 
@@ -134,7 +134,9 @@ Bright `.bg-grad` remains for decoration. Ministry card captions use an **opaque
 Статичний серверний блок з одним видимим H1, фото громади й двома посиланнями на `/contact#map` та `/about`. У Studio відкрийте «Головна сторінка» → «Перший екран». Фото, точка фокуса, тексти та підписи обох кнопок редагуються у `hero`. Маршрути задано в компоненті. Для екранів до 767 px використовується кадр 4:5, для ширших — 16:9. `getImageProps` формує адаптивні варіанти напряму через Sanity CDN з якістю 90.
 
 ### Frosted Glass Hero (PageHero component)
-Used on: History, Ministry Detail pages
+Спільна обкладинка внутрішніх сторінок, зокрема окремих новин і подій. Мінімальна висота 350 px, від `lg` — 450 px. Довгі назви переносяться, за потреби обкладинка росте разом із текстом.
+
+Навігація «Хлібні крихти» містить посилання на батьківські сторінки. Останній елемент без посилання має `aria-current="page"`. Роздільники приховані від читачів екрана.
 ```
 - Background image with `bg-black/55` overlay
 - Centered card with `backdrop-filter: blur(16px)`

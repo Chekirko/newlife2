@@ -46,6 +46,12 @@ async function check() {
     assert.doesNotMatch(html, /placeholder\.jpg/)
     assert.equal(html.includes('0123456789abcdef'), image === photo)
     const article = await detail()
+    const trail = article.match(/<nav aria-label="Хлібні крихти">(.*?)<\/nav>/)?.[1]
+    assert.ok(trail)
+    assert.deepEqual(trail.match(/href="[^"]+"/g), ['href="/"', 'href="/news"'])
+    assert.equal(trail.match(/<li\b/g)?.length, 3)
+    assert.equal(trail.match(/aria-hidden="true">\/</g)?.length, 2)
+    assert.match(trail, /aria-current="page"[^>]*>Зустріч</)
     const data = JSON.parse(article.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1] ?? '')
     assert.equal(data['@type'], 'NewsArticle')
     assert.equal('image' in data, image === photo)

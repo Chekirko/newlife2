@@ -34,6 +34,10 @@ async function check() {
     const list = renderToStaticMarkup(await EventsPage({ searchParams: Promise.resolve({}) }))
     assert.deepEqual(list.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2', '<h2'])
     const detail = renderToStaticMarkup(await EventDetailPage({ params: Promise.resolve({ slug: event.slug }) }))
+    const trail = detail.match(/<nav aria-label="Хлібні крихти">(.*?)<\/nav>/)?.[1]
+    assert.ok(trail)
+    assert.deepEqual(trail.match(/href="[^"]+"/g), ['href="/"', 'href="/events"'])
+    assert.match(trail, /aria-current="page"[^>]*>Зустріч</)
     const data = JSON.parse(detail.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1] ?? '')
     assert.equal('image' in data, image === photo)
     assert.equal(detail.includes('q=100'), image === photo)
