@@ -6,6 +6,14 @@ for (const page of ['history', 'contact']) {
   const html = readFileSync('.next/server/app/' + page + '.html', 'utf8')
   const main = html.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1]
   assert.ok(main, page)
+  if (page === 'contact') {
+    const target = main.indexOf('id="map"')
+    const address = main.indexOf('>Адреса</h3>')
+    const phone = main.indexOf('href="tel:')
+    const map = main.indexOf('<iframe')
+    assert.ok(target >= 0 && target < address && address < phone && phone < map,
+      'The mobile #map link must lead to the address and phone before the iframe')
+  }
   const headings = [...main.matchAll(/<h([1-6])\b[^>]*>(.*?)<\/h\1>/gs)]
   const levels = headings.map(([, level]) => Number(level))
   assert.deepEqual(levels.slice(0, 2), [1, 2], page)

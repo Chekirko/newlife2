@@ -11,6 +11,7 @@ import {
   EVENT_BY_SLUG_QUERY, EVENTS_COUNT_QUERY, EVENTS_PAGINATED_QUERY, EVENTS_RECENT_QUERY,
 } from '@/app/(front)/events/queries'
 import { client } from '@/sanity/lib/client'
+import { CHURCH } from '@/lib/church'
 
 Object.assign(globalThis, { React })
 Object.assign(process.env, { NODE_ENV: 'test' })
@@ -18,14 +19,16 @@ Object.assign(process.env, { NODE_ENV: 'test' })
 async function check() {
   const photo = { asset: { _ref: 'image-0123456789abcdef0123456789abcdef01234567-800x600-jpg' } }
   const event = {
-    _id: '1', slug: 'meeting', title: 'Зустріч', type: 'подія',
+    _id: '1', slug: 'meeting', title: 'Зустріч', type: 'подія', current: true,
+    location: CHURCH.name as string | null,
     startDate: '2026-12-20T09:00:00Z', description: 'Запрошуємо', image: null as unknown,
   }
   let count = 1
   mock.method(client, 'fetch', async (query: string) => {
     if (query === EVENT_BY_SLUG_QUERY) return event
     if (query === EVENTS_COUNT_QUERY) return 1
-    if (query === EVENTS_PAGINATED_QUERY || query === EVENTS_RECENT_QUERY) return [event]
+    if (query === EVENTS_PAGINATED_QUERY) return [event]
+    if (query === EVENTS_RECENT_QUERY) return [event, { ...event, _id: '2', slug: 'other' }]
     if (query === EVENTS_QUERY) return count === 1 ? [event] : [event, { ...event, _id: '2' }]
     return []
   })
@@ -40,10 +43,15 @@ async function check() {
     assert.match(trail, /aria-current="page"[^>]*>Зустріч</)
     const data = JSON.parse(detail.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1] ?? '')
     assert.equal('image' in data, image === photo)
+    assert.equal(data.location.address.streetAddress, CHURCH.address.street)
+    assert.ok(detail.includes(CHURCH.address.full))
     assert.equal(detail.includes('q=100'), image === photo)
     assert.match(detail, /Запрошуємо/)
     assert.doesNotMatch(list, /placeholder\.jpg/)
     assert.match(list, /href="\/events\/meeting"/)
+    const aside = list.split('<aside')[1]
+    assert.doesNotMatch(aside, /href="\/events\/meeting"/)
+    assert.match(aside, /href="\/events\/other"/)
     for (const width of [140, 900]) {
       assert.equal(list.includes(`w%3D${width}`), image === photo, `Image width ${width}`)
     }
@@ -59,7 +67,24 @@ async function check() {
       assert.equal(html.includes('0123456789abcdef'), image === photo)
     }
   }
-  console.log('Event images OK')
+  const detail = async () => renderToStaticMarkup(await EventDetailPage({ params: Promise.resolve({ slug: event.slug }) }))
+  for (const location of [null, ' ', 'Інша зала']) {
+    event.location = location
+    const html = await detail()
+    assert.doesNotMatch(html, /"@type":"Event"/)
+    assert.ok(!html.includes(CHURCH.address.street))
+    if (location?.trim()) assert.ok(html.includes(location))
+  }
+  event.location = CHURCH.address.full
+  event.type = 'оголошення'
+  assert.doesNotMatch(await detail(), /"@type":"Event"/)
+  event.type = 'подія'
+  event.current = false
+  const archive = await detail()
+  assert.doesNotMatch(archive, /"@type":"Event"/)
+  assert.match(archive, /Архів/)
+  assert.match(renderToStaticMarkup(await EventsPage({ searchParams: Promise.resolve({}) })), /Архів/)
+  console.log('Event images, archive and venue OK')
 }
 
 check().catch((error) => {

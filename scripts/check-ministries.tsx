@@ -34,6 +34,7 @@ async function check() {
     assert.deepEqual(html.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2', '<h2'])
     assert.match(html, /<h2\b[^>]*>Інші служіння<\/h2>/)
     assert.match(html, /<h2\b[^>]*>Хочете долучитися\?<\/h2>/)
+    assert.match(html, /href="\/contact"/)
     assert.doesNotMatch(html, /Відповідальн|href="\/team\//)
   }
   ministry.leaders = [null, first, null]

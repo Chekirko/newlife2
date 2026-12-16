@@ -1,5 +1,11 @@
 # UI Context
 
+## Повернення до медіатеки
+
+Після «Назад» або «Вперед» фільтри `/media` мають відповідати адресі. Якщо параметри `category`, `speaker` або `q` відрізняються від параметрів збереженої серверної добірки, галерея повторює пошук. Пряме відкриття узгодженої сторінки обходиться без повторного запиту.
+
+Для перевірки ввести «Дух» і впродовж 350 мс вибрати «Проповіді». Запам’ятати порядок карток, перейти на головну через хлібні крихти, натиснути «Назад». Звірити поле, активну категорію, кількість і порядок відео з прямим відкриттям отриманого посилання.
+
 ## Клавіатурна навігація в шапці
 
 Перший Tab показує «Перейти до вмісту». Enter переносить фокус на `main#main-content`. Прихована після прокрутки верхня смуга та закриті меню мають `inert`. Обидві версії шапки використовують `nav` з назвою «Основна навігація».
@@ -8,7 +14,15 @@
 
 ## Сторінки списків новин і подій
 
+На вузькому екрані спочатку йде основний список, за ним бічна панель. Панель не повторює записи з поточної сторінки. Мобільне прев’ю афіші вміщується по висоті без обрізання.
+
+Спершу показуємо актуальні події від найближчої, потім архів від найновішої. Позначка «Архів» є на картці та в деталях. Для події межа проходить опівночі за Києвом, для оголошення — за `activeUntil` або `startDate`. Дата новини теж відображається за Києвом.
+
 Якщо номер сторінки неправильний або такої сторінки вже немає, відкривається початок відповідного списку. У новинах зберігаємо вибрану категорію. Порожня перша сторінка залишається доступною з поясненням.
+
+## Контактна форма
+
+Коли JavaScript вимкнено, замість полів форми показуємо пояснення та пряме посилання на публічну пошту з налаштувань сайту. При помилці надсилання з JavaScript введені дані залишаються у формі.
 
 ## Обкладинки відео
 
@@ -89,7 +103,8 @@ Bright `.bg-grad` remains for decoration. Ministry card captions use an **opaque
 - Skip-link (`Перейти до вмісту`) targets `<main id="main-content">` in `app/(front)/layout.tsx`.
 - Header nav: active item gets `aria-current="page"` (via `usePathname()`); the "Про нас" dropdown is a keyboard-operable disclosure (`aria-haspopup`/`aria-expanded`, opens on click+hover, closes on Escape/blur); mobile toggle has `aria-expanded`. The closed mobile menu is inert. Escape returns focus to the toggle. Moving focus outside the header closes the menu. Decorative `<i class="fa…">` icons are `aria-hidden="true"`.
 - «Що ви знайдете» на головній зникає разом із заголовком, якщо немає карток із назвою й описом. Без фото картка показує текст без порожнього місця для зображення та без іконки при наведенні.
-- Homepage FAQ uses grouped native `details` and `summary` with the first answer open initially. Without a complete question and answer, the entire section including its contact sidebar is hidden. The “Як нас знайти” link targets `/contact#map` with clearance for the fixed header.
+- Homepage FAQ uses grouped native `details` and `summary` with the first answer open initially. Without a complete question and answer, the entire section including its contact sidebar is hidden.
+- «Як нас знайти» веде на `/contact#map`. Якір стоїть на спільній сітці контактів і карти з відступом під фіксовану шапку. На телефоні спочатку видно адресу, далі йдуть інші контакти, розклад і карта. На комп’ютері адреса й карта поруч.
 - `PageHero` renders the background through `ImageWithFallback` and `next/image` (`fill priority`).
 
 ## Typography

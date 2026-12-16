@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict'
-import { formatEventDate, formatEventDay, startOfKyivDay } from '../lib/utils'
+import { formatDate, formatEventDate, formatEventDay, startOfKyivDay } from '../lib/utils'
+
+assert.equal(formatDate('2026-12-12T22:30:00Z'), '13 грудня 2026')
+assert.equal(formatDate('2026-07-10T21:30:00Z'), '11 липня 2026')
+assert.equal(formatDate('2026-07-10'), '10 липня 2026')
 
 assert.equal(formatEventDate('2026-10-11T08:00:00Z'), '11 жовтня 2026, 11:00')
 assert.equal(formatEventDate('2026-12-12T22:30:00Z'), '13 грудня 2026, 00:30')

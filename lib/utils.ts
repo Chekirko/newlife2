@@ -2,17 +2,6 @@
 // Shared utility functions
 // ============================================
 
-const MONTHS_UK = [
-  'січня', 'лютого', 'березня', 'квітня', 'травня', 'червня',
-  'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня',
-]
-
-/** Format ISO date string to Ukrainian readable format: "25 грудня 2025" */
-export function formatDate(isoDate: string): string {
-  const d = new Date(isoDate)
-  return `${d.getDate()} ${MONTHS_UK[d.getMonth()]} ${d.getFullYear()}`
-}
-
 export const EVENT_TIME_ZONE = 'Europe/Kyiv'
 
 const eventDay = new Intl.DateTimeFormat('uk-UA', {
@@ -22,9 +11,12 @@ const eventTime = new Intl.DateTimeFormat('uk-UA', {
   timeZone: EVENT_TIME_ZONE, hour: '2-digit', minute: '2-digit',
 })
 
-export function formatEventDay(isoDate: string): string {
+/** Calendar dates on the site follow Kyiv regardless of the server time zone. */
+export function formatDate(isoDate: string): string {
   return eventDay.format(new Date(isoDate)).replace(/\s*р\.$/, '')
 }
+
+export const formatEventDay = formatDate
 
 export function formatEventDate(isoDate: string): string {
   return `${formatEventDay(isoDate)}, ${eventTime.format(new Date(isoDate))}`

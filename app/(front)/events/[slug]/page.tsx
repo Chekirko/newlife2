@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { toPlainText } from '@portabletext/react'
@@ -11,9 +12,13 @@ import { getPageHeroes } from '@/lib/page-heroes'
 import { pageUrls, SITE_URL } from '@/lib/site'
 import { formatEventDate, jsonLdHtml } from '@/lib/utils'
 import type { SanityEvent } from '@/sanity/lib/types'
-import { EVENT_BY_SLUG_QUERY } from '../queries'
+import { EVENT_BY_SLUG_QUERY, eventTimeParams } from '../queries'
 
 export const revalidate = 60 // Revalidate page every 60 seconds
+
+const getEvent = cache((slug: string) =>
+  client.fetch<(SanityEvent & { current: boolean }) | null>(EVENT_BY_SLUG_QUERY, { slug, ...eventTimeParams() }),
+)
 
 export async function generateMetadata({
   params,
@@ -21,7 +26,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const event = await client.fetch<SanityEvent | null>(EVENT_BY_SLUG_QUERY, { slug })
+  const event = await getEvent(slug)
   if (!event) return { title: 'Подію не знайдено' }
 
   const plainDescription =
@@ -41,7 +46,7 @@ export default async function EventDetailPage({
 }) {
   const { slug } = await params
   const [event, settings, heroes] = await Promise.all([
-    client.fetch<SanityEvent | null>(EVENT_BY_SLUG_QUERY, { slug }),
+    getEvent(slug),
     getSiteSettings(),
     getPageHeroes(),
   ])
@@ -51,9 +56,11 @@ export default async function EventDetailPage({
   const image = hasImageAsset(event.image) ? event.image : null
   const original = image ? originalImageUrl(image) : null
 
-  // Event JSON-LD — only for actual events (not announcements).
+  // A free-text venue alone does not establish the church's postal address.
+  const location = event.location?.trim()
+  const atChurch = location === settings.name || location === settings.address.full
   const eventJsonLd =
-    event.type === 'подія'
+    event.type === 'подія' && event.current && atChurch
       ? {
           '@context': 'https://schema.org',
           '@type': 'Event',
@@ -62,7 +69,7 @@ export default async function EventDetailPage({
           eventStatus: 'https://schema.org/EventScheduled',
           location: {
             '@type': 'Place',
-            name: event.location || settings.name,
+            name: settings.name,
             address: {
               '@type': 'PostalAddress',
               streetAddress: settings.address.street,
@@ -115,12 +122,12 @@ export default async function EventDetailPage({
                 {formatEventDate(event.startDate)}
               </span>
               <span className="bg-grad-readable text-white text-xs font-semibold px-3 py-1 rounded">
-                {badge}
+                {!event.current && 'Архів · '}{badge}
               </span>
-              {event.location && (
+              {location && (
                 <span className="flex items-center gap-1.5 text-sm text-gray-500">
                   <i className="fas fa-map-marker-alt" />
-                  {event.location}
+                  {atChurch ? `${settings.name}, ${settings.address.full}` : location}
                 </span>
               )}
             </div>

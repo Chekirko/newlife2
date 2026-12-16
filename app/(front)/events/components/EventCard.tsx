@@ -5,6 +5,7 @@ interface EventCardProps {
   title: string
   slug: string
   date: string
+  archived: boolean
   type: string
   tag: string | null
   description: string | null
@@ -12,7 +13,7 @@ interface EventCardProps {
   imageDimensions?: { width: number; height: number } | null
 }
 
-export function EventCard({ title, slug, date, type, tag, description, imageUrl, imageDimensions }: EventCardProps) {
+export function EventCard({ title, slug, date, archived, type, tag, description, imageUrl, imageDimensions }: EventCardProps) {
   const badge = tag || (type === 'оголошення' ? 'Оголошення' : 'Подія')
 
   return (
@@ -26,15 +27,15 @@ export function EventCard({ title, slug, date, type, tag, description, imageUrl,
             width={imageDimensions?.width || 1200}
             height={imageDimensions?.height || 675}
             sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 37vw"
-            className="w-full h-auto"
+            className="w-full h-auto max-sm:max-h-44 max-sm:object-contain"
           />
         </Link>
       </div>
 
       {/* Content */}
-      <div className="p-6">
-        <span className="inline-block mb-3 bg-grad-readable text-white text-xs font-semibold px-3 py-1.5 rounded">
-          {badge}
+      <div className="p-4 sm:p-6">
+        <span className="inline-block mb-2 sm:mb-3 bg-grad-readable text-white text-xs font-semibold px-3 py-1.5 rounded">
+          {archived && 'Архів · '}{badge}
         </span>
         {/* Meta */}
         <div className="flex items-center gap-3 text-xs text-gray-500 mb-3">

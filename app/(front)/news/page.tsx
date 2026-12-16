@@ -75,7 +75,8 @@ export default async function NewsPage({ searchParams }: ListPageProps) {
   const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE)
 
   // Transform recent posts for sidebar
-  const recentPosts: RecentPostTransformed[] = recentRaw.map((p) => ({
+  const otherPosts = recentRaw.filter(p => !newsRaw.some(item => item._id === p._id))
+  const recentPosts: RecentPostTransformed[] = otherPosts.map((p) => ({
     _id: p._id,
     title: p.title,
     slug: p.slug,
@@ -102,7 +103,7 @@ export default async function NewsPage({ searchParams }: ListPageProps) {
         <div className="container-larexa">
           <div className="flex flex-wrap -mx-4">
             {/* -------- MAIN CONTENT (9 col) -------- */}
-            <div className="w-full md:w-3/4 px-4 order-2 md:order-1">
+            <div className="w-full md:w-3/4 px-4">
               {/* Active category badge */}
               {category && (
                 <div className="mb-6 flex items-center gap-3">
@@ -162,7 +163,7 @@ export default async function NewsPage({ searchParams }: ListPageProps) {
             </div>
 
             {/* -------- SIDEBAR (3 col) -------- */}
-            <aside className="w-full md:w-1/4 px-4 order-1 md:order-2 mb-8 md:mb-0">
+            <aside className="w-full md:w-1/4 px-4 mb-8 md:mb-0">
               {/* Categories */}
               <SidebarCategories
                 categories={categories}

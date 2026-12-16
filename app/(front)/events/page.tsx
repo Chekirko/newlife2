@@ -13,6 +13,7 @@ import {
   EVENTS_PAGINATED_QUERY,
   EVENTS_COUNT_QUERY,
   EVENTS_RECENT_QUERY,
+  eventTimeParams,
 } from './queries'
 import { EventCard } from './components/EventCard'
 import { EventsPagination } from './components/EventsPagination'
@@ -46,19 +47,21 @@ export default async function EventsPage({ searchParams }: ListPageProps) {
   const count = client.fetch<number>(EVENTS_COUNT_QUERY)
   if (currentPage > 1 && start >= await count) redirect(firstPage)
 
+  const time = eventTimeParams()
   const [eventsRaw, totalCount, recentRaw, heroes] = await Promise.all([
-    client.fetch<SanityEvent[]>(EVENTS_PAGINATED_QUERY, { start, end }),
+    client.fetch<(SanityEvent & { current: boolean })[]>(EVENTS_PAGINATED_QUERY, { start, end, ...time }),
     count,
     client.fetch<
       Array<{ _id: string; title: string; slug: string; startDate: string; image: unknown }>
-    >(EVENTS_RECENT_QUERY),
+    >(EVENTS_RECENT_QUERY, time),
     getPageHeroes(),
   ])
 
   if (currentPage > 1 && !eventsRaw.length) redirect(firstPage)
   const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE)
 
-  const recentEvents: RecentEventTransformed[] = recentRaw.map((e) => ({
+  const otherEvents = recentRaw.filter(e => !eventsRaw.some(item => item._id === e._id))
+  const recentEvents: RecentEventTransformed[] = otherEvents.map((e) => ({
     _id: e._id,
     title: e.title,
     slug: e.slug,
@@ -85,7 +88,7 @@ export default async function EventsPage({ searchParams }: ListPageProps) {
         <div className="container-larexa">
           <div className="flex flex-wrap -mx-4">
             {/* -------- MAIN CONTENT -------- */}
-            <div className="w-full md:w-3/4 px-4 order-2 md:order-1">
+            <div className="w-full md:w-3/4 px-4">
               {eventsRaw.length > 0 ? (
                 <div className="columns-1 sm:columns-2 gap-6 mb-8">
                 {eventsRaw.map((e) => (
@@ -94,6 +97,7 @@ export default async function EventsPage({ searchParams }: ListPageProps) {
                     title={e.title}
                     slug={e.slug}
                     date={formatEventDate(e.startDate)}
+                    archived={!e.current}
                     type={e.type}
                     tag={e.tag}
                     description={e.description}
@@ -120,7 +124,7 @@ export default async function EventsPage({ searchParams }: ListPageProps) {
             </div>
 
             {/* -------- SIDEBAR -------- */}
-            <aside className="w-full md:w-1/4 px-4 order-1 md:order-2 mb-8 md:mb-0">
+            <aside className="w-full md:w-1/4 px-4 mb-8 md:mb-0">
               <SidebarRecentEvents events={recentEvents} />
 
               {/* CTA box */}

@@ -73,7 +73,7 @@ export default async function ContactPage() {
           </div>
 
           {/* 3-Column Grid: Info | Map | Form */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div id="map" className="grid grid-cols-1 md:grid-cols-12 gap-6 scroll-mt-[140px] lg:scroll-mt-[180px]">
             {/* Contact Info Card — dark background with image overlay */}
             <div className="md:col-span-3">
               <div
@@ -123,7 +123,7 @@ export default async function ContactPage() {
             </div>
 
             {/* Google Map */}
-            <div id="map" className="md:col-span-3 scroll-mt-[140px] lg:scroll-mt-[180px]">
+            <div className="md:col-span-3">
               <MapEmbed
                 src={googleMapsEmbed}
                 className="h-full min-h-[400px] md:min-h-0"
@@ -133,7 +133,7 @@ export default async function ContactPage() {
             {/* Contact Form */}
             <div className="md:col-span-6">
               <div className="h-full bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-gray-100 p-6 md:p-8">
-                <ContactForm />
+                <ContactForm email={email} />
               </div>
             </div>
           </div>

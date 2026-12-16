@@ -44,7 +44,16 @@ async function check() {
       assert.equal(card.includes('alt="Анна"'), photo === portrait)
     }
   }
-  console.log('Team portraits and Person JSON-LD OK')
+  member.category = ['ordained', 'candidate', 'responsible']
+  member.candidateTitle = 'Кандидат в пресвітери'
+  member.responsibility = ['Освіта', 'Хор']
+  const profile = renderToStaticMarkup(await TeamMemberPage({ params: Promise.resolve({ slug: member.slug }) }))
+  const roles = [member.title, member.candidateTitle, ...member.responsibility]
+  const person = JSON.parse(profile.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1] ?? '')
+  assert.equal(person.jobTitle, roles.join(', '))
+  for (const role of roles) assert.ok(profile.includes(`>${role}</span>`), `Missing role: ${role}`)
+  assert.equal(profile.match(/<h1\b/g)?.length, 1)
+  console.log('Team portraits, visible roles and Person JSON-LD OK')
 }
 
 void check()

@@ -1,13 +1,27 @@
 import { defineQuery } from 'next-sanity'
+import { startOfKyivDay } from '@/lib/utils'
 
 // ============================================
 // EVENTS LIST PAGE QUERIES (pagination, sidebar, detail)
 // ============================================
 
-/** Paginated events/announcements, newest first (incl. past). Params: $start, $end */
+export function eventTimeParams(now = new Date()) {
+  return { today: startOfKyivDay(now), now: now.toISOString() }
+}
+
+// Same cutoffs as the homepage: Kyiv calendar day for events, exact deadline for notices.
+const CURRENT = `select(
+  type == "подія" => dateTime(startDate) >= dateTime($today),
+  dateTime(coalesce(activeUntil, startDate)) >= dateTime($now)
+)`
+
+/** Nearest first, then the archive newest first. Sort before slicing across pages. */
 export const EVENTS_PAGINATED_QUERY = defineQuery(`
-  *[_type == "event" && defined(startDate)] | order(startDate desc) [$start...$end] {
+  *[_type == "event" && defined(startDate)] {
+    _id, startDate, "current": ${CURRENT}, type, title, slug, tag, description, image
+  } | order(current desc, select(current => dateTime(startDate)) asc, dateTime(startDate) desc, _id asc) [$start...$end] {
     _id,
+    current,
     type,
     title,
     "slug": slug.current,
@@ -24,9 +38,9 @@ export const EVENTS_COUNT_QUERY = defineQuery(`
   count(*[_type == "event" && defined(startDate)])
 `)
 
-/** 10 most recent events for the sidebar */
+/** Current items only; the page removes duplicates already in the main list. */
 export const EVENTS_RECENT_QUERY = defineQuery(`
-  *[_type == "event" && defined(startDate)] | order(startDate desc) [0...10] {
+  *[_type == "event" && defined(startDate) && ${CURRENT}] | order(dateTime(startDate) asc, _id asc) [0...10] {
     _id,
     title,
     "slug": slug.current,
@@ -39,6 +53,7 @@ export const EVENTS_RECENT_QUERY = defineQuery(`
 export const EVENT_BY_SLUG_QUERY = defineQuery(`
   *[_type == "event" && slug.current == $slug][0] {
     _id,
+    "current": ${CURRENT},
     type,
     title,
     "slug": slug.current,

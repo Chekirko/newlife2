@@ -32,7 +32,7 @@ export function NewsCard({ title, slug, date, mainCategory, text, imageUrl }: Ne
       </div>
 
       {/* Content */}
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         {/* Meta */}
         <div className="flex items-center gap-3 text-xs text-gray-500 mb-3">
           <span className="flex items-center gap-1.5">

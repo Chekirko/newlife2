@@ -34,6 +34,7 @@
 - `app/(front)/components/` — Компоненти ТІЛЬКИ для homepage
 - `app/(front)/news/components/` — Компоненти ТІЛЬКИ для сторінок новин
 - `app/(front)/events/` — Сторінки подій/оголошень (`/events`, `/events/[slug]`) + `components/` (EventCard, SidebarRecentEvents, EventsPagination) — структура дзеркалить `news/`
+  - Запити календаря отримують `today` (київська північ у UTC) та `now` з одного моменту часу. У GROQ визначаємо актуальність до пагінації. Деталь і список використовують однаковий вираз `CURRENT`. Для JSON-LD `Event` потрібна актуальна подія з явно заданою назвою церкви або її повною адресою з `getSiteSettings()`. Інші місця з вільного поля показуємо як текст без підстановки адреси церкви.
 - Для подій `lib/utils.ts` використовує `Europe/Kyiv`. На головній `startOfKyivDay(now)` дає київську північ у UTC для `$today`. У `EVENTS_QUERY` порівняння через `dateTime()` залишає подію до кінця її київської доби, а оголошення — до `activeUntil` включно або до `startDate`, якщо дедлайн відсутній.
 - `app/(front)/ministries/components/` — Компоненти ТІЛЬКИ для списку служінь
 - `app/(front)/ministries/[slug]/components/` — Компоненти для деталей служіння

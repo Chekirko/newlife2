@@ -25,7 +25,8 @@ async function check() {
     if (params?.slug === news.slug) return news
     if (query === NEWS_COUNT_QUERY) return 1
     if (query === NEWS_CATEGORIES_QUERY) return ['Свята']
-    if (query === NEWS_QUERY || query === NEWS_PAGINATED_QUERY || query === NEWS_RECENT_QUERY) return [news]
+    if (query === NEWS_QUERY || query === NEWS_PAGINATED_QUERY) return [news]
+    if (query === NEWS_RECENT_QUERY) return [news, { ...news, _id: '2', slug: 'other' }]
     return []
   })
   const detail = async () => renderToStaticMarkup(await NewsDetailPage({ params: Promise.resolve({ slug: news.slug }) }))
@@ -35,6 +36,9 @@ async function check() {
     assert.deepEqual(list.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2', '<h2', '<h2'])
     assert.doesNotMatch(list, /placeholder\.jpg/)
     assert.match(list, /href="\/news\/meeting"/)
+    const aside = list.split('<aside')[1]
+    assert.doesNotMatch(aside, /href="\/news\/meeting"/)
+    assert.match(aside, /href="\/news\/other"/)
     for (const width of [140, 1200]) assert.equal(list.includes(`w%3D${width}`), image === photo)
     const home = await HomePage()
     const slider = React.Children.toArray(home.props.children).find(

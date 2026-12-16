@@ -79,6 +79,29 @@ export function MediaGallery({
     })
   }, [startTransition])
 
+  // Back/Forward can restore the original server batch alongside a newer shallow URL.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const restored = {
+      category: params.get('category') ?? '',
+      speaker: params.get('speaker') ?? '',
+      q: params.get('q') ?? '',
+    }
+    const matchesBatch = restored.category === initialCategory &&
+      restored.speaker === initialSpeaker && restored.q === initialQ
+    const version = filterVersion.current
+    const timer = matchesBatch ? undefined : setTimeout(() => {
+      if (version !== filterVersion.current) return
+      setSearch(restored.q)
+      applyFilter(restored)
+    }, 0)
+    return () => {
+      clearTimeout(timer)
+      // A late response must not replace the URL of the page we navigated to.
+      filterVersion.current += 1
+    }
+  }, [initialCategory, initialSpeaker, initialQ, applyFilter])
+
   // A category or speaker change commits the current text and cancels the pending search.
   useEffect(() => {
     if (search === q) return
@@ -239,11 +262,11 @@ export function MediaGallery({
           >
             {isPending ? (
               <>
-                <i className="fas fa-spinner fa-spin" /> Завантаження…
+                <i className="fas fa-spinner fa-spin" aria-hidden="true" /> Завантаження…
               </>
             ) : (
               <>
-                <i className="fas fa-arrow-down" /> Завантажити ще
+                <i className="fas fa-arrow-down" aria-hidden="true" /> Завантажити ще
               </>
             )}
           </button>

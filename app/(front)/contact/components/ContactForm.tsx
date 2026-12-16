@@ -8,7 +8,7 @@ const emptyForm: ContactValues = { name: '', email: '', subject: '', message: ''
 const inputClass = 'w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50/50 text-sm text-gray-800 placeholder:text-gray-500 focus:border-primary-text focus:ring-2 focus:ring-primary-text transition-all aria-invalid:border-danger'
 const labelClass = 'block text-sm font-medium text-gray-800 mb-1.5'
 
-export function ContactForm() {
+export function ContactForm({ email }: { email: string }) {
   const [formData, setFormData] = useState(emptyForm)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [result, setResult] = useState<ContactResult | null>(null)
@@ -53,7 +53,13 @@ export function ContactForm() {
       <h3 className="text-2xl font-heading font-bold text-gray-800 mb-2">
         {'Зв\'язатися з нами'}
       </h3>
-      <p className="text-gray-500 mb-6 text-sm">
+      <noscript>
+        <p className="text-sm text-gray-800">
+          Для надсилання форми потрібен JavaScript. Напишіть нам на{' '}
+          <a href={`mailto:${email}`} className="text-primary-text underline wrap-anywhere">{email}</a>.
+        </p>
+      </noscript>
+      <p className="text-gray-500 mb-6 text-sm [@media(scripting:none)]:hidden">
         Якщо у вас є запитання чи потреба в молитві, напишіть нам. Усі поля обов’язкові.
       </p>
 
@@ -72,7 +78,7 @@ export function ContactForm() {
         )}
       </div>
 
-      <form ref={formRef} method="post" onSubmit={handleSubmit} className="space-y-4" aria-busy={isSubmitting}>
+      <form ref={formRef} method="post" onSubmit={handleSubmit} className="space-y-4 [@media(scripting:none)]:hidden" aria-busy={isSubmitting}>
         <fieldset disabled={isSubmitting} className="space-y-4">
           <legend className="sr-only">Ваше звернення</legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

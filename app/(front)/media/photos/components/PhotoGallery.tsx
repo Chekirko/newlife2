@@ -94,7 +94,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
             }}
             className="bg-grad-readable inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold text-white shadow-sm transition-[background-position] duration-300"
           >
-            <i className="fas fa-arrow-down" /> Завантажити ще
+            <i className="fas fa-arrow-down" aria-hidden="true" /> Завантажити ще
           </button>
         </div>
       )}
