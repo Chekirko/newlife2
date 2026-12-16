@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { FeaturedSermon } from '@/app/(front)/components/FeaturedSermon'
 import { MediaCard } from '@/app/(front)/media/components/MediaCard'
 import MediaPage from '@/app/(front)/media/page'
+import PhotosPage from '@/app/(front)/media/photos/page'
 import { MEDIA_SEARCH_QUERY } from '@/app/(front)/media/queries'
 import { toMediaCard, type RawMediaItem } from '@/lib/media'
 import { client } from '@/sanity/lib/client'
@@ -65,6 +66,9 @@ async function check() {
   const noResults = renderToStaticMarkup(await MediaPage({ searchParams: Promise.resolve({ q: 'zzz' }) }))
   assert.deepEqual(noResults.match(/<h[1-6]\b/g), ['<h1', '<h2'])
   assert.match(noResults, /<h2\b[^>]*>Нічого не знайдено<\/h2>/)
+  const emptyGallery = renderToStaticMarkup(await PhotosPage())
+  assert.deepEqual(emptyGallery.match(/<h[1-6]\b/g), ['<h1', '<h2'])
+  assert.match(emptyGallery, /<h2\b[^>]*>Поки немає фото<\/h2>/)
   console.log('Media covers OK')
 }
 
