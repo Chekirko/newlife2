@@ -196,7 +196,8 @@ function TimelineCard({ item }: { item: (typeof timelineEvents)[number] }) {
 
       {item.type === 'video' && item.videoId && (
         <div className="w-full relative pt-[56.25%]">
-          <iframe 
+          <iframe
+            title={`Відео — ${item.title}`}
             src={`https://player.vimeo.com/video/${item.videoId}?title=0&byline=0&portrait=0`}
             className="absolute top-0 left-0 w-full h-full"
             frameBorder="0"

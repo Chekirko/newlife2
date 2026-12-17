@@ -16,7 +16,7 @@ const csp = [
   "img-src 'self' data: https://cdn.sanity.io https://img.youtube.com",
   "font-src 'self' data:",
   "connect-src 'self' https://*.sanity.io",
-  "frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube-nocookie.com https://www.youtube.com",
+  "frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com/video/",
   "frame-ancestors 'self'",
   "form-action 'self'",
 ].join("; ");
