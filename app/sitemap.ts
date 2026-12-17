@@ -18,16 +18,15 @@ const SITEMAP_QUERY = defineQuery(`{
   "events": *[_type == "event" && defined(slug.current) && defined(startDate)]{ "slug": slug.current, _updatedAt }
 }`)
 
-type SlugDoc = { slug: string | null; _updatedAt: string }
+type SlugDoc = { slug: string | null; _updatedAt: string | null }
 type SitemapData = { news: SlugDoc[]; ministries: SlugDoc[]; team: SlugDoc[]; events: SlugDoc[] }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const data = await client.fetch<SitemapData>(SITEMAP_QUERY)
-  const now = new Date()
 
+  // Regenerating the sitemap does not mean the page content changed.
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${SITE_URL}${route}`,
-    lastModified: now,
     changeFrequency: 'weekly',
     priority: route === '' ? 1 : 0.7,
   }))
@@ -41,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((d) => d.slug)
     .map((d) => ({
       url: `${SITE_URL}${d.base}/${d.slug}`,
-      lastModified: d._updatedAt ? new Date(d._updatedAt) : now,
+      lastModified: d._updatedAt ? new Date(d._updatedAt) : undefined,
       changeFrequency: 'weekly',
       priority: 0.6,
     }))
