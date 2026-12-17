@@ -11,9 +11,6 @@ export const metadata: Metadata = {
   openGraph: defaultOpenGraph,
   twitter: {
     card: "summary_large_image",
-    title: "Церква «Нове Життя»",
-    description: "Євангельська церква в Бориславі",
-    images: ["/images/hero-church-1.jpg"],
   },
 };
 

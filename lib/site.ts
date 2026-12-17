@@ -22,9 +22,8 @@ export const SITE_URL = (
     : 'https://newlife.church')
 ).replace(/\/+$/, '')
 
+// Leave title and description unset so Next.js uses each page's metadata.
 export const defaultOpenGraph = {
-  title: 'Церква «Нове Життя»',
-  description: 'Євангельська церква в Бориславі',
   siteName: 'Церква «Нове Життя»',
   locale: 'uk_UA',
   type: 'website',

@@ -112,6 +112,7 @@ Whenever a new public page or a new Sanity content type with a public detail rou
 - **Add JSON-LD** appropriate to the new page type (load the `schema-markup` skill): Article/NewsArticle, Event, Person, BreadcrumbList, etc. Absolute URLs come from `SITE_URL` (`lib/site.ts`).
 - **Render JSON-LD safely.** Serialize with `jsonLdHtml()` from `lib/utils.ts` (escapes `<` → `<`) inside `dangerouslySetInnerHTML` — never raw `JSON.stringify`, so CMS content containing `</script>` cannot break out of the `<script>` tag.
 - **Canonical + social.** Use `...pageUrls(canonical)` from `lib/site.ts` to set `alternates.canonical` and `openGraph.url` together. Build detail paths from the slug and list URLs with `listPagination`. Pages with custom Open Graph metadata such as `/about` must also match their canonical URL. Root `app/layout.tsx` sets `metadataBase`, shared Open Graph defaults and Twitter `summary_large_image`. Keep both page URLs out of the root layout.
+- **Sharing cards.** Set the page's own `title` and `description`. Leave these fields out of the shared Open Graph and Twitter defaults so Next.js can inherit the page text. Spread `defaultOpenGraph` before any custom Open Graph copy to preserve the image and locale. After building, run `node scripts/check-social-metadata.mjs` to verify the rendered tags.
 
 ## Security Headers & CSP
 

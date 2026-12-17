@@ -30,11 +30,13 @@ export async function generateMetadata({
   if (!event) return { title: 'Подію не знайдено' }
 
   const plainDescription =
-    event.description || (event.body ? toPlainText(event.body) : undefined)
+    event.description?.trim() ||
+    (event.body && toPlainText(event.body).trim()) ||
+    [`${event.title} — ${formatEventDate(event.startDate)}`, event.location?.trim()].filter(Boolean).join(', ')
 
   return {
     title: `${event.title} | Події | Церква «Нове Життя»`,
-    description: plainDescription?.substring(0, 160),
+    description: plainDescription.slice(0, 160),
     ...pageUrls(`/events/${slug}`),
   }
 }

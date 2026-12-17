@@ -6,7 +6,7 @@ import HomePage from '@/app/(front)/page'
 import { EventsSlider, type EventsSliderProps } from '@/app/(front)/components/EventsSlider'
 import { EVENTS_QUERY } from '@/app/(front)/queries'
 import EventsPage from '@/app/(front)/events/page'
-import EventDetailPage from '@/app/(front)/events/[slug]/page'
+import EventDetailPage, { generateMetadata } from '@/app/(front)/events/[slug]/page'
 import {
   EVENT_BY_SLUG_QUERY, EVENTS_COUNT_QUERY, EVENTS_PAGINATED_QUERY, EVENTS_RECENT_QUERY,
 } from '@/app/(front)/events/queries'
@@ -83,6 +83,13 @@ async function check() {
   const archive = await detail()
   assert.doesNotMatch(archive, /"@type":"Event"/)
   assert.match(archive, /Архів/)
+  const props = { params: Promise.resolve({ slug: event.slug }) }
+  assert.equal((await generateMetadata(props)).description, event.description)
+  event.description = ' '
+  event.location = 'Інша зала'
+  assert.equal((await generateMetadata(props)).description, 'Зустріч — 20 грудня 2026, 11:00, Інша зала')
+  event.location = null
+  assert.equal((await generateMetadata(props)).description, 'Зустріч — 20 грудня 2026, 11:00')
   assert.match(renderToStaticMarkup(await EventsPage({ searchParams: Promise.resolve({}) })), /Архів/)
   console.log('Event images, archive and venue OK')
 }

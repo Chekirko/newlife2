@@ -7,8 +7,11 @@ import type { SanityMinistryCard } from '@/sanity/lib/types'
 import type { Metadata } from 'next'
 import { pageUrls } from '@/lib/site'
 
+const description = 'У нашій церкві є різноманітні служіння для кожного віку та інтересу. Оберіть те, що вам до душі.'
+
 export const metadata: Metadata = {
   title: 'Служіння | Церква «Нове Життя»',
+  description,
   ...pageUrls('/ministries'),
 }
 
@@ -36,7 +39,7 @@ export default async function MinistriesPage() {
       <MinistryGridSection
         preTitle="Напрями діяльності"
         title="Чим ми займаємося"
-        description="У нашій церкві є різноманітні служіння для кожного віку та інтересу. Оберіть те, що вам до душі."
+        description={description}
         items={ministries}
         columns={3}
         className="py-16 lg:py-24"
