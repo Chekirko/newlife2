@@ -45,3 +45,24 @@ CI використовує лише публічні `NEXT_PUBLIC_SANITY_PROJEC
 Vercel Git integration самостійно створює Preview після push гілки. CI не викликає Vercel API та не додає deploy. Preview може будуватися паралельно з GitHub CI; CI перевіряє готовність до злиття.
 
 Офіційні джерела: [setup-node і pnpm cache](https://github.com/actions/setup-node), [pnpm/action-setup](https://github.com/pnpm/action-setup), [Next typegen](https://nextjs.org/docs/app/api-reference/cli/next).
+
+## Відкат CSP (C2)
+
+### Перед перемиканням
+
+1. У [Vercel → Production Deployment](https://vercel.com/chekirkos-projects/newlife2) зберегти SHA, URL розгортання і домени чинної працездатної версії з Report-Only. Звірити заголовки на публічному домені. На Hobby [Instant Rollback](https://vercel.com/docs/instant-rollback) повертає лише попереднє доступне Production-розгортання. Звичайний Preview для цього не підходить.
+2. Щоб зберегти виправлення аудиту при відкаті, спочатку окремо випустити й перевірити їх з Report-Only. Потім підготувати окремий коміт для зміни режиму CSP в `next.config.ts` і відповідного очікування в `scripts/check-embed-csp.mjs`. Нинішній тест вимагає Report-Only, його треба запускати окремо після збірки.
+3. Перевірити примусовий режим у Preview. Якщо браузер блокує потрібні скрипти, запити, фото, карту, відео або навігацію, зупинити випуск. Після переходу в Production повторно звірити, що у вікні Instant Rollback версія Previous збігається зі збереженою. Для перевірки закрити вікно через Cancel.
+
+### Якщо після перемикання зламався сайт
+
+1. **Preview.** Повернутися до працездатного URL для порівняння. Відкотити перемикання у гілці й перевірити новий Preview. Production не перемикати.
+2. **Production.** За погодженням власника відкрити Instant Rollback. Звірити Previous зі збереженим розгортанням, натиснути Continue, перевірити домени й лише тоді Confirm Rollback. Ця операція повертає всю збірку з її змінними середовища. Дані Sanity залишаються поточними.
+3. **Git.** У гілці від актуальної версії, що містить зміну, переглянути `git show <SHA>`. Для окремого звичайного коміту перемикання виконати `git revert --no-edit <SHA>`. Якщо коміт містить інші зміни або це злиття, точково відновити назву заголовка `Content-Security-Policy-Report-Only` і відповідне очікування тесту. Зберегти джерела Vimeo, YouTube, Google Maps і виняток Studio. Для захищеної `master` підготувати PR із Quality checks. Це також шлях відновлення, якщо потрібна версія недоступна у Vercel.
+4. **Повернення до звичайних розгортань.** Після Instant Rollback нові push у `master` автоматично не отримують домени Production. Перевірити виправлену збірку та за погодженням власника просунути її через [Manage → Confirm](https://vercel.com/docs/instant-rollback#undo-a-rollback). Перевірити SHA та домени повторно.
+
+### Як підтвердити відновлення
+
+- Для виправлення в Git виконати `cmd /c "pnpm run build"`, потім `node scripts/check-embed-csp.mjs` і `node scripts/check-studio-reconnect.mjs`.
+- Одразу після кожного перемикання перевірити GET на фактичному домені, наприклад `curl.exe -sS -D - -o NUL https://newlife2.vercel.app/history`. На `/`, `/history`, `/media` і `/contact` очікуємо HTTP 200 і лише `Content-Security-Policy-Report-Only` з двох заголовків CSP. На `/studio` та `/studio/structure` обидва відсутні. На всіх шести адресах звірити п’ять інших захисних заголовків із `next.config.ts`.
+- У новій вкладці перевірити сценарій, який зламався, а також меню, фото Sanity, YouTube, Vimeo, карту й доступ до Studio. До запуску на `/robots.txt` зберігається `Disallow: /`.

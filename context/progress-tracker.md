@@ -2,11 +2,19 @@
 
 ## Стан на 20 грудня 2026 року
 
+**Підготовка до перегляду.** Власник погодив коміт документації й push як Chekirko та чернетку PR з `codex/master-project-audit` до `master` без злиття. [Порівняння з master](https://github.com/Chekirko/newlife2/compare/master...codex/master-project-audit) охоплює весь аудит після PR №4. Далі звірити Quality checks і Preview для останнього коміту. Злиття та перехід на примусову CSP потребують окремого рішення.
+
+**C2, перевірка відкату.** У [панелі Vercel](https://vercel.com/chekirkos-projects/newlife2) на тарифі Hobby вікно Instant Rollback показало поточне Production [254507a](https://newlife2-ka9y7vc3p-chekirkos-projects.vercel.app) та попереднє [534caf8](https://newlife2-h7uehv6xr-chekirkos-projects.vercel.app). Continue доступна. Вікно закрито через Cancel, активним залишився 254507a. Фактичне перемикання трафіку не виконували. На `newlife2.vercel.app` перевірено сім відповідей HTTP 200, режим Report-Only, виняток Studio, п’ять інших захисних заголовків і `Disallow: /`.
+
+**Локальна перевірка.** Для `0af3a13` пройшли `pnpm run build`, перевірки CSP і перепідключення Studio. Усі 52 HTTP-відповіді локальної збірки збіглися з маніфестом за захисними заголовками (46 адрес sitemap, robots.txt, sitemap.xml, privacy, 404 та два шляхи Studio). В окремому тимчасовому Git-репозиторії змінено лише назву заголовка у копії `next.config.ts`. На тих самих 52 шляхах перевірено правила Next.js до перемикання, у примусовому режимі та після `git revert`. Файл відновлено байт у байт. Сайт, Vercel, CMS та індексацію не змінювали.
+
+**Далі.** [Процедура відкату CSP](../docs/ci.md#відкат-csp-c2). На момент перевірки гілка аудиту випереджає `master` на 19 комітів. У Production ще немає джерела Vimeo в CSP. Рекомендовано спершу окремо погодити й випустити аудит із Report-Only, перевірити його і записати нову точку повернення. Тоді перемикання CSP можна буде відкотити без втрати виправлень аудиту. Примусову CSP не вмикали.
+
 **Sanity Studio у Preview, пункти 9–10.** Після входу власника через GitHub у [Preview збірки 9361231](https://newlife2-kf5enftpt-chekirkos-projects.vercel.app/studio/structure) відкрились «Контент» і «Медіа». У публікації «Недільне служіння 28.06.2026 року» ідентифікатор YouTube `72I3t0oqmSY` збігається з відео на сайті. Після повторного завантаження Studio у вкладці «Перший екран» головної звірено заголовок «Знайди надію, знайди дім» і підписи обох кнопок. Обидва документи мали статус Published. У консолі під час перевірки не було помилок чи попереджень. Нічого не редагували й не публікували.
 
 **Тимчасовий доступ видалено.** Перший дозвіл завершився до входу. Для перевірки повторно дозволили лише `https://newlife2-kf5enftpt-chekirkos-projects.vercel.app` з `--credentials`. Після перевірки вилучили його й зупинили резервний таймер. У списку CORS залишилися початкові `http://localhost:3333`, `http://localhost:3000` і `https://newlife2.vercel.app`. Для Preview запит OPTIONS повернув 204 без заголовків `Access-Control-Allow-Origin` та `Access-Control-Allow-Credentials`. Для повторного входу на цьому Preview знадобиться новий дозвіл.
 
-Пройшли `pnpm run build` з TypeGen і TypeScript (43/43), `node scripts/check-embed-csp.mjs` і `node scripts/check-studio-reconnect.mjs`. CSP залишається в режимі Report-Only. Перед примусовим застосуванням ще треба перевірити відкат. Індексацію не відкривали.
+Пройшли `pnpm run build` з TypeGen і TypeScript (43/43), `node scripts/check-embed-csp.mjs` і `node scripts/check-studio-reconnect.mjs`. CSP залишається в режимі Report-Only. Індексацію не відкривали.
 
 ## Стан на 18 грудня 2026 року
 
