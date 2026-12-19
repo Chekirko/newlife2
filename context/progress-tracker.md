@@ -1,5 +1,25 @@
 # Progress Tracker
 
+## Стан на 20 грудня 2026 року
+
+**Sanity Studio у Preview, пункти 9–10.** Після входу власника через GitHub у [Preview збірки 9361231](https://newlife2-kf5enftpt-chekirkos-projects.vercel.app/studio/structure) відкрились «Контент» і «Медіа». У публікації «Недільне служіння 28.06.2026 року» ідентифікатор YouTube `72I3t0oqmSY` збігається з відео на сайті. Після повторного завантаження Studio у вкладці «Перший екран» головної звірено заголовок «Знайди надію, знайди дім» і підписи обох кнопок. Обидва документи мали статус Published. У консолі під час перевірки не було помилок чи попереджень. Нічого не редагували й не публікували.
+
+**Тимчасовий доступ видалено.** Перший дозвіл завершився до входу. Для перевірки повторно дозволили лише `https://newlife2-kf5enftpt-chekirkos-projects.vercel.app` з `--credentials`. Після перевірки вилучили його й зупинили резервний таймер. У списку CORS залишилися початкові `http://localhost:3333`, `http://localhost:3000` і `https://newlife2.vercel.app`. Для Preview запит OPTIONS повернув 204 без заголовків `Access-Control-Allow-Origin` та `Access-Control-Allow-Credentials`. Для повторного входу на цьому Preview знадобиться новий дозвіл.
+
+Пройшли `pnpm run build` з TypeGen і TypeScript (43/43), `node scripts/check-embed-csp.mjs` і `node scripts/check-studio-reconnect.mjs`. CSP залишається в режимі Report-Only. Перед примусовим застосуванням ще треба перевірити відкат. Індексацію не відкривали.
+
+## Стан на 18 грудня 2026 року
+
+**YouTube та Preview, пункти 9–10.** [9361231](https://github.com/Chekirko/newlife2/commit/93612318b9ddad512b9300aa8d560295529cc7ea) збігається з HEAD віддаленої гілки `codex/master-project-audit`. GitHub підтвердив Chekirko як автора й комітера. Після входу у Vercel у [медіатеці Preview](https://newlife2-kf5enftpt-chekirkos-projects.vercel.app/media) запис 28 червня відтворився на 390 і 1366 px (0:07 і 0:05). Окремо перевірено поновлення з 0:17 до 0:24, проповідь «Особливості Святого Духа» до 0:07 та Escape з поверненням фокусу на картку. Локальну помилку у Preview не відтворено.
+
+Для [запису 28 червня](https://www.youtube.com/watch?v=72I3t0oqmSY) YouTube Data API повернув `public`, `processed`, `embeddable: true`, без явного обмеження за регіоном або віком. На локальній production-збірці `/media?q=28` знаходить одну картку. В iframe «Це відео недоступне», за посиланням «Переглянути на YouTube» таймер дійшов до 0:09. В окремому тесті на 127.0.0.1 без Next.js та CSP сайту той самий youtube-nocookie плеєр повернув [помилку 150](https://developers.google.com/youtube/iframe_api_reference#onError). [Дозвіл на вбудовування](https://developers.google.com/youtube/v3/docs/videos#status.embeddable) сам по собі не гарантує відтворення. Причину відмови для цього запису ще не встановлено.
+
+**Вбудовані сервіси у Preview.** На головній і `/media` запустився той самий прямий ефір 18 грудня (`3zfnunO80nA`). Перевірено паузу, завантаження фото Sanity на головній, запуск і паузу Vimeo на `/history` та елементи керування Google Maps на `/contact#map`. На цих сторінках у консолі не зафіксовано помилок або попереджень.
+
+**Sanity Studio.** Власник погодив тимчасове додавання точного домену Preview з `--credentials`. Після додавання запит OPTIONS повернув точну адресу Preview та `Access-Control-Allow-Credentials: true`. Замість `CorsOriginError` відкрився вибір способу входу в Sanity. Налаштування YouTube Studio не перевіряли.
+
+Пройшли `pnpm run build` з TypeGen та TypeScript (43/43) і `node scripts/check-embed-csp.mjs`. Код сайту, CSP Report-Only, контент CMS, ключі та індексацію не змінювали.
+
 ## Стан на 17 грудня 2026 року
 
 **Вбудовані сервіси й CSP, пункти 9–10.** Виправлення метаданих [9b75f74](https://github.com/Chekirko/newlife2/commit/9b75f74f5c0a1e8402459c8da26bff8baeec9756) відправлено в `origin/codex/master-project-audit`. SHA збігається, GitHub підтвердив Chekirko як автора й комітера. Власник погодив окремий коміт і push змін CSP як Chekirko в цю ж гілку. Перед комітом повторно пройшов тест `scripts/check-embed-csp.mjs`.
