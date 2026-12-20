@@ -28,7 +28,7 @@ CI використовує лише публічні `NEXT_PUBLIC_SANITY_PROJEC
 
 Шрифти зберігаються локально в `public/fonts/`, із CSS у `app/fonts.css`, ліцензіями й hashes джерел. Build не звертається до Google Fonts: Next 16.1.6 може падати на extensionless URL із query parameters (див. [upstream issue](https://github.com/vercel/next.js/issues/99114)). Шрифти та build command не потребують нового пакета або зміни bundler.
 
-Локальний gallery test підхоплює `.env.local`, якщо файл існує; у CI використовує workflow env. Три регресії працюють без записів у CMS, мережевих upload або реального надсилання листів:
+Локальний тест галереї підхоплює `.env.local`, якщо файл існує. У CI він використовує змінні workflow. Повний перелік перевірок містить команда `test` у [package.json](../package.json). Зокрема, три перевірки інтеграцій працюють без записів у CMS, завантаження файлів на сервер або надсилання листів.
 
 - `check-gallery-input.tsx` — реальний Sanity callback `onSelectFile`, multiple picker, Select зі Studio, readOnly, ліміт 10 і вимкнені uploads.
 - `check-studio-reconnect.mjs` — patched browser dependency, віртуальний 45-секундний heartbeat, warning/error, reconnect і cleanup без очікування реальних 45 секунд.
@@ -43,6 +43,8 @@ CI використовує лише публічні `NEXT_PUBLIC_SANITY_PROJEC
 Обов'язкових рецензентів — **0**: окремий review через **Approve** не потрібен. Після перегляду Preview й успішного CI користувач може перевести draft PR у ready та натиснути **Merge**. Автоматичного злиття не налаштовано; агент виконує merge лише за окремим запитом користувача. Сам YAML не керує branch protection — ці налаштування зберігаються в GitHub.
 
 Vercel Git integration самостійно створює Preview після push гілки. CI не викликає Vercel API та не додає deploy. Preview може будуватися паралельно з GitHub CI; CI перевіряє готовність до злиття.
+
+Перед злиттям зіставте SHA останнього коміту PR із результатом Quality checks і розгортанням Vercel. Після нового пушу перевірте Preview для нового SHA. [Приклад перевірки PR №5](preview-pr-5.md) містить сценарії для браузера, межі перевірки Studio та кроки після злиття.
 
 Офіційні джерела: [setup-node і pnpm cache](https://github.com/actions/setup-node), [pnpm/action-setup](https://github.com/pnpm/action-setup), [Next typegen](https://nextjs.org/docs/app/api-reference/cli/next).
 
