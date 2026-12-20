@@ -16,7 +16,7 @@ export default async function FrontLayout({
       {/* Skip-link — first focusable element, lets keyboard users jump past the header */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[2000] focus:bg-white focus:text-gray-800 focus:px-4 focus:py-2 focus:rounded focus:shadow-lg"
+        className="fixed top-3 left-3 z-[2000] -translate-y-[200%] focus:translate-y-0 bg-white text-gray-800 px-4 py-2 rounded shadow-lg"
       >
         Перейти до вмісту
       </a>

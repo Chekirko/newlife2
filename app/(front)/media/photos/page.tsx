@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageUrls } from '@/lib/site'
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types'
 import { PageHero } from '@/components'
 import { client } from '@/sanity/lib/client'
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: 'Фото | Церква «Нове Життя»',
   description:
     'Фотогалерея церкви «Нове Життя» у Бориславі — світлини зі служінь, подій та життя спільноти.',
-  alternates: { canonical: '/media/photos' },
+  ...pageUrls('/media/photos'),
 }
 
 interface RawGalleryImage {

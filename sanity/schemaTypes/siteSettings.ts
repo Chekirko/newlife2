@@ -1,5 +1,6 @@
 import { defineType, defineField } from 'sanity'
 import { SOCIAL_PLATFORM_OPTIONS } from '../../lib/social'
+import { checkServiceEnd, isServiceTime, serviceDay, serviceDays, servicePreview } from '../../lib/service-schedule'
 
 // =========================================
 // SITE SETTINGS — singleton document holding the church's real-world data
@@ -8,7 +9,7 @@ import { SOCIAL_PLATFORM_OPTIONS } from '../../lib/social'
 // Enforced as a singleton via `sanity/structure.ts` (one fixed item) and
 // `sanity.config.ts` (create/delete/duplicate actions removed). Frontend
 // reads it through `getSiteSettings()`, which falls back to `lib/church.ts`
-// for any empty field.
+// for empty fields except the schedule.
 // =========================================
 
 export const siteSettingsType = defineType({
@@ -165,27 +166,47 @@ export const siteSettingsType = defineType({
               type: 'string',
               description: 'Наприклад: Недільне богослужіння',
             }),
-            defineField({ name: 'day', title: 'День', type: 'string' }),
+            defineField({
+              name: 'day',
+              title: 'День',
+              type: 'string',
+              options: { list: Array.from(serviceDays.keys()) },
+              validation: (rule) => rule.required().custom((day) =>
+                serviceDay(day) ? true : 'Оберіть день тижня',
+              ),
+            }),
             defineField({
               name: 'time',
               title: 'Час початку',
               type: 'string',
-              description: 'Наприклад: 11:00',
+              description: 'ГГ:ХХ, наприклад 11:00',
+              validation: (rule) => rule.required().custom((time) =>
+                isServiceTime(time) || 'Вкажіть початок у форматі ГГ:ХХ від 00:00 до 23:59',
+              ),
             }),
             defineField({
               name: 'endTime',
               title: 'Час завершення',
               type: 'string',
-              description: 'Для розкладу та schema (необов’язково) — наприклад: 13:00',
+              description: 'Якщо час завершення невідомий, залиште поле порожнім.',
+              validation: (rule) => rule.custom((endTime, context) => {
+                const service = context.parent as { time?: string; endsNextDay?: boolean } | undefined
+                return checkServiceEnd(service?.time, endTime, service?.endsNextDay)
+              }),
+            }),
+            defineField({
+              name: 'endsNextDay',
+              title: 'Завершується наступного дня',
+              type: 'boolean',
+              description: 'Позначте, якщо зустріч триває після півночі, наприклад з 22:00 до 01:00.',
             }),
           ],
           preview: {
-            select: { title: 'label', day: 'day', time: 'time', endTime: 'endTime' },
-            prepare({ title, day, time, endTime }) {
-              const range = [time, endTime].filter(Boolean).join('–')
+            select: { title: 'label', day: 'day', time: 'time', endTime: 'endTime', endsNextDay: 'endsNextDay' },
+            prepare({ title, day, time, endTime, endsNextDay }) {
               return {
                 title: title || 'Служіння',
-                subtitle: [day, range].filter(Boolean).join(' · ') || undefined,
+                subtitle: servicePreview(day, time, endTime, endsNextDay),
               }
             },
           },

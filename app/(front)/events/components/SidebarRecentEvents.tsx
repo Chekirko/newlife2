@@ -1,13 +1,13 @@
-import Image from 'next/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import Link from 'next/link'
-import { formatDate } from '@/lib/utils'
+import { formatEventDay } from '@/lib/utils'
 
 interface RecentEvent {
   _id: string
   title: string
   slug: string
   startDate: string
-  imageUrl: string
+  imageUrl: string | null
 }
 
 interface SidebarRecentEventsProps {
@@ -19,15 +19,15 @@ export function SidebarRecentEvents({ events }: SidebarRecentEventsProps) {
 
   return (
     <div className="mb-8">
-      <h5 className="text-lg font-bold text-gray-800 mb-4 pb-3 border-b-2 border-primary">
+      <h2 className="text-lg font-bold text-gray-800 mb-4 pb-3 border-b-2 border-primary">
         Інші події
-      </h5>
+      </h2>
       <div className="space-y-4">
         {events.map((event) => (
           <div key={event._id} className="flex gap-3 group">
             {/* Thumbnail */}
             <div className="relative w-[70px] h-[70px] flex-shrink-0 rounded-lg overflow-hidden">
-              <Image
+              <ImageWithFallback
                 src={event.imageUrl}
                 alt={event.title}
                 fill
@@ -44,7 +44,7 @@ export function SidebarRecentEvents({ events }: SidebarRecentEventsProps) {
                 {event.title}
               </Link>
               <p className="text-xs text-gray-500 mt-1">
-                {formatDate(event.startDate)}
+                {formatEventDay(event.startDate)}
               </p>
             </div>
           </div>

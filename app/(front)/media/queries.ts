@@ -29,7 +29,7 @@ export const MEDIA_SEARCH_QUERY = defineQuery(`
     scripture,
     description,
     date,
-    image,
+    "image": select(defined(image.asset->url) => image),
     speaker,
     tags
   }
@@ -52,7 +52,7 @@ export const LATEST_SERMON_QUERY = defineQuery(`
     scripture,
     description,
     date,
-    image,
+    "image": select(defined(image.asset->url) => image),
     speaker,
     tags
   }

@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import Link from 'next/link'
 
 interface RecentPost {
@@ -6,7 +6,7 @@ interface RecentPost {
   title: string
   slug: string
   publishedAt: string
-  imageUrl: string
+  imageUrl: string | null
 }
 
 interface SidebarRecentPostsProps {
@@ -20,15 +20,15 @@ export function SidebarRecentPosts({ posts }: SidebarRecentPostsProps) {
 
   return (
     <div className="mb-8">
-      <h5 className="text-lg font-bold text-gray-800 mb-4 pb-3 border-b-2 border-primary">
+      <h2 className="text-lg font-bold text-gray-800 mb-4 pb-3 border-b-2 border-primary">
         Останні новини
-      </h5>
+      </h2>
       <div className="space-y-4">
         {posts.map((post) => (
           <div key={post._id} className="flex gap-3 group">
             {/* Thumbnail */}
             <div className="relative w-[70px] h-[70px] flex-shrink-0 rounded-lg overflow-hidden">
-              <Image
+              <ImageWithFallback
                 src={post.imageUrl}
                 alt={post.title}
                 fill

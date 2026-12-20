@@ -39,7 +39,7 @@ export const HeroGradientImage = ({
           {/* Content */}
           <div className="w-full lg:w-1/2 all-text-white my-10 md:mt-0 relative">
             <div className="text-left py-0 md:py-10 my-10">
-              {preTitle && <h6>{preTitle}</h6>}
+              {preTitle && <p className="font-heading font-medium text-h6 leading-heading mb-2">{preTitle}</p>}
               <h2 className="text-4xl font-normal">{title}</h2>
               {subtitle && <p className="mb-4 text-lg">{subtitle}</p>}
               {primaryButtonText && (

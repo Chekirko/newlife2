@@ -87,7 +87,9 @@ export const TestimonialsGrid = ({
                     />
                   )}
                   <div>
-                    <h6 className="m-0 font-bold">{testimonial.name}</h6>
+                    <p className="m-0 font-heading font-bold text-h6 leading-heading text-gray-800">
+                      {testimonial.name}
+                    </p>
                     {testimonial.position && (
                       <small className="text-gray-600">{testimonial.position}</small>
                     )}

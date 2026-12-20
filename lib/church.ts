@@ -1,6 +1,6 @@
 // =========================================
 // CHURCH — typed FALLBACK defaults for the church's real-world data
-// (name, address, contacts, service times, socials, geo).
+// (name, address, contacts, socials, geo). Service times come only from Sanity.
 //
 // As of Phase 1.1 the editable source of truth is the Sanity `siteSettings`
 // singleton. The UI and JSON-LD read it through `getSiteSettings()`
@@ -42,13 +42,5 @@ export const CHURCH = {
     { platform: 'facebook', url: 'https://www.facebook.com/profile.php?id=61588218983350' },
     { platform: 'instagram', url: 'https://www.instagram.com/newlife_borislav/' },
     { platform: 'youtube', url: 'https://www.youtube.com/channel/UCZGAN3BWwW3wm7bOUV_dFjw' },
-  ],
-
-  /** Service times — start + end (end feeds openingHours JSON-LD; editable in CMS). */
-  services: [
-    { label: 'Недільне богослужіння', day: 'Неділя', time: '11:00', endTime: '13:00' },
-    { label: 'Вечір молитви', day: 'Вівторок', time: '19:00', endTime: '20:30' },
-    { label: 'Вечір молитви', day: "П'ятниця", time: '19:00', endTime: '20:30' },
-    { label: 'Молодіжне служіння', day: 'Субота', time: '19:00', endTime: '20:30' },
   ],
 } as const

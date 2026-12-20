@@ -18,7 +18,7 @@ export const NEWS_QUERY = defineQuery(`
     categories,
     "ministry": ministries[0]->title,
     text,
-    image
+    "image": select(defined(image.asset->url) => image)
   }
 `)
 
@@ -38,7 +38,7 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     address,
     geo,
     social[]{ platform, url, label },
-    services[]{ label, day, time, endTime },
+    services[]{ label, day, time, endTime, endsNextDay },
     liveStream{ channelId, label },
     defaultDescription
   }
@@ -51,14 +51,14 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
  */
 export const PAGE_HEROES_QUERY = defineQuery(`
   *[_type == "pageHeroes"][0]{
-    newsHero,
-    eventsHero,
+    "newsHero": select(defined(newsHero.asset->url) => newsHero),
+    "eventsHero": select(defined(eventsHero.asset->url) => eventsHero),
     "ministriesHero": select(defined(ministriesHero.asset->url) => ministriesHero),
     teamHero,
     historyHero,
     contactHero,
     aboutHero,
-    mediaHero,
+    "mediaHero": select(defined(mediaHero.asset->url) => mediaHero),
     privacyHero
   }
 `)
@@ -67,7 +67,8 @@ export const PAGE_HEROES_QUERY = defineQuery(`
 export const HOMEPAGE_QUERY = defineQuery(`
   *[_type == "homepage"][0]{
     featuredSermon->{
-      _id, title, category, youtubeUrl, scripture, description, date, image, speaker, tags
+      _id, title, category, youtubeUrl, scripture, description, date, speaker, tags,
+      "image": select(defined(image.asset->url) => image)
     },
     hero{
       preTitle, title, subtitle, buttonText, secondaryButtonText,

@@ -42,7 +42,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
     return (
       <div className="py-20 text-center">
         <i className="far fa-images mb-4 block text-5xl text-gray-300" />
-        <h3 className="mb-2 text-xl font-semibold text-gray-700">Поки немає фото</h3>
+        <h2 className="mb-2 text-xl font-semibold text-gray-700">Поки немає фото</h2>
         <p className="text-gray-500">Незабаром тут зʼявляться світлини зі служінь.</p>
       </div>
     )
@@ -94,7 +94,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
             }}
             className="bg-grad-readable inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold text-white shadow-sm transition-[background-position] duration-300"
           >
-            <i className="fas fa-arrow-down" /> Завантажити ще
+            <i className="fas fa-arrow-down" aria-hidden="true" /> Завантажити ще
           </button>
         </div>
       )}

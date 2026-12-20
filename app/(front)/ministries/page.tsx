@@ -5,10 +5,14 @@ import { getPageHeroes } from '@/lib/page-heroes'
 import { MINISTRIES_QUERY } from './queries'
 import type { SanityMinistryCard } from '@/sanity/lib/types'
 import type { Metadata } from 'next'
+import { pageUrls } from '@/lib/site'
+
+const description = 'У нашій церкві є різноманітні служіння для кожного віку та інтересу. Оберіть те, що вам до душі.'
 
 export const metadata: Metadata = {
   title: 'Служіння | Церква «Нове Життя»',
-  alternates: { canonical: '/ministries' },
+  description,
+  ...pageUrls('/ministries'),
 }
 
 export const revalidate = 60 // Revalidate page every 60 seconds
@@ -35,7 +39,7 @@ export default async function MinistriesPage() {
       <MinistryGridSection
         preTitle="Напрями діяльності"
         title="Чим ми займаємося"
-        description="У нашій церкві є різноманітні служіння для кожного віку та інтересу. Оберіть те, що вам до душі."
+        description={description}
         items={ministries}
         columns={3}
         className="py-16 lg:py-24"

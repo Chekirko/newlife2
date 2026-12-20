@@ -2,7 +2,7 @@
 // getSiteSettings — single entry point for the church's site-wide data.
 //
 // Fetches the `siteSettings` Sanity singleton and merges it OVER the
-// `lib/church.ts` defaults: any field left empty in the CMS falls back to
+// `lib/church.ts` defaults: fields other than the schedule fall back to
 // church.ts, so the UI and JSON-LD never break if the document is missing or
 // a field is cleared. `church.ts` remains the source of the data SHAPE.
 //
@@ -13,10 +13,11 @@
 import { client } from '@/sanity/lib/client'
 import { SITE_SETTINGS_QUERY } from '@/sanity/lib/queries'
 import type { SITE_SETTINGS_QUERYResult } from '@/sanity/lib/sanity.types'
+import { serviceSchedule } from '@/lib/service-schedule'
 import { CHURCH } from '@/lib/church'
 import { resolveSocialLink, type SocialLink } from '@/lib/social'
 
-export interface SiteSettings {
+export interface SiteSettings extends ReturnType<typeof serviceSchedule> {
   name: string
   legalName: string
   city: string
@@ -34,26 +35,12 @@ export interface SiteSettings {
   }
   geo: { lat: number; lng: number }
   social: SocialLink[]
-  services: { label: string; day: string; time: string; endTime: string }[]
-  /** schema.org openingHoursSpecification entries (only services with both start & end). */
-  openingHours: { dayOfWeek: string; opens: string; closes: string }[]
   /** Live broadcast config for /media. `null` when no channel is configured.
    *  Liveness is resolved at request time via lib/live-stream.ts. */
   liveStream: { channelId: string; label: string } | null
   defaultDescription: string | null
   /** Flat list of social URLs for JSON-LD `sameAs` (empty ones dropped). */
   sameAs: string[]
-}
-
-/** Ukrainian weekday → schema.org English day (for openingHoursSpecification). */
-const UA_DAY_TO_SCHEMA: Record<string, string> = {
-  Неділя: 'Sunday',
-  Понеділок: 'Monday',
-  Вівторок: 'Tuesday',
-  Середа: 'Wednesday',
-  Четвер: 'Thursday',
-  "П'ятниця": 'Friday',
-  Субота: 'Saturday',
 }
 
 /** Use the CMS value when present and non-empty, otherwise the church.ts default. */
@@ -76,24 +63,6 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     .map(resolveSocialLink)
     .filter((s) => s.url)
 
-  const services =
-    data?.services && data.services.length > 0
-      ? data.services.map((s) => ({
-          label: s.label ?? '',
-          day: s.day ?? '',
-          time: s.time ?? '',
-          endTime: s.endTime ?? '',
-        }))
-      : CHURCH.services.map((s) => ({ ...s }))
-
-  // openingHoursSpecification: only services with a known day AND both start/end times.
-  const openingHours = services.flatMap((s) => {
-    const dayOfWeek = UA_DAY_TO_SCHEMA[s.day]
-    return dayOfWeek && s.time && s.endTime
-      ? [{ dayOfWeek, opens: s.time, closes: s.endTime }]
-      : []
-  })
-
   return {
     name: pick(data?.name, CHURCH.name),
     legalName: pick(data?.legalName, CHURCH.legalName),
@@ -115,8 +84,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
         ? { lat: data.geo.lat, lng: data.geo.lng }
         : { ...CHURCH.geo },
     social,
-    services,
-    openingHours,
+    ...serviceSchedule(data?.services),
     // Surface the channel config when set; liveness is checked in lib/live-stream.ts.
     liveStream: data?.liveStream?.channelId
       ? {

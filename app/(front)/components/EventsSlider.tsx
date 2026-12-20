@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import Image from 'next/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import Link from 'next/link'
 import { clsx } from 'clsx'
 
@@ -14,7 +14,7 @@ import { clsx } from 'clsx'
 export interface EventItem {
   _id: string
   title: string
-  image: string
+  image: string | null
   date: string
   description: string
   slug: string
@@ -119,7 +119,7 @@ export const EventsSlider = ({
             <div className="grid md:grid-cols-2 gap-0">
               {/* Image */}
               <div className="relative aspect-[3/2]">
-                <Image
+                <ImageWithFallback
                   src={event.image}
                   alt={event.title}
                   fill
@@ -208,7 +208,7 @@ export const EventsSlider = ({
                   <div className="bg-white rounded-xl shadow-md overflow-hidden h-full hover:shadow-xl transition-shadow">
                     {/* Image */}
                     <div className="relative aspect-[3/2]">
-                      <Image
+                      <ImageWithFallback
                         src={event.image}
                         alt={event.title}
                         fill

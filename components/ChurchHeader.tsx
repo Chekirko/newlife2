@@ -80,6 +80,7 @@ export default function ChurchHeader({ settings }: { settings: SiteSettings }) {
     <>
       {/* Top Bar - зникає при скролі через transform */}
       <div 
+        inert={isSticky}
         className="fixed top-0 left-0 right-0 z-[1001] bg-gray-100 border-b border-gray-200"
         style={{ 
           height: TOP_BAR_HEIGHT,
@@ -164,7 +165,7 @@ export default function ChurchHeader({ settings }: { settings: SiteSettings }) {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-1">
+            <nav aria-label="Основна навігація" className="hidden lg:flex items-center gap-1">
               <ul className="navbar-nav flex items-center">
                 {navItems.map((item, idx) => (
                   <li key={idx} className="nav-item relative">
@@ -189,7 +190,7 @@ export default function ChurchHeader({ settings }: { settings: SiteSettings }) {
               <Link href="/contact" className="btn btn-grad ml-4">
                 Відвідати
               </Link>
-            </div>
+            </nav>
 
             {/* Mobile Toggle */}
             <button
@@ -227,7 +228,8 @@ export default function ChurchHeader({ settings }: { settings: SiteSettings }) {
         </div>
 
         {/* Mobile Menu */}
-        <div
+        <nav
+          aria-label="Основна навігація"
           id="mobile-menu"
           inert={!isMobileMenuOpen}
           className="lg:hidden bg-white shadow-lg absolute top-full left-0 right-0 z-50 overflow-y-auto"
@@ -273,7 +275,7 @@ export default function ChurchHeader({ settings }: { settings: SiteSettings }) {
               </Link>
             </div>
           </div>
-        </div>
+        </nav>
       </header>
     </>
   )
@@ -293,6 +295,7 @@ function isParentActive(item: NavItem, pathname: string): boolean {
 // closes on Escape or when focus/pointer leaves the group)
 function DropdownMenu({ item, pathname }: { item: NavItem; pathname: string }) {
   const [open, setOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
   const menuId = `dropdown-${item.label.replace(/\s+/g, '-')}`
   const isActive = isParentActive(item, pathname)
 
@@ -305,12 +308,15 @@ function DropdownMenu({ item, pathname }: { item: NavItem; pathname: string }) {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false)
       }}
       onKeyDown={(e) => {
-        if (e.key === 'Escape') setOpen(false)
+        if (open && e.key === 'Escape') {
+          setOpen(false)
+          toggle.current?.focus()
+        }
       }}
     >
       <button
         type="button"
-        aria-haspopup="true"
+        ref={toggle}
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((v) => !v)}
@@ -333,6 +339,7 @@ function DropdownMenu({ item, pathname }: { item: NavItem; pathname: string }) {
 
       <div
         id={menuId}
+        inert={!open}
         className={clsx(
           'dropdown-menu absolute top-full left-0 bg-white shadow-dropdown rounded min-w-[200px] py-2 z-50 transition-all',
           open ? 'opacity-100 visible' : 'opacity-0 invisible',

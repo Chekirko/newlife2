@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import Link from 'next/link'
 
 interface NewsCardProps {
@@ -7,7 +7,7 @@ interface NewsCardProps {
   date: string
   mainCategory: string
   text: string
-  imageUrl: string
+  imageUrl: string | null
 }
 
 export function NewsCard({ title, slug, date, mainCategory, text, imageUrl }: NewsCardProps) {
@@ -15,8 +15,8 @@ export function NewsCard({ title, slug, date, mainCategory, text, imageUrl }: Ne
     <article className="h-full rounded-xl overflow-hidden bg-white shadow-card transition-shadow duration-300 hover:shadow-hover-lg">
       {/* Image */}
       <div className="relative overflow-hidden" style={{ aspectRatio: '16 / 9' }}>
-        <Link href={`/news/${slug}`}>
-          <Image
+        <Link href={`/news/${slug}`} aria-label={title}>
+          <ImageWithFallback
             src={imageUrl}
             alt={title}
             fill
@@ -32,7 +32,7 @@ export function NewsCard({ title, slug, date, mainCategory, text, imageUrl }: Ne
       </div>
 
       {/* Content */}
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         {/* Meta */}
         <div className="flex items-center gap-3 text-xs text-gray-500 mb-3">
           <span className="flex items-center gap-1.5">
@@ -42,14 +42,14 @@ export function NewsCard({ title, slug, date, mainCategory, text, imageUrl }: Ne
         </div>
 
         {/* Title */}
-        <h4 className="text-lg font-semibold mb-3 leading-snug">
+        <h2 className="text-lg font-semibold mb-3 leading-snug">
           <Link
             href={`/news/${slug}`}
             className="text-gray-800 hover:text-primary-text transition-colors"
           >
             {title}
           </Link>
-        </h4>
+        </h2>
 
         {/* Excerpt */}
         <p className="text-gray-600 text-sm leading-relaxed mb-4 line-clamp-3">

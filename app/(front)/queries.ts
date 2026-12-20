@@ -8,11 +8,11 @@ import { defineQuery } from 'next-sanity'
  *  "Current" differs by type:
  *   - "подія" (event): visible through the end of its own day (startDate >= $today).
  *   - "оголошення" (announcement): visible until its deadline (activeUntil, else startDate) >= $now.
- *  Params: $now (ISO instant) and $today (ISO start-of-today). */
+ *  Params: $now (ISO instant) and $today (Kyiv midnight in UTC). */
 export const EVENTS_QUERY = defineQuery(`
   *[_type == "event" && defined(startDate) && (
-    (type == "подія" && startDate >= $today) ||
-    (type != "подія" && coalesce(activeUntil, startDate) >= $now)
+    (type == "подія" && dateTime(startDate) >= dateTime($today)) ||
+    (type != "подія" && dateTime(coalesce(activeUntil, startDate)) >= dateTime($now))
   )]
     | order(startDate asc) {
     _id,
@@ -22,7 +22,7 @@ export const EVENTS_QUERY = defineQuery(`
     startDate,
     tag,
     description,
-    image
+    "image": select(defined(image.asset->url) => image)
   }
 `)
 

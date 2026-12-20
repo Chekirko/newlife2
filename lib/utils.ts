@@ -2,22 +2,38 @@
 // Shared utility functions
 // ============================================
 
-const MONTHS_UK = [
-  'січня', 'лютого', 'березня', 'квітня', 'травня', 'червня',
-  'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня',
-]
+export const EVENT_TIME_ZONE = 'Europe/Kyiv'
 
-/** Format ISO date string to Ukrainian readable format: "25 грудня 2025" */
+const eventDay = new Intl.DateTimeFormat('uk-UA', {
+  timeZone: EVENT_TIME_ZONE, day: 'numeric', month: 'long', year: 'numeric',
+})
+const eventTime = new Intl.DateTimeFormat('uk-UA', {
+  timeZone: EVENT_TIME_ZONE, hour: '2-digit', minute: '2-digit',
+})
+
+/** Calendar dates on the site follow Kyiv regardless of the server time zone. */
 export function formatDate(isoDate: string): string {
-  const d = new Date(isoDate)
-  return `${d.getDate()} ${MONTHS_UK[d.getMonth()]} ${d.getFullYear()}`
+  return eventDay.format(new Date(isoDate)).replace(/\s*р\.$/, '')
 }
 
-/** Like formatDate but adds the time: "25 грудня 2025, 18:00" (events carry a time). */
+export const formatEventDay = formatDate
+
 export function formatEventDate(isoDate: string): string {
-  const d = new Date(isoDate)
-  const time = d.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' })
-  return `${formatDate(isoDate)}, ${time}`
+  return `${formatEventDay(isoDate)}, ${eventTime.format(new Date(isoDate))}`
+}
+
+/** UTC instant of midnight at the start of the current Kyiv day. */
+export function startOfKyivDay(now: Date): string {
+  const parts = new Intl.DateTimeFormat('en', {
+    timeZone: EVENT_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(now)
+  const part = (type: string) => parts.find(p => p.type === type)!.value
+  const midnight = `${part('year')}-${part('month')}-${part('day')}T00:00:00`
+  // In Kyiv the DST switch occurs after 00:00 UTC. Noon can have a different offset.
+  const offset = new Intl.DateTimeFormat('en', {
+    timeZone: EVENT_TIME_ZONE, timeZoneName: 'longOffset',
+  }).formatToParts(new Date(`${midnight}Z`)).find(p => p.type === 'timeZoneName')!.value
+  return new Date(midnight + offset.replace('GMT', '')).toISOString()
 }
 
 /**

@@ -6,7 +6,7 @@ import { AboutWithStats } from '../components/AboutWithStats'
 import { getPageHeroes } from '@/lib/page-heroes'
 import { getSiteSettings } from '@/lib/site-settings'
 import { getAboutPage } from '@/lib/about'
-import { SITE_URL } from '@/lib/site'
+import { defaultOpenGraph, SITE_URL } from '@/lib/site'
 import { jsonLdHtml } from '@/lib/utils'
 import type { AboutValue } from '@/lib/about-data'
 
@@ -45,10 +45,10 @@ export const metadata: Metadata = {
     'Історія, місія, цінності та віровчення церкви «Нове Життя» у Бориславі — частини УЦХВЄ. Дізнайтеся, у що ми віримо і чого очікувати на богослужінні.',
   alternates: { canonical: '/about' },
   openGraph: {
+    ...defaultOpenGraph,
     title: 'Про нас — Церква «Нове Життя»',
     description: 'Хто ми, наша історія, цінності та у що ми віримо.',
     url: `${SITE_URL}/about`,
-    type: 'website',
   },
 }
 

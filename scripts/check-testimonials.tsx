@@ -26,6 +26,7 @@ async function check() {
     assert.deepEqual(testimonials.map(({ quote }) => quote), expected.map(t => t.quote))
     const html = renderToStaticMarkup(<TestimonialsGrid title="Свідчення" testimonials={testimonials} />)
     if (!expected.length) assert.equal(html, '')
+    assert.doesNotMatch(html, /<h6\b/)
     assert.equal(html.match(/class="testi-text"/g)?.length ?? 0, expected.length)
     for (const item of expected) assert.ok(html.includes(item.name) && html.includes(item.quote))
   }

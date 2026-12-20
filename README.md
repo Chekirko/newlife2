@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# «Нове Життя» — сайт церкви в Бориславі
 
-## Getting Started
+Публічний сайт працює на Next.js. Редактори керують матеріалами в Sanity Studio за адресою `/studio`. Vercel створює тестову версію (Preview) для гілки та розгортає основний сайт (Production) з `master`.
 
-First, run the development server:
+## З чого почати
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- [Поточний стан і наступний крок](context/progress-tracker.md) — читайте перший запис. Старіші записи описують стан на дату перевірки.
+- [План робіт](context/master-plan.md) — що лишилося до запуску. [Звіт про Preview PR №5](docs/preview-pr-5.md) пояснює, яку версію перевірили, що працює та що ще потребує рішення власника.
+- [Правила для агентів](AGENTS.md) та [порядок погодження робіт](context/ai-workflow-rules.md) — як обирати навички, оновлювати документацію й погоджувати коміт, пуш та наступну фазу.
+- [Перевірки, злиття й відкат CSP](docs/ci.md) та [контактна форма](docs/contact-form.md) — процедури для розробника.
+
+## Локальний запуск
+
+Використовуйте Node.js 24, як у CI, та версію pnpm із поля `packageManager` у [package.json](package.json). Якщо `.env.local` ще немає, створіть його за [зразком](.env.example). Для читання публічних матеріалів потрібні `NEXT_PUBLIC_SANITY_PROJECT_ID` та `NEXT_PUBLIC_SANITY_DATASET`. Значення для CI наведені в [описі доступів](docs/ci.md#дані-й-доступи). Не додавайте приватні ключі в Git.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Відкрийте [сайт](http://localhost:3000) або [Studio](http://localhost:3000/studio). Перевірте, який набір даних Sanity підключено. Зміни в Studio можуть вплинути на чинний сайт навіть під час локальної роботи.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Перед завершенням роботи
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Пройдіть [локальні перевірки](docs/ci.md#локально), включно з `pnpm run build`. У Windows запускайте довгі команди через `cmd /c`, наприклад `cmd /c "pnpm run build"`. Оновіть трекер і відповідні документи. Позначте, що перевіряли локально, у Preview та в Production, і залиште посилання на перевірений коміт.

@@ -1,13 +1,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { pageUrls } from '@/lib/site'
 import { PageHero, PhotoViewer } from '@/components'
 import { getPageHeroes } from '@/lib/page-heroes'
 
 export const metadata: Metadata = {
   title: 'Історія | Церква «Нове Життя»',
   description: 'Дізнайтеся більше про історію та пройдений шлях нашої церкви.',
-  alternates: { canonical: '/history' },
+  ...pageUrls('/history'),
 }
 
 export const revalidate = 60 // Revalidate page every 60 seconds
@@ -66,7 +67,7 @@ export default async function HistoryPage() {
         backgroundImage={heroes.historyHero}
         breadcrumbs={[
           { label: 'Головна', href: '/' },
-          { label: 'Про нас' },
+          { label: 'Про нас', href: '/about' },
           { label: 'Історія' },
         ]}
       />
@@ -124,7 +125,7 @@ export default async function HistoryPage() {
       {/* Call to action */}
       <section className="py-12 bg-white">
         <div className="container-larexa text-center max-w-3xl mx-auto">
-          <h4 className="text-2xl font-bold mb-6">Додайте свою історію до нашого шляху!</h4>
+          <h2 className="text-2xl font-bold mb-6">Додайте свою історію до нашого шляху!</h2>
           <Link href="/contact" className="btn btn-grad px-8 py-3 rounded hover:shadow-lg transition-shadow">
             Давайте познайомимось
           </Link>
@@ -141,7 +142,7 @@ function TimelineCard({ item }: { item: (typeof timelineEvents)[number] }) {
         <div className="text-sm font-bold text-primary-text mb-3 float-right bg-primary/10 px-3 py-1 rounded-full">
           {item.date}
         </div>
-        <h4 className="text-xl md:text-2xl font-bold mb-3 text-gray-800 clear-none">{item.title}</h4>
+        <h3 className="text-xl md:text-2xl font-bold mb-3 text-gray-800 clear-none">{item.title}</h3>
         <p className={`text-gray-600 ${item.type !== 'text' ? 'mb-6' : 'mb-0'}`}>
           {item.description}
         </p>
@@ -195,7 +196,8 @@ function TimelineCard({ item }: { item: (typeof timelineEvents)[number] }) {
 
       {item.type === 'video' && item.videoId && (
         <div className="w-full relative pt-[56.25%]">
-          <iframe 
+          <iframe
+            title={`Відео — ${item.title}`}
             src={`https://player.vimeo.com/video/${item.videoId}?title=0&byline=0&portrait=0`}
             className="absolute top-0 left-0 w-full h-full"
             frameBorder="0"

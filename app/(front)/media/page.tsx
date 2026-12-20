@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
+import { pageUrls } from '@/lib/site'
 import { LiveBanner, PageHero } from '@/components'
 import { client } from '@/sanity/lib/client'
-import { urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import { getPageHeroes } from '@/lib/page-heroes'
 import { getSiteSettings } from '@/lib/site-settings'
 import { jsonLdHtml } from '@/lib/utils'
 import { getYouTubeId, getYouTubeThumbnail, getYouTubeEmbedUrl } from '@/lib/youtube'
-import { toMediaCard, toMatchQuery, type RawMediaItem } from '@/lib/media'
+import { getMediaSearchText, toMediaCard, toMatchQuery, type RawMediaItem } from '@/lib/media'
 import {
   MEDIA_SEARCH_QUERY,
   MEDIA_COUNT_QUERY,
@@ -22,15 +23,16 @@ export const metadata: Metadata = {
   title: 'Медіа | Церква «Нове Життя»',
   description:
     'Проповіді, трансляції богослужінь, пісні та відео церкви «Нове Життя» у Бориславі.',
-  alternates: { canonical: '/media' },
+  ...pageUrls('/media'),
 }
 
 export default async function MediaPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; speaker?: string; q?: string }>
+  searchParams: Promise<{ category?: string; speaker?: string; q?: string | string[] }>
 }) {
-  const { category = '', speaker = '', q = '' } = await searchParams
+  const { category = '', speaker = '', q: rawQuery } = await searchParams
+  const q = getMediaSearchText(rawQuery)
   const params = {
     category,
     speaker,
@@ -69,7 +71,7 @@ export default async function MediaPage({
           '@type': 'VideoObject',
           name: m.title ?? 'Відео',
           ...(m.description ? { description: m.description } : {}),
-          thumbnailUrl: m.image
+          thumbnailUrl: hasImageAsset(m.image)
             ? urlFor(m.image).width(800).height(450).url()
             : getYouTubeThumbnail(id),
           ...(m.date ? { uploadDate: m.date } : {}),

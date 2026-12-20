@@ -15,14 +15,15 @@ import { Ministries } from './components/Ministries'
 import { EventsSlider } from './components/EventsSlider'
 import { FeaturedSermon } from './components/FeaturedSermon'
 import { client } from '@/sanity/lib/client'
+import { scheduleSummary } from '@/lib/service-schedule'
 import { NEWS_QUERY } from '@/sanity/lib/queries'
 import { EVENTS_QUERY, SENIOR_PASTOR_QUERY } from './queries'
 import { LATEST_SERMON_QUERY } from './media/queries'
 import type { SanityNews, SanityEvent } from '@/sanity/lib/types'
 import type { SENIOR_PASTOR_QUERYResult } from '@/sanity/lib/sanity.types'
 import { toMediaCard, type RawMediaItem } from '@/lib/media'
-import { urlFor } from '@/sanity/lib/image'
-import { SITE_URL } from '@/lib/site'
+import { hasImageAsset, urlFor } from '@/sanity/lib/image'
+import { pageUrls, SITE_URL } from '@/lib/site'
 import { getSiteSettings } from '@/lib/site-settings'
 import { getHomepage } from '@/lib/homepage'
 import { getLiveVideoId } from '@/lib/live-stream'
@@ -32,10 +33,10 @@ import { getLiveVideoId } from '@/lib/live-stream'
 // Using actual Larexa components
 // ============================================
 
-import { formatDate, formatEventDate, jsonLdHtml } from '@/lib/utils'
+import { formatDate, formatEventDate, jsonLdHtml, startOfKyivDay } from '@/lib/utils'
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/' },
+  ...pageUrls('/'),
 }
 
 export const revalidate = 60 // Revalidate page every 60 seconds
@@ -47,7 +48,7 @@ export default async function HomePage() {
   const _now = new Date()
   const eventParams = {
     now: _now.toISOString(),
-    today: new Date(_now.getFullYear(), _now.getMonth(), _now.getDate()).toISOString(),
+    today: startOfKyivDay(_now),
   }
   const [newsRaw, eventsRaw, settings, homepage, pastor, latestSermonRaw] = await Promise.all([
     client.fetch<SanityNews[]>(NEWS_QUERY),
@@ -79,14 +80,14 @@ export default async function HomePage() {
     mainCategory: n.mainCategory,
     ministry: n.ministry ?? null,
     text: n.text,
-    image: n.image ? urlFor(n.image).width(600).height(400).url() : '/images/placeholder.jpg',
+    image: hasImageAsset(n.image) ? urlFor(n.image).width(600).height(400).url() : null,
   }))
 
   const eventsData = eventsRaw.map((e) => ({
     _id: e._id,
     title: e.title,
     slug: e.slug,
-    image: e.image ? urlFor(e.image).width(800).height(533).url() : '/images/placeholder.jpg',
+    image: hasImageAsset(e.image) ? urlFor(e.image).width(800).height(533).url() : null,
     date: formatEventDate(e.startDate),
     tag: e.tag,
     description: e.description ?? '',
@@ -135,11 +136,6 @@ export default async function HomePage() {
       },
     ],
   }
-
-  // Service schedule line for the CTA — built from CMS data (single source of truth).
-  const scheduleSummary = settings.services
-    .map((s) => `${s.day} ${s.time}${s.endTime ? `–${s.endTime}` : ''} — ${s.label}`)
-    .join(' | ')
 
   return (
     <>
@@ -197,8 +193,8 @@ export default async function HomePage() {
       <HeroGradientImage
         preTitle="Приєднуйтесь до нас"
         title="Розклад богослужінь"
-        subtitle={scheduleSummary}
-        primaryButtonText="Запланувати візит"
+        subtitle={scheduleSummary(settings.services)}
+        primaryButtonText={settings.services.length ? 'Запланувати візит' : 'Контакти'}
         primaryButtonHref="/contact"
         secondaryButtonText="Як нас знайти"
         secondaryButtonHref="/contact#map"

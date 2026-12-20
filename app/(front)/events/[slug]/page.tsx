@@ -1,19 +1,24 @@
-import Image from 'next/image'
 import Link from 'next/link'
+import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { toPlainText } from '@portabletext/react'
 import { client } from '@/sanity/lib/client'
-import { originalImageUrl, urlFor } from '@/sanity/lib/image'
-import { PhotoViewer, PortableTextBody } from '@/components'
+import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
+import { PageHero, PhotoViewer, PortableTextBody } from '@/components'
 import { getSiteSettings } from '@/lib/site-settings'
 import { getPageHeroes } from '@/lib/page-heroes'
-import { SITE_URL } from '@/lib/site'
+import { pageUrls, SITE_URL } from '@/lib/site'
 import { formatEventDate, jsonLdHtml } from '@/lib/utils'
 import type { SanityEvent } from '@/sanity/lib/types'
-import { EVENT_BY_SLUG_QUERY } from '../queries'
+import { EVENT_BY_SLUG_QUERY, eventTimeParams } from '../queries'
 
 export const revalidate = 60 // Revalidate page every 60 seconds
+
+const getEvent = cache((slug: string) =>
+  client.fetch<(SanityEvent & { current: boolean }) | null>(EVENT_BY_SLUG_QUERY, { slug, ...eventTimeParams() }),
+)
 
 export async function generateMetadata({
   params,
@@ -21,16 +26,18 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const event = await client.fetch<SanityEvent | null>(EVENT_BY_SLUG_QUERY, { slug })
+  const event = await getEvent(slug)
   if (!event) return { title: 'Подію не знайдено' }
 
   const plainDescription =
-    event.description || (event.body ? toPlainText(event.body) : undefined)
+    event.description?.trim() ||
+    (event.body && toPlainText(event.body).trim()) ||
+    [`${event.title} — ${formatEventDate(event.startDate)}`, event.location?.trim()].filter(Boolean).join(', ')
 
   return {
     title: `${event.title} | Події | Церква «Нове Життя»`,
-    description: plainDescription?.substring(0, 160),
-    alternates: { canonical: `/events/${slug}` },
+    description: plainDescription.slice(0, 160),
+    ...pageUrls(`/events/${slug}`),
   }
 }
 
@@ -41,18 +48,21 @@ export default async function EventDetailPage({
 }) {
   const { slug } = await params
   const [event, settings, heroes] = await Promise.all([
-    client.fetch<SanityEvent | null>(EVENT_BY_SLUG_QUERY, { slug }),
+    getEvent(slug),
     getSiteSettings(),
     getPageHeroes(),
   ])
 
   if (!event) notFound()
 
-  const imageUrl = event.image ? urlFor(event.image).width(1600).height(900).url() : null
+  const image = hasImageAsset(event.image) ? event.image : null
+  const original = image ? originalImageUrl(image) : null
 
-  // Event JSON-LD — only for actual events (not announcements).
+  // A free-text venue alone does not establish the church's postal address.
+  const location = event.location?.trim()
+  const atChurch = location === settings.name || location === settings.address.full
   const eventJsonLd =
-    event.type === 'подія'
+    event.type === 'подія' && event.current && atChurch
       ? {
           '@context': 'https://schema.org',
           '@type': 'Event',
@@ -61,7 +71,7 @@ export default async function EventDetailPage({
           eventStatus: 'https://schema.org/EventScheduled',
           location: {
             '@type': 'Place',
-            name: event.location || settings.name,
+            name: settings.name,
             address: {
               '@type': 'PostalAddress',
               streetAddress: settings.address.street,
@@ -77,7 +87,7 @@ export default async function EventDetailPage({
                   event.description || (event.body ? toPlainText(event.body) : undefined),
               }
             : {}),
-          ...(imageUrl ? { image: imageUrl } : {}),
+          ...(image ? { image: urlFor(image).width(1600).height(900).url() } : {}),
           organizer: { '@type': 'Organization', name: settings.name, url: SITE_URL },
         }
       : null
@@ -93,50 +103,15 @@ export default async function EventDetailPage({
         />
       )}
 
-      {/* Hero */}
-      <section className="relative h-[350px] lg:h-[450px] flex items-center justify-center overflow-hidden">
-        <Image
-          src={heroes.eventsHero}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover -z-10"
-        />
-        <div className="absolute inset-0 bg-black/55" />
-        <div
-          className="relative z-10 text-center mx-6 sm:mx-0 w-full sm:w-auto sm:min-w-[360px] lg:min-w-[480px] px-6 py-4 lg:px-10 lg:py-6 rounded-2xl"
-          style={{
-            background:
-              'linear-gradient(135deg, rgba(151,199,78,0.15) 0%, rgba(42,185,165,0.15) 100%)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
-            border: '1px solid rgba(255,255,255,0.22)',
-            boxShadow: '0 4px 24px rgba(0,0,0,0.3)',
-          }}
-        >
-          <h1 className="text-white font-bold text-xl sm:text-2xl lg:text-4xl mb-2 leading-tight">
-            {event.title}
-          </h1>
-          <nav>
-            <ol className="flex items-center justify-center gap-1.5 text-white/75 text-xs sm:text-sm">
-              <li>
-                <Link href="/" className="hover:text-white transition-colors">
-                  Головна
-                </Link>
-              </li>
-              <li className="text-white/40">/</li>
-              <li>
-                <Link href="/events" className="hover:text-white transition-colors">
-                  Події
-                </Link>
-              </li>
-              <li className="text-white/40">/</li>
-              <li className="text-white/55">{event.title}</li>
-            </ol>
-          </nav>
-        </div>
-      </section>
+      <PageHero
+        title={event.title}
+        backgroundImage={heroes.eventsHero}
+        breadcrumbs={[
+          { label: 'Головна', href: '/' },
+          { label: 'Події', href: '/events' },
+          { label: event.title },
+        ]}
+      />
 
       {/* Content */}
       <section className="py-12 lg:py-20">
@@ -149,30 +124,30 @@ export default async function EventDetailPage({
                 {formatEventDate(event.startDate)}
               </span>
               <span className="bg-grad-readable text-white text-xs font-semibold px-3 py-1 rounded">
-                {badge}
+                {!event.current && 'Архів · '}{badge}
               </span>
-              {event.location && (
+              {location && (
                 <span className="flex items-center gap-1.5 text-sm text-gray-500">
                   <i className="fas fa-map-marker-alt" />
-                  {event.location}
+                  {atChurch ? `${settings.name}, ${settings.address.full}` : location}
                 </span>
               )}
             </div>
 
             {/* Image */}
-            {imageUrl && (
+            {original && (
               <PhotoViewer photos={[{
                 id: event._id,
-                thumbUrl: originalImageUrl(event.image!),
-                fullUrl: originalImageUrl(event.image!),
+                thumbUrl: original,
+                fullUrl: original,
                 alt: event.title,
                 width: event.imageDimensions?.width || 1200,
                 height: event.imageDimensions?.height || 675,
               }]}
                 className="relative rounded-xl overflow-hidden mb-8"
               >
-                <Image
-                  src={originalImageUrl(event.image!)}
+                <ImageWithFallback
+                  src={original}
                   unoptimized
                   alt={event.title}
                   width={event.imageDimensions?.width || 1200}

@@ -14,7 +14,7 @@ import {
   MINISTRY_NEWS_QUERY,
 } from './queries'
 import { getPageHeroes } from '@/lib/page-heroes'
-import { SITE_URL } from '@/lib/site'
+import { pageUrls, SITE_URL } from '@/lib/site'
 import type { SanityMinistry, SanityMinistryLink, SanityNews } from '@/sanity/lib/types'
 
 // ============================================
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${ministry.title} | Церква «Нове Життя»`,
     description: ministry.shortDescription,
-    alternates: { canonical: `/ministries/${slug}` },
+    ...pageUrls(`/ministries/${slug}`),
   }
 }
 
@@ -131,9 +131,9 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
             <aside className="w-full md:w-1/4 px-4 order-last md:order-first">
               {/* All Ministries List */}
               <div className="mb-8">
-                <h5 className="text-lg font-bold text-gray-800 mb-4 pb-3 border-b-2 border-primary">
+                <h2 className="text-lg font-bold text-gray-800 mb-4 pb-3 border-b-2 border-primary">
                   Інші служіння
-                </h5>
+                </h2>
                 <ul className="space-y-1">
                   {otherMinistries.map((m) => (
                     <li key={m._id}>
@@ -153,7 +153,7 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
 
               {/* Quick Contact CTA */}
               <div className="bg-grad-readable rounded-xl p-6 text-white text-center">
-                <h6 className="text-white font-bold text-lg mb-2">Хочете долучитися?</h6>
+                <h2 className="text-white font-bold text-lg mb-2">Хочете долучитися?</h2>
                 <p className="text-white text-sm mb-4">
                   Зв&apos;яжіться з нами, щоб дізнатися, як приєднатися до цього служіння.
                 </p>
@@ -229,16 +229,16 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
                   </div>
                   <div>
                     <p className="text-sm text-gray-500 mb-1">Відповідальний за служіння</p>
-                    <h4 className="text-lg font-bold text-gray-800 m-0 group-hover:text-primary-text transition-colors">
+                    <h3 className="text-lg font-bold text-gray-800 m-0 group-hover:text-primary-text transition-colors">
                       {leaders[0].name}
-                    </h4>
+                    </h3>
                   </div>
                 </Link>
               )}
 
               {leaders.length > 1 && (
                 <div className="bg-gray-50 rounded-xl p-6 mt-8">
-                  <p className="text-lg lg:text-xl font-bold text-gray-800 mb-5">Відповідальні за служіння</p>
+                  <h3 className="font-base text-lg lg:text-xl font-bold text-gray-800 mb-5">Відповідальні за служіння</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {leaders.map((leader) => (
                       <Link

@@ -79,6 +79,29 @@ export function MediaGallery({
     })
   }, [startTransition])
 
+  // Back/Forward can restore the original server batch alongside a newer shallow URL.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const restored = {
+      category: params.get('category') ?? '',
+      speaker: params.get('speaker') ?? '',
+      q: params.get('q') ?? '',
+    }
+    const matchesBatch = restored.category === initialCategory &&
+      restored.speaker === initialSpeaker && restored.q === initialQ
+    const version = filterVersion.current
+    const timer = matchesBatch ? undefined : setTimeout(() => {
+      if (version !== filterVersion.current) return
+      setSearch(restored.q)
+      applyFilter(restored)
+    }, 0)
+    return () => {
+      clearTimeout(timer)
+      // A late response must not replace the URL of the page we navigated to.
+      filterVersion.current += 1
+    }
+  }, [initialCategory, initialSpeaker, initialQ, applyFilter])
+
   // A category or speaker change commits the current text and cancels the pending search.
   useEffect(() => {
     if (search === q) return
@@ -222,7 +245,7 @@ export function MediaGallery({
         ) : (
           <div className="py-20 text-center">
             <i className="far fa-play-circle mb-4 block text-5xl text-gray-300" />
-            <h3 className="mb-2 text-xl font-semibold text-gray-700">Нічого не знайдено</h3>
+            <h2 className="mb-2 text-xl font-semibold text-gray-700">Нічого не знайдено</h2>
             <p className="text-gray-500">Спробуйте інший запит або категорію.</p>
           </div>
         )}
@@ -239,11 +262,11 @@ export function MediaGallery({
           >
             {isPending ? (
               <>
-                <i className="fas fa-spinner fa-spin" /> Завантаження…
+                <i className="fas fa-spinner fa-spin" aria-hidden="true" /> Завантаження…
               </>
             ) : (
               <>
-                <i className="fas fa-arrow-down" /> Завантажити ще
+                <i className="fas fa-arrow-down" aria-hidden="true" /> Завантажити ще
               </>
             )}
           </button>

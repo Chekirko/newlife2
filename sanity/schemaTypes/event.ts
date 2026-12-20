@@ -1,4 +1,5 @@
 import { defineType, defineField } from 'sanity'
+import { EVENT_TIME_ZONE } from '../../lib/utils'
 import { richTextBlocks } from './objects/richText'
 import { TagInput } from '../components/TagInput'
 
@@ -112,6 +113,7 @@ export const eventType = defineType({
     prepare({ title, type, startDate, media }) {
       const date = startDate
         ? new Date(startDate).toLocaleDateString('uk-UA', {
+            timeZone: EVENT_TIME_ZONE,
             day: 'numeric',
             month: 'long',
             year: 'numeric',

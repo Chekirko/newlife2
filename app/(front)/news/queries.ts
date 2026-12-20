@@ -17,7 +17,7 @@ export const NEWS_PAGINATED_QUERY = defineQuery(`
     mainCategory,
     categories,
     text,
-    image
+    "image": select(defined(image.asset->url) => image)
   }
 `)
 
@@ -36,7 +36,7 @@ export const NEWS_RECENT_QUERY = defineQuery(`
     title,
     "slug": slug.current,
     publishedAt,
-    image
+    "image": select(defined(image.asset->url) => image)
   }
 `)
 

@@ -1,6 +1,7 @@
 import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { pageUrls } from '@/lib/site'
 import { toPlainText } from '@portabletext/react'
 import { PageHero, PhotoViewer, PortableTextBody } from '@/components'
 import { client } from '@/sanity/lib/client'
@@ -31,7 +32,7 @@ export async function generateMetadata({
   return {
     title: `${member.name} | Церква «Нове Життя»`,
     description: plainBio.slice(0, 160) || `${member.name} — служитель церкви «Нове Життя»`,
-    alternates: { canonical: `/team/${slug}` },
+    ...pageUrls(`/team/${slug}`),
   }
 }
 

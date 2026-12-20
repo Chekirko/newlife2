@@ -1,14 +1,14 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { toPlainText } from '@portabletext/react'
 import { client } from '@/sanity/lib/client'
-import { originalImageUrl, urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import { getPageHeroes } from '@/lib/page-heroes'
 import { getSiteSettings } from '@/lib/site-settings'
-import { SITE_URL } from '@/lib/site'
-import { PhotoViewer, PortableTextBody, type PhotoItem } from '@/components'
+import { pageUrls, SITE_URL } from '@/lib/site'
+import { PageHero, PhotoViewer, PortableTextBody, type PhotoItem } from '@/components'
 import type { SanityNews } from '@/sanity/lib/types'
 import { defineQuery } from 'next-sanity'
 import { jsonLdHtml } from '@/lib/utils'
@@ -26,10 +26,10 @@ const NEWS_BY_SLUG_QUERY = defineQuery(`
     mainCategory,
     categories,
     text,
-    body[]{ ..., _type == "image" => { ..., "dimensions": asset->metadata.dimensions } },
-    image,
+    body[_type != "image" || defined(asset->url)]{ ..., _type == "image" => { ..., "dimensions": asset->metadata.dimensions } },
+    "image": select(defined(image.asset->url) => image),
     "imageDimensions": image.asset->metadata.dimensions,
-    gallery[defined(asset->_id)][0...10]{
+    gallery[defined(asset->url)][0...10]{
       _key,
       asset,
       alt,
@@ -53,7 +53,7 @@ export async function generateMetadata({
   return {
     title: `${news.title} | Новини | Церква «Нове Життя»`,
     description: news.text?.substring(0, 160),
-    alternates: { canonical: `/news/${slug}` },
+    ...pageUrls(`/news/${slug}`),
   }
 }
 
@@ -72,8 +72,9 @@ export default async function NewsDetailPage({
   if (!news) notFound()
 
   const galleryPhotos: PhotoItem[] = (news.gallery ?? []).flatMap((photo, index) => {
+    if (!hasImageAsset(photo)) return []
     const { width, height } = photo.dimensions ?? {}
-    if (!photo.asset?._ref || !width || !height) return []
+    if (!width || !height) return []
     const original = originalImageUrl(photo)
     return [{
       id: photo._key ?? `gallery-${index}`,
@@ -85,10 +86,11 @@ export default async function NewsDetailPage({
       lqip: photo.lqip ?? undefined,
     }]
   }).slice(0, 10)
-  const mainPhoto: PhotoItem | null = news.image ? {
+  const image = hasImageAsset(news.image) ? news.image : null
+  const mainPhoto: PhotoItem | null = image ? {
     id: 'main',
-    thumbUrl: originalImageUrl(news.image),
-    fullUrl: originalImageUrl(news.image),
+    thumbUrl: originalImageUrl(image),
+    fullUrl: originalImageUrl(image),
     alt: news.title,
     width: news.imageDimensions?.width ?? 1200,
     height: news.imageDimensions?.height ?? 675,
@@ -96,8 +98,8 @@ export default async function NewsDetailPage({
   const photos = mainPhoto ? [mainPhoto, ...galleryPhotos] : galleryPhotos
 
   const articleUrl = `${SITE_URL}/news/${news.slug}`
-  const articleImage = news.image
-    ? urlFor(news.image).width(1200).height(675).url()
+  const articleImage = image
+    ? urlFor(image).width(1200).height(675).url()
     : undefined
   const articleDescription =
     news.text?.trim() || (news.body ? toPlainText(news.body).slice(0, 160) : undefined)
@@ -139,50 +141,15 @@ export default async function NewsDetailPage({
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(breadcrumbJsonLd) }}
       />
 
-      {/* Hero */}
-      <section className="relative h-[350px] lg:h-[450px] flex items-center justify-center overflow-hidden">
-        <Image
-          src={heroes.newsHero}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover -z-10"
-        />
-        <div className="absolute inset-0 bg-black/55" />
-        <div
-          className="relative z-10 text-center mx-6 sm:mx-0 w-full sm:w-auto sm:min-w-[360px] lg:min-w-[480px] px-6 py-4 lg:px-10 lg:py-6 rounded-2xl"
-          style={{
-            background:
-              'linear-gradient(135deg, rgba(151,199,78,0.15) 0%, rgba(42,185,165,0.15) 100%)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
-            border: '1px solid rgba(255,255,255,0.22)',
-            boxShadow: '0 4px 24px rgba(0,0,0,0.3)',
-          }}
-        >
-          <h1 className="text-white font-bold text-xl sm:text-2xl lg:text-4xl mb-2 leading-tight">
-            {news.title}
-          </h1>
-          <nav>
-            <ol className="flex items-center justify-center gap-1.5 text-white/75 text-xs sm:text-sm">
-              <li>
-                <Link href="/" className="hover:text-white transition-colors">
-                  Головна
-                </Link>
-              </li>
-              <li className="text-white/40">/</li>
-              <li>
-                <Link href="/news" className="hover:text-white transition-colors">
-                  Новини
-                </Link>
-              </li>
-              <li className="text-white/40">/</li>
-              <li className="text-white/55">{news.title}</li>
-            </ol>
-          </nav>
-        </div>
-      </section>
+      <PageHero
+        title={news.title}
+        backgroundImage={heroes.newsHero}
+        breadcrumbs={[
+          { label: 'Головна', href: '/' },
+          { label: 'Новини', href: '/news' },
+          { label: news.title },
+        ]}
+      />
 
       {/* Content */}
       <section className="py-12 lg:py-20">
@@ -218,7 +185,7 @@ export default async function NewsDetailPage({
               <PhotoViewer photos={photos}
                 className="relative rounded-xl overflow-hidden mb-8"
               >
-                <Image
+                <ImageWithFallback
                   src={mainPhoto.fullUrl}
                   alt={news.title}
                   width={mainPhoto.width}

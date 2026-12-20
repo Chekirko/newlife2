@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageUrls } from '@/lib/site'
 import { PageHero } from '@/components'
 import { ContactInfoCard } from './components/ContactInfoCard'
 import { ContactForm } from './components/ContactForm'
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: 'Контакти | Церква «Нове Життя»',
   description:
     'Контактна інформація церкви «Нове Життя» в м. Борислав. Адреса, телефон, розклад богослужінь та форма зворотного зв\'язку.',
-  alternates: { canonical: '/contact' },
+  ...pageUrls('/contact'),
 }
 
 // SVG icons for contact cards
@@ -72,7 +73,7 @@ export default async function ContactPage() {
           </div>
 
           {/* 3-Column Grid: Info | Map | Form */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div id="map" className="grid grid-cols-1 md:grid-cols-12 gap-6 scroll-mt-[140px] lg:scroll-mt-[180px]">
             {/* Contact Info Card — dark background with image overlay */}
             <div className="md:col-span-3">
               <div
@@ -122,7 +123,7 @@ export default async function ContactPage() {
             </div>
 
             {/* Google Map */}
-            <div id="map" className="md:col-span-3 scroll-mt-[140px] lg:scroll-mt-[180px]">
+            <div className="md:col-span-3">
               <MapEmbed
                 src={googleMapsEmbed}
                 className="h-full min-h-[400px] md:min-h-0"
@@ -132,7 +133,7 @@ export default async function ContactPage() {
             {/* Contact Form */}
             <div className="md:col-span-6">
               <div className="h-full bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-gray-100 p-6 md:p-8">
-                <ContactForm />
+                <ContactForm email={email} />
               </div>
             </div>
           </div>
@@ -144,7 +145,7 @@ export default async function ContactPage() {
         <div className="container-larexa">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto text-center">
             <div>
-              <h5 className="font-heading font-semibold text-gray-800 mb-2">Молитовна підтримка</h5>
+              <h2 className="font-heading font-semibold text-h5 text-gray-800 mb-2">Молитовна підтримка</h2>
               <p className="text-gray-500 text-sm">
                 Якщо вам потрібна молитва, напишіть на{' '}
                 <a href={`mailto:${email}`} className="text-primary-text hover:underline">
@@ -153,7 +154,7 @@ export default async function ContactPage() {
               </p>
             </div>
             <div>
-              <h5 className="font-heading font-semibold text-gray-800 mb-2">Загальні питання</h5>
+              <h2 className="font-heading font-semibold text-h5 text-gray-800 mb-2">Загальні питання</h2>
               <p className="text-gray-500 text-sm">
                 Для загальних запитань або пропозицій{' '}
                 <a href={`mailto:${email}`} className="text-primary-text hover:underline">

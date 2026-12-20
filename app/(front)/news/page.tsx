@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
+import { pageUrls } from '@/lib/site'
+import { redirect } from 'next/navigation'
+import { listPagination, type ListPageProps } from '@/lib/pagination'
 import { PageHero } from '@/components'
 import { client } from '@/sanity/lib/client'
-import { urlFor } from '@/sanity/lib/image'
+import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import { getPageHeroes } from '@/lib/page-heroes'
 import {
   NEWS_PAGINATED_QUERY,
@@ -18,10 +21,13 @@ import Link from 'next/link'
 
 export const revalidate = 60 // Revalidate page every 60 seconds
 
-export const metadata: Metadata = {
-  title: 'Новини | Церква «Нове Життя»',
-  description: 'Останні новини та оновлення церкви «Нове Життя» у Бориславі.',
-  alternates: { canonical: '/news' },
+export async function generateMetadata({ searchParams }: ListPageProps): Promise<Metadata> {
+  const { canonical } = listPagination('/news', await searchParams)
+  return {
+    title: 'Новини | Церква «Нове Життя»',
+    description: 'Останні новини та оновлення церкви «Нове Життя» у Бориславі.',
+    ...pageUrls(canonical),
+  }
 }
 
 const ITEMS_PER_PAGE = 6
@@ -36,18 +42,15 @@ interface RecentPostTransformed {
   title: string
   slug: string
   publishedAt: string
-  imageUrl: string
+  imageUrl: string | null
 }
 
-export default async function NewsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string; category?: string }>
-}) {
-  const { page: pageStr, category } = await searchParams
-  const currentPage = Math.max(1, parseInt(pageStr || '1', 10))
+export default async function NewsPage({ searchParams }: ListPageProps) {
+  const { currentPage, category, firstPage } = listPagination('/news', await searchParams)
   const start = (currentPage - 1) * ITEMS_PER_PAGE
   const end = start + ITEMS_PER_PAGE
+  const count = client.fetch<number>(NEWS_COUNT_QUERY, { category: category || '' })
+  if (currentPage > 1 && start >= await count) redirect(firstPage)
 
   // Parallel fetches
   const [newsRaw, totalCount, recentRaw, categories, heroes] = await Promise.all([
@@ -56,9 +59,7 @@ export default async function NewsPage({
       end,
       category: category || '',
     }),
-    client.fetch<number>(NEWS_COUNT_QUERY, {
-      category: category || '',
-    }),
+    count,
     client.fetch<Array<{
       _id: string
       title: string
@@ -70,17 +71,19 @@ export default async function NewsPage({
     getPageHeroes(),
   ])
 
+  if (currentPage > 1 && !newsRaw.length) redirect(firstPage)
   const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE)
 
   // Transform recent posts for sidebar
-  const recentPosts: RecentPostTransformed[] = recentRaw.map((p) => ({
+  const otherPosts = recentRaw.filter(p => !newsRaw.some(item => item._id === p._id))
+  const recentPosts: RecentPostTransformed[] = otherPosts.map((p) => ({
     _id: p._id,
     title: p.title,
     slug: p.slug,
     publishedAt: p.publishedAt,
-    imageUrl: p.image
+    imageUrl: hasImageAsset(p.image)
       ? urlFor(p.image).width(140).height(140).url()
-      : '/images/placeholder.jpg',
+      : null,
   }))
 
   return (
@@ -100,7 +103,7 @@ export default async function NewsPage({
         <div className="container-larexa">
           <div className="flex flex-wrap -mx-4">
             {/* -------- MAIN CONTENT (9 col) -------- */}
-            <div className="w-full md:w-3/4 px-4 order-2 md:order-1">
+            <div className="w-full md:w-3/4 px-4">
               {/* Active category badge */}
               {category && (
                 <div className="mb-6 flex items-center gap-3">
@@ -130,9 +133,9 @@ export default async function NewsPage({
                     mainCategory={n.mainCategory}
                     text={n.text}
                     imageUrl={
-                      n.image
-                      ? urlFor(n.image).width(1200).height(675).url()
-                        : '/images/placeholder.jpg'
+                      hasImageAsset(n.image)
+                        ? urlFor(n.image).width(1200).height(675).url()
+                        : null
                     }
                   />
                 ))}
@@ -140,9 +143,9 @@ export default async function NewsPage({
               ) : (
                 <div className="text-center py-20">
                   <i className="far fa-newspaper text-5xl text-gray-300 mb-4 block" />
-                  <h3 className="text-xl font-semibold text-gray-700 mb-2">
+                  <h2 className="text-xl font-semibold text-gray-700 mb-2">
                     Новин не знайдено
-                  </h3>
+                  </h2>
                   <p className="text-gray-500">
                     {category
                       ? `Немає новин у категорії «${category}».`
@@ -160,7 +163,7 @@ export default async function NewsPage({
             </div>
 
             {/* -------- SIDEBAR (3 col) -------- */}
-            <aside className="w-full md:w-1/4 px-4 order-1 md:order-2 mb-8 md:mb-0">
+            <aside className="w-full md:w-1/4 px-4 mb-8 md:mb-0">
               {/* Categories */}
               <SidebarCategories
                 categories={categories}
@@ -174,7 +177,7 @@ export default async function NewsPage({
               <div
                 className="bg-grad-readable rounded-xl p-6 text-white text-center"
               >
-                <h6 className="text-white font-bold text-lg mb-2">Маєте новину?</h6>
+                <h2 className="text-white font-bold text-lg mb-2">Маєте новину?</h2>
                 <p className="text-white text-sm mb-4">
                   Якщо у вас є цікава новина або свідчення — напишіть нам!
                 </p>

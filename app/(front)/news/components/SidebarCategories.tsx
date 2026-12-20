@@ -10,9 +10,9 @@ export function SidebarCategories({ categories, activeCategory }: SidebarCategor
 
   return (
     <div className="mb-8">
-      <h5 className="text-lg font-bold text-gray-800 mb-4 pb-3 border-b-2 border-primary">
+      <h2 className="text-lg font-bold text-gray-800 mb-4 pb-3 border-b-2 border-primary">
         Категорії
-      </h5>
+      </h2>
       <ul className="space-y-1">
         {/* "All" link */}
         <li>

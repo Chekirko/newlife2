@@ -26,7 +26,7 @@ export function PageHero({
 }: PageHeroProps) {
   return (
     <section
-      className={`relative h-[350px] lg:h-[450px] flex items-center justify-center overflow-hidden ${className || ''}`}
+      className={`relative min-h-[350px] lg:min-h-[450px] flex items-center justify-center overflow-hidden ${className || ''}`}
     >
       {/* Background image (optimized; decorative — empty alt) */}
       <ImageWithFallback
@@ -42,7 +42,7 @@ export function PageHero({
 
       {/* Frosted glass card */}
       <div
-        className="relative z-10 text-center mx-6 sm:mx-0 w-full sm:w-auto sm:min-w-[360px] lg:min-w-[480px] px-6 py-4 lg:px-10 lg:py-6 rounded-2xl"
+        className="relative z-10 text-center wrap-anywhere mx-6 sm:mx-0 w-full sm:w-auto sm:min-w-[360px] lg:min-w-[480px] px-6 py-4 lg:px-10 lg:py-6 rounded-2xl"
         style={{
           background: 'linear-gradient(135deg, rgba(151,199,78,0.15) 0%, rgba(42,185,165,0.15) 100%)',
           backdropFilter: 'blur(16px)',
@@ -55,17 +55,19 @@ export function PageHero({
           {title}
         </h1>
         {breadcrumbs.length > 0 && (
-          <nav>
+          <nav aria-label="Хлібні крихти">
             <ol className="flex items-center justify-center gap-1.5 text-white/75 text-xs sm:text-sm">
               {breadcrumbs.map((crumb, idx) => (
                 <li key={idx} className="flex items-center gap-1.5">
-                  {idx > 0 && <span className="text-white/40">/</span>}
+                  {idx > 0 && <span className="text-white/40" aria-hidden="true">/</span>}
                   {crumb.href ? (
-                    <Link href={crumb.href} className="hover:text-white transition-colors">
+                    <Link href={crumb.href} className="wrap-normal hover:text-white transition-colors">
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span className="text-white/55">{crumb.label}</span>
+                    <span className="text-white/55" aria-current={idx === breadcrumbs.length - 1 ? 'page' : undefined}>
+                      {crumb.label}
+                    </span>
                   )}
                 </li>
               ))}
