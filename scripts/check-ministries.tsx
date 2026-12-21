@@ -72,10 +72,22 @@ async function check() {
   const mixed = await render()
   assert.equal(mixed.match(/aria-haspopup="dialog"/g)?.length, 1)
   assert.match(mixed, /Фотогалерея/)
+  const album = (html: string) => html.match(/<h3 [^>]*><span aria-hidden="true"[^>]*>.*?<\/span>Фотогалерея<\/h3>/s)?.[0] ?? ''
+  assert.equal(album(mixed).match(/<img /g)?.length, 1)
+  assert.match(album(mixed), /alt=""/)
+  assert.doesNotMatch(album(mixed), /border-l-|<button/)
   assert.match(mixed, /alt="Іван"/)
   assert.doesNotMatch(mixed, /alt="Анна"/)
   ministry.image = photo
   assert.equal((await render()).match(/aria-haspopup="dialog"/g)?.length, 2)
+  ministry.gallery.push({ ...photo, _key: 'repeat' })
+  assert.equal(album(await render()).match(/<img /g)?.length, 1)
+  for (let i = 1; i <= 8; i++) {
+    ministry.gallery.push({ _key: String(i), asset: { _ref: `image-${String(i).repeat(40)}-800x600-jpg` } })
+  }
+  const many = await render()
+  assert.equal(album(many).match(/<img /g)?.length, 2)
+  assert.equal(many.match(/aria-haspopup="dialog"/g)?.length, 8) // Main photo + seven tiles
   console.log('Ministry images OK')
 
   assert.doesNotMatch(mixed, /<blockquote/)

@@ -11,6 +11,7 @@
 // =========================================
 
 import { client } from '@/sanity/lib/client'
+import { getBeliefSymbol } from './belief-symbols'
 import { ABOUT_PAGE_QUERY } from '@/sanity/lib/queries'
 import type { ABOUT_PAGE_QUERYResult } from '@/sanity/lib/sanity.types'
 import {
@@ -47,8 +48,13 @@ export async function getAboutPage(): Promise<AboutContent> {
   )
 
   const beliefs = (data.beliefs ?? [])
-    .filter((b) => b.title && b.text)
-    .map((b): AboutBelief => ({ title: b.title!, text: b.text! }))
+    .filter((b) => b?._key && b.title?.trim() && b.text?.trim())
+    .map((b): AboutBelief => ({
+      _key: b._key,
+      iconKey: getBeliefSymbol(b._key, b.iconKey).value,
+      title: b.title!,
+      text: b.text!,
+    }))
 
   const values = (data.values ?? [])
     .filter((v) => v.title && v.text)

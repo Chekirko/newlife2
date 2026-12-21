@@ -112,7 +112,7 @@ export const ABOUT_PAGE_QUERY = defineQuery(`
     historyParagraphs,
     beliefsPreTitle,
     beliefsTitle,
-    beliefs[]{ title, text },
+    beliefs[]{ _key, iconKey, title, text },
     valuesPreTitle,
     valuesTitle,
     valuesDescription,
