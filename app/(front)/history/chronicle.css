@@ -1,0 +1,102 @@
+.chronicle {
+  --date: 28%;
+  --branch: 16%;
+  margin-inline: auto;
+  max-width: 600px;
+  overflow-wrap: anywhere;
+}
+
+.chronicle li { position: relative; }
+.chronicle .toggle {
+  display: grid;
+  grid-template-columns: var(--date) var(--branch) 1fr 32px;
+  align-items: center;
+  width: 100%;
+  min-height: 90px;
+  scroll-margin-block: 172px 12px;
+  text-align: left;
+  font: 600 21px/1.25 var(--font-alt);
+  cursor: pointer;
+}
+
+.chronicle .year {
+  font-size: clamp(29px, 3.1vw, 43px);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  color: var(--color-primary-text);
+  text-align: right;
+}
+
+.chronicle .today { font-size: clamp(20px, 2.45vw, 33px); font-style: italic; }
+.chronicle .subject { grid-column: 3; padding-block: 12px; text-wrap: balance; }
+.chronicle .toggle:is(:hover, [aria-expanded=true]) .subject { color: var(--color-primary-text); }
+.chronicle .toggle > :last-child { text-align: center; }
+.chronicle .entry p, .chronicle figure { margin-left: calc(var(--date) + var(--branch)); padding-bottom: 24px; }
+.chronicle .entry p { font-size: 16px; line-height: 1.6; }
+.chronicle .archive-photo { width: 100%; aspect-ratio: 1.42; object-fit: cover; }
+.chronicle figcaption { font: italic 500 16px/1.45 var(--font-alt); color: var(--color-gray-700); margin-top: 12px; }
+.chronicle button:focus-visible { outline: 3px solid var(--color-primary-text); outline-offset: 2px; }
+
+.chronicle .vine {
+  container-type: size;
+  position: absolute;
+  inset-block: 0;
+  left: var(--date);
+  width: var(--branch);
+  color: var(--color-primary-text);
+  pointer-events: none;
+}
+.chronicle .vine svg {
+  position: absolute;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+}
+.chronicle li:nth-child(even) .vine svg { transform: scaleX(-1); }
+.chronicle .sprout { width: 90%; left: 5%; height: 90px; top: 0; }
+.chronicle .stem { width: 100%; height: calc(100% - 90px); top: 90px; }
+.chronicle .stem path { vector-effect: non-scaling-stroke; stroke-width: 1.45; }
+.chronicle .shoot { display: none; width: 80%; height: 60px; left: 10%; top: calc(50% - 18px); }
+@container (max-height: 155px) {
+  .chronicle .stem path { d: path("M50 0V100"); }
+}
+@container (min-height: 260px) {
+  .chronicle .shoot { display: block; }
+}
+
+@media (min-width: 781px) {
+  /* One album in DOM order. Its desktop grid area spans the entire timeline. */
+  .chronicle { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5%; max-width: none; }
+  .chronicle li { display: contents; }
+  .chronicle .entry { grid-column: 1; position: relative; }
+  .chronicle .entry p { padding-right: 16px; }
+  .chronicle figure {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: start;
+    position: sticky;
+    top: 145px;
+    margin: 0;
+    padding: 0;
+  }
+  .chronicle .archive-photo { max-height: 56vh; }
+}
+
+@media (min-width: 781px) and (max-width: 1050px) {
+  .chronicle { column-gap: 3%; grid-template-columns: 52% 1fr; }
+  .chronicle .toggle { font-size: 19px; }
+}
+
+@media (max-width: 560px) {
+  .chronicle { --date: 0%; }
+  .chronicle .toggle {
+    grid-template-columns: var(--branch) 1fr 32px;
+    padding-block: 12px;
+    row-gap: 5px;
+  }
+  .chronicle .year { grid-column: 2; grid-row: 1; text-align: left; font-size: 29px; }
+  .chronicle .subject { grid-column: 2; grid-row: 2; font-size: 18px; padding: 0; }
+  .chronicle .toggle > :last-child { grid-column: 3; grid-row: 1 / 3; }
+}

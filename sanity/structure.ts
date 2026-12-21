@@ -46,6 +46,17 @@ export const structure: StructureResolver = (S) =>
             .documentId('aboutPage')
             .title('Сторінка «Про нас»'),
         ),
+      S.listItem()
+        .title('Сторінка «Історія»')
+        .id('historyPage')
+        .icon(() => '📖')
+        .child(
+          S.document()
+            .schemaType('historyPage')
+            .documentId('historyPage')
+            .initialValueTemplate('historyPage')
+            .title('Сторінка «Історія»'),
+        ),
       S.divider(),
       S.listItem()
         .title('Служіння')

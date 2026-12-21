@@ -8,7 +8,8 @@ import { siteSettingsType } from './siteSettings'
 import { homepageType } from './homepage'
 import { pageHeroesType } from './pageHeroes'
 import { aboutPageType } from './aboutPage'
+import { historyPageType } from './historyPage'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [siteSettingsType, homepageType, pageHeroesType, aboutPageType, ministryType, newsType, eventType, mediaItemType, teamMemberType],
+  types: [siteSettingsType, homepageType, pageHeroesType, aboutPageType, historyPageType, ministryType, newsType, eventType, mediaItemType, teamMemberType],
 }

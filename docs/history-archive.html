@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нове Життя · Гілка і фотоархів</title>
+<style>
+@font-face{font-family:Roboto;font-style:normal;font-weight:400 700;src:url(../public/fonts/roboto-normal-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Roboto;font-style:normal;font-weight:400 700;src:url(../public/fonts/roboto-normal-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 700;src:url(../public/fonts/playfair-display-normal-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 700;src:url(../public/fonts/playfair-display-normal-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 700;src:url(../public/fonts/playfair-display-italic-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 700;src:url(../public/fonts/playfair-display-italic-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+*{box-sizing:border-box}
+:root{--ink:#343a40;--green:#216e4e;--muted:#505c60;--rule:#d3dfd8;--paper:#f4f6f5;--book:"Playfair Display",Georgia,serif}
+body,h1,h2,h3,p,figure,ol{margin:0;padding:0}
+body{font:16px/1.6 Roboto,Arial,sans-serif;color:var(--ink)}
+[hidden]{display:none!important}
+button,a{font:inherit;color:inherit;cursor:pointer;text-underline-offset:4px}
+button{background:none;border:0;padding:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+header,footer{background:var(--paper)}
+.wrap,main{width:min(1180px,92%);margin:auto}
+header .wrap,nav,.size{display:flex;align-items:center;justify-content:space-between;gap:20px}
+nav a,.size button{font-size:15px;display:block;font-weight:500;border-block:3px solid transparent;padding:14px 2px;text-decoration:none}
+nav a[aria-current],nav a:hover,.size button:is(:hover,[aria-pressed=true]){color:var(--green);border-bottom-color:var(--green)}
+.size{font-size:14px;gap:14px}
+main{display:flex;flex-direction:column;padding-block:clamp(30px,3.8vw,56px)}
+h1{text-align:center;font:600 clamp(34px,3.6vw,48px)/1.18 var(--book);margin-bottom:clamp(28px,3vw,48px);text-wrap:balance}
+em{font-weight:inherit;color:var(--green)}
+.town{width:100%;height:auto;color:var(--green);margin-top:36px}
+.archive{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:start}
+ol{list-style:none;--date:28%;--stem:16%}
+li{position:relative;min-width:0}
+h3{font:600 21px/1.25 var(--book)}
+.entry{display:grid;width:100%;grid-template-columns:var(--date) var(--stem) 1fr 32px;align-items:center;text-align:left;min-height:90px}
+.entry:focus-visible{outline-offset:0}
+.year{font:500 clamp(32px,3.1vw,43px)/1.18 var(--book);text-align:right;font-variant-numeric:lining-nums;color:var(--green)}
+.today{font-size:clamp(24px,2.45vw,33px);font-style:italic}
+.subject{grid-column:3;padding-block:12px;text-wrap:balance}
+.entry::after{content:"+";color:var(--green);font:400 28px/1 Roboto;text-align:center}
+.entry[aria-expanded=true]::after{content:"−"}
+.entry:is(:hover,[aria-expanded=true]) .subject{color:var(--green)}
+.story{margin-left:calc(var(--date) + var(--stem));padding:0 16px 24px 0}
+p,figcaption{color:var(--muted);text-wrap:pretty}
+.story p{margin-top:-5px}
+.story:not(:has(figure)){grid-template-columns:1fr;max-width:56ch}
+.vine{position:absolute;top:0;bottom:0;left:var(--date);width:var(--stem);color:var(--green);pointer-events:none}
+.vine svg{position:absolute;display:block;overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round}
+.sprout{width:90%;left:5%;height:90px;top:0;stroke-width:1.65}
+.vine{container-type:size}
+.vine .shoot{width:80%;height:60px;left:10%;top:calc(50% + 15px);display:none;stroke-width:1.6}
+@container (min-height:260px){.vine .shoot{display:block}}
+.link{width:100%;height:calc(100% - 90px);top:90px}
+.link path{vector-effect:non-scaling-stroke;stroke-width:1.45}
+@container (max-height:155px){.link path{d:path("M50 0V100")}}
+.vine.flip svg{transform:scaleX(-1)}
+aside{position:sticky;top:24px;align-self:start;min-width:0}
+img{display:block;width:100%;object-fit:cover}
+.main-photo{aspect-ratio:1.42;max-height:62vh}
+figcaption{font:italic 500 16px/1.45 var(--book);margin-top:12px}
+.strip{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.strip button{padding-bottom:5px;border-bottom:3px solid transparent}
+.strip img{width:72px;height:50px}
+.strip button:is(:hover,[aria-pressed=true]){border-color:var(--green)}
+footer .wrap{padding-block:20px;font-size:14px}
+footer p+p{margin-top:6px}
+footer a{color:var(--green)}
+/* Панорама над архівом, текст під знімком. */
+#view[data-layout=spread] .town{order:-1;margin:0 auto 32px;width:95%}
+#view[data-layout=spread] h1{font-size:clamp(32px,3vw,42px);margin-bottom:22px}
+[data-layout=spread] .archive{grid-template-columns:43% 1fr}
+[data-layout=spread] ol{--stem:19%;--date:31%}
+[data-layout=spread] .vine{left:0}
+[data-layout=spread] .year{grid-column:2;text-align:left}
+[data-layout=spread] .entry{grid-template-columns:var(--stem) var(--date) 1fr 32px}
+[data-layout=spread] .subject{font:500 17px/1.3 Roboto}
+[data-layout=spread] .main-photo{aspect-ratio:2.1;max-height:43vh}
+[data-layout=spread] .story{margin:0;padding:0}
+[data-layout=spread] .strip{margin:10px 0 0}
+[data-layout=spread] .strip img{width:58px;height:44px}
+aside h2{font:600 25px/1.2 var(--book);margin:18px 0 15px}
+/* Для порівняння кількох подій фото належить власному рядку. */
+[data-layout=pages] .archive{display:block}
+[data-layout=pages] ol{--date:17%;--stem:10%}
+[data-layout=pages] .story{display:grid;grid-template-columns:37% 1fr;gap:6%;align-items:start;padding:0 0 40px}
+[data-layout=pages] .story:not(:has(figure)){display:block}
+[data-layout=pages] .entry{grid-template-columns:var(--date) var(--stem) 27% 32px}
+[data-layout=pages] .subject{font-size:clamp(22px,2.1vw,28px)}
+[data-layout=pages] .main-photo{aspect-ratio:1.65}
+[data-layout=pages] figure{margin-top:-66px}
+[data-layout=pages] .story p{font-size:17px}
+[data-layout=pages] .entry:focus-visible{outline:0}
+[data-layout=pages] .entry:focus-visible .subject{outline:3px solid var(--green)}
+@media(max-width:1050px){
+  .archive{gap:3%;grid-template-columns:52% 1fr}
+  h3{font-size:19px}
+  .year{font-size:30px}
+  .today{font-size:clamp(20px,2.48vw,23px)}
+  [data-layout=spread] .archive{grid-template-columns:48% 1fr}
+  [data-layout=spread] .subject{font-size:16px}
+  [data-layout=pages] .story{grid-template-columns:41% 1fr;gap:5%}
+  [data-layout=pages] .main-photo{aspect-ratio:1.4}
+  [data-layout=pages] .entry{grid-template-columns:var(--date) var(--stem) 29% 32px}
+}
+@media(max-width:780px){
+  header .wrap{display:block}
+  nav,.size{justify-content:center;gap:16px}
+  .size{border-top:1px solid var(--rule)}
+  .size button,nav a{font-size:14px;padding:9px 0;min-height:44px}
+  main{max-width:600px}
+  #view .archive,#view .story{display:block}
+  #view ol{--date:29%;--stem:16%}
+  #view .entry{grid-template-columns:var(--date) var(--stem) 1fr 30px;width:100%}
+  #view .story{margin:0 0 0 calc(var(--date) + var(--stem));padding:0 0 24px}
+  #view figure{margin:16px 0 0}
+  #view .main-photo{aspect-ratio:1.5;max-height:none}
+  #view[data-layout=spread] .entry{grid-template-columns:var(--stem) var(--date) 1fr 30px}
+  #view[data-layout=spread] .story{margin-left:var(--stem)}
+  #view[data-layout=pages] .subject{font-size:21px}
+  #view .town{width:100%;margin-top:20px}
+  #view[data-layout=spread] .town{margin:0 auto 20px}
+  figcaption{font-size:15px;margin-top:9px}
+  .strip{margin-top:12px}
+}
+@media(max-width:560px){
+  .wrap,main{width:93%}
+  nav{gap:13px}
+  nav a{font-size:clamp(12px,3.5vw,14px)}
+  h1,#view[data-layout=spread] h1{font-size:30px;margin-bottom:20px}
+  #view ol{--stem:16%;--date:0%}
+  #view .entry,#view[data-layout=spread] .entry{grid-template-columns:var(--stem) 1fr 32px;grid-template-rows:auto auto;padding:12px 0;row-gap:5px}
+  #view .vine{left:0}
+  #view .year{grid-column:2;grid-row:1;text-align:left;font-size:29px}
+  #view .subject{grid-column:2;grid-row:2;padding:0;font-size:18px}
+  .entry::after{grid-column:3;grid-row:1/3}
+  #view .story,#view[data-layout=pages] .story{margin-left:var(--stem);padding-top:7px}
+  #view .story p{font-size:16px}
+  .strip img{width:59px;height:44px}
+  .link path{stroke-width:1.2}
+}
+aside svg{width:100%;color:var(--green)}
+</style>
+<header><div class="wrap">
+  <nav aria-label="Варіант історії">
+    <a href="#chronicle">1. Літопис</a>
+    <a href="#spread">2. Розворот</a>
+    <a href="#pages">3. Сторінки</a>
+  </nav>
+  <div class="size" role="group" aria-label="Довжина історії">
+    <span>Для порівняння</span>
+    <button type="button" data-count="4">4 події</button>
+    <button type="button" data-count="10">10 подій</button>
+  </div>
+</div></header>
+<!-- Панорама цілком і мотив гілки з history-sketches.html -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><symbol id="facade" viewBox="0 0 400 180" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke-width=".65" d="M0 4 4 0M-1 1 1-1M3 5 5 3"/></pattern>
+ <g id="tree">
+  <path d="M0 68Q-1 40 1 23M0 52-9 34M1 44 12 32M1 38-5 29"/>
+  <path fill="white" d="M-4 42Q-10 45-14 39Q-24 39-21 33Q-29 29-24 21Q-27 15-20 12Q-18 3-9 5Q-6-2 4 3Q11-1 15 7Q24 8 22 17Q32 24 23 30Q26 36 15 37Q11 44 4 41Z"/>
+  <path fill="url(#hatch)" stroke="none" d="M-23 27Q-18 29-15 24Q-10 34-4 28Q4 30 7 22Q9 25 14 22Q23 22 21 14Q30 25 21 31Q25 36 14 36Q10 43 4 40L-6 42Q-12 45-15 38Q-23 39-23 27Z"/>
+  <path d="M-22 23q1-5 5-4m4-7q1-4 7-4M0 9q6-5 11 1M10 17l3-3M-9 24l3-2m-4 13 4-4m-15-1 3-4m17-6 3-2m-8 18 8-8m-15-10 2-3m18 15 2-2M-4 15l1-1M-11 71h22l10-5H4m-7 0h-14l-5 5h9"/>
+ </g>
+ <g id="window"><path fill="url(#hatch)" d="M0 0h10v24H0Z"/><path d="M5 1v23M0 3h10M-2 25h14"/></g>
+</defs>
+<g stroke-width=".95" opacity=".74"><path d="m4 117 18-6 11-8 8-2 15-10 11 2 12-10L95 81M307 87l17-6 16 5 14-6 12 7 7 1 16 12 9 1M6 104l8-1 16-10 10-1 13-10 9 1 4-5M336 96l17-5 4 1 12-2 23 16M26 111l13-6 8-1M355 104l8-3 16 4M22 49h52m-34-5h45m-22 10h34m190-18h65m-82 4h41m7-8h14M138 29l5 2q3-4 8-5m-39 11 5 2 7-4m126-18 6 3 9-5"/></g>
+<path fill="white" d="M69 145V57l66-4 21 4 6-7 47-24 74 46 15-5 38 20v56Z"/>
+<path fill="url(#hatch)" d="m69 60 82 5-15 19v12H69Zm67 24 34-36v47h-34Zm168-11 32 16v54h-32Z"/>
+<path d="m63 56 73-4 17 4M64 57l86 6m-83-3 81 6M70 61v35m68 0V84l25-32 46-23 73 46m-150 8 28-34 49-25 76 47-1 3-75-48-47 25-28 34Zm151-12 16-5 43 20-2 3-40-18-16 5M170 49v47m0 5v44M304 73v70m32-54v54M62 95h108v5H62Zm4-10 102 1m-102 4 102 1M66 84v11m21-11v11m22-11v11m22-11v11m21-11v11m14-11v11"/>
+<image href="../public/images/logo-dark.svg" x="213" y="68" width="70" height="27"/>
+<path d="M73 100v45m-6 0h269m-228 3h203m-237 3h185m-238 4h128m13 0h22m14-1h149m-77 5h76m-38 5h65M12 168h73m12-6h21"/>
+<g id="doors"><path fill="url(#hatch)" d="M81 109h22v34H81Z"/><path d="M92 115v28m-11-28h22m-13 12v5m4-5v5"/></g>
+<use href="#doors" x="29"/><use href="#doors" x="58"/>
+<use href="#window" x="189" y="65"/><use href="#window" x="189" y="109"/><use href="#window" x="275" y="109"/>
+<path fill="url(#hatch)" d="M204 41h7v6h-7Zm16 76h11v27h-11Z"/>
+<path d="M182 136h32v6h-32Zm2 6v3m28-3v3m30-9h29v6h-29Zm2 6v3m25-3v3M71 104h21m82 3h7m-6 4h4m40-10h14m-11 3h6m43-6h10m7 20h8m-6 3h5m-112-49h-4m-1 4h6m15-20h7m-5-3h9m57 11h8m-16-4h5"/>
+<use href="#tree" x="55" y="96"/><use href="#tree" x="345" y="96"/>
+</symbol>
+<g id="leaf" stroke-width="1.2">
+  <path d="M0 0Q-10-19 30-41Q31-8 0 0Z" fill="#e3f2e9"/>
+  <path d="M-3 6Q1-5 24-34M5-9 5-18M11-17l2-9M16-23l3-7M6-10l12-3M12-18l11-4M19-27l6-3"/>
+</g>
+</svg>
+<main id="view">
+  <h1>Роки <em>і люди</em></h1>
+  <div class="archive">
+    <ol aria-label="Від сьогодення до витоків"></ol>
+    <aside id="detail" aria-label="Вибрана подія" aria-live="polite"></aside>
+  </div>
+<svg class="town" viewBox="0 0 1200 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25">
+<defs>
+  <g id="pine">
+    <path d="M0 0v87M0 1l-7 16 6-3-10 17 6-2-11 16 9-2-13 18 13-5-16 19 23-6 22 5-15-18 12 4L7 41l8 3L5 28l6 2L1 13l6 3Z" fill="white"/>
+    <path d="M0 2l1 67 21 5-15-18 12 4L7 41l8 3L5 28l6 2L1 13l6 3Z" fill="url(#hatch)"/>
+    <path d="M-10 39l9-9m-12 22 11-10m-14 25 13-11m5-21 7 6m-7 7 12 9m-12 1 9 9"/>
+  </g>
+  <g id="house">
+    <path d="M3 52V23L26 3h48l17 22v27Z" fill="white"/>
+    <path d="M26 3h49l20 22H46Z" fill="url(#hatch)"/>
+    <path d="M0 25 26 1l21 23v28m6-47V-6h7V5M1 52h94M18 52V33h10v19M21 20v-5h5v5Zm33 12h8v11h-8Zm17 0h8v11h-8Z"/>
+    <path d="M53 35h9m9 0h8m-21-3v11m17-11v11M1 28l24-21 18 17m8 4h39M6 48h7m17-17h6"/>
+  </g>
+  <g id="rig">
+    <path fill="white" d="M0 109 20 0h7l22 109h-6L24 17 6 109Z"/>
+    <path d="M10 59h26M7 80h34M13 37h21M2 105l35-25-23-21 16-22-9-15m25 83L12 80l22-21-17-22 9-15M17 4h13M23-8v8M-6 110h66"/>
+  </g>
+</defs>
+<g id="landscape">
+<g opacity=".56">
+  <path d="M0 102 36 82 62 78 84 60 94 62 132 39l24 7 15-3 28 16 16 4 31 14 38-4 53-22 23-2 29-16 9 1 18-9 48 20 22 4 24 17 32 3 37 24 16-3 22 12 67-25 33 1 37-15 24 5 50-21 21 1 20 16 55 9 47 23 54-17 71 12 23-4 43 20 30 5"/>
+  <path d="M8 108 88 69l6 2 35-25m7 4 19 4m-61 26 37-21m-11 14 30-14m70 17 13 4m56 4 58-24 15-2 26-15 11-1 19-13m-69 48 63-34m-33 25 19-10m-14 17 14-7m14-20 6-8 18 7m8 7 43 8 17 13m-68-14 48 9m216 18 26-2 26-12 30 3 49-25 15 2m-82 34 64-26m-36 25 20-7"/>
+  <path d="M24 34h63m-31-6h47m56-9h31m-16 5h43m275 12h79m-43-7h87m-56 13h30m154-22h52m-37-6h61M1106 30h80m-92 6h49"/>
+</g>
+<path d="M0 142q62-51 128-48t112 12q90 25 176-7t155 9q35 23 102-5t125-3q68 23 150 3t137-9l115 42v40H0Z" fill="url(#hatch)" opacity=".42"/>
+<path d="M0 150q95-50 194-24t145 5q63-20 143 10t131-1q75-39 190-15l94 18 303 5v42H0Z" fill="white"/>
+<path d="M30 158q72-51 171-22m-38 9q99 17 175-4m4 7q58-26 112-7m144 19q141-59 221-24m-112-1 21-4 49 4m-7 6 19 4"/>
+<g transform="translate(289 67) scale(.84)"><use href="#rig"/></g>
+<use href="#rig" transform="translate(245 93) scale(.56)"/>
+<use href="#pine" transform="translate(75 89) scale(.93)"/><use href="#pine" transform="translate(48 124) scale(.64)"/>
+<use href="#house" transform="translate(136 122) scale(.82)"/><use href="#house" x="90" y="133"/>
+<use href="#tree" x="202" y="121"/><use href="#tree" transform="translate(242 139) scale(.63)"/>
+<use href="#house" transform="translate(343 129) scale(.68)"/><use href="#house" transform="translate(417 144) scale(.56)"/>
+<use href="#pine" transform="translate(413 110) scale(.75)"/><use href="#pine" transform="translate(384 134) scale(.6)"/>
+<use href="#tree" x="478" y="112"/>
+<use href="#house" transform="translate(704 119) scale(.84)"/><use href="#house" transform="translate(659 142) scale(.67)"/>
+<use href="#pine" transform="translate(778 71) scale(1.24)"/><use href="#pine" transform="translate(807 105) scale(.86)"/>
+<use href="#tree" x="622" y="112"/><use href="#tree" transform="translate(591 129) scale(.68)"/>
+<use href="#facade" x="815" y="22" width="395" height="180"/>
+<path d="M0 184h73m-32 5h87m14 3h49m-133 6h50m156-17h93m-66 6h110m-9-7h53m-246 20h108m-85-5h63m17 7h17m28-9h61m142-11h158m-131 5h37m57 6h110m-53-5h114m-82 10h69m277-14h50m-36 6h28"/>
+<path d="M343 167q115 9 181-6t132 2q17 6-91 18t-51 38m-130-48q98 12 157-4t100-4m-112 54q-52-13 49-26l65-9m-86 27q-8-7 54-13m-126-7h33m-50 5h26m110 17h33m-14-5h58"/>
+<path d="M224 29q7 0 12 6 1-7 10-10m15 21q5 0 8 4 5-7 10-6m309 19q7 0 10 4 4-7 11-6m22-20q6 0 11 5 1-6 9-9m9-13q7 0 9 4 4-6 10-7"/>
+</g>
+</svg>
+</main>
+<footer><div class="wrap">
+<p>Це ескізи для вибору оформлення. Перемкніть 4 або 10 подій, відкрийте рік і виберіть фото. У «Сторінках» можна відкрити кілька років одночасно. Для 2016 і 1996 років показано події без фотографій.</p>
+<p>На знімках сучасна громада. Тексти скорочено за сторінками «Про нас» та «Історія». Перед публікацією слід звірити дати 1990–1991 і 1992 та обставини появи першого Дому молитви у 1998 році. <a href="history-sketches.html">Перші ескізи</a></p>
+</div></footer>
+<script>
+// Кожен запис має постійний ключ, тож вибір фото й пагін не залежать від позиції в списку.
+const events = [
+  {id:'now', year:'Сьогодні', title:'Життя громади', short:true, photos:[5,1,6],
+   text:'Ми зустрічаємося в Домі молитви в Бориславі й у домашніх групах. Разом служимо місту й ділимося Євангелієм.'},
+  {id:'house', year:2019, title:'Новий Дім молитви', photos:[3,2,5],
+   text:'Церква придбала приміщення колишнього лікарняного відділення. За два роки громада переобладнала його на просторий Дім молитви.'},
+  {id:'ministry', year:2018, title:'Нові служіння', photos:[6],
+   text:'Розпочалися жіноча реабілітація та служіння для ромського народу. У Підгородцях запрацювала філія церкви.'},
+  {id:'fire', year:2016, title:'Після пожежі', photos:[],
+   text:'Після пожежі церква відновилася й розширила свою діяльність.'},
+  {id:'rehab', year:2011, title:'Початок реабілітаційного служіння', photos:[2],
+   text:'Церкві передали приміщення, де розпочав роботу реабілітаційний центр.'},
+  {id:'families', year:2005, title:'Допомога родинам', short:true, photos:[6,1],
+   text:'Громада розширила соціальне служіння й почала допомагати сім’ям, які опинилися у скруті.'},
+  {id:'daughter', year:2002, title:'Церква «Воскресіння»', photos:[5],
+   text:'Громада заснувала дочірню церкву «Воскресіння».'},
+  {id:'first', year:1998, title:'Перший Дім молитви', short:true, photos:[3,2],
+   text:'У громади з’явився перший власний Дім молитви. На зібрання могло приходити більше людей.'},
+  {id:'street', year:1996, title:'На вулиці Весняній', photos:[],
+   text:'Родина Соляників подарувала громаді дім на вулиці Весняній. Там церква збиралася на богослужіння.'},
+  {id:'beginning', year:1992, title:'Перші зібрання', short:true, photos:[5],
+   text:'У Бориславі громада збирається на недільні богослужіння. Починають діяти перші служіння.'},
+]
+const captions = {
+  1:'Громада біля Дому молитви', 2:'Фасад церкви', 3:'Дім молитви в Бориславі',
+  5:'Недільне зібрання', 6:'Люди нашої церкви'
+}
+const view = document.querySelector('main')
+const list = view.querySelector('ol')
+const side = view.querySelector('aside')
+const links = [...document.querySelectorAll('nav a')]
+const sizes = document.querySelectorAll('.size button')
+const narrow = matchMedia('(max-width:780px)')
+const picked = new Map()
+let expanded = new Set(['now'])
+let long = false
+let layout = 'chronicle'
+
+function vine(event, first) {
+  const variant = event.id === 'now' ? 0 : Number(event.year) % 4
+  const extra = variant < 2
+    ? '<path d="M50 57Q30 46 24 54M50 61Q34 58 30 66"/><g fill="currentColor"><circle cx="23" cy="54" r="3"/><circle cx="30" cy="66" r="3.5"/><circle cx="16" cy="63" r="2"/></g>'
+    : '<use href="#leaf" transform="translate(50 61) rotate(57) scale(.63)"/>'
+  return `<div class="vine ${variant%2?'flip':''}" aria-hidden="true">
+    <svg class="sprout" viewBox="0 0 100 90" preserveAspectRatio="none">
+      <path d="${first?'M56 15Q43 27 50 45':'M50 0C50 15 44 26 50 45'}C56 65 50 75 50 90"/>
+      ${first?'<use href="#leaf" transform="translate(55 16) rotate(-15) scale(.57)"/>':''}
+      <path d="M50 46Q40 35 30 33M50 46Q58 32 71 28"/>
+      <use href="#leaf" transform="translate(34 35) scale(-.76 .76) rotate(10)"/>
+      <use href="#leaf" transform="translate(66 30) rotate(13) scale(.79)"/>
+      <use href="#leaf" transform="translate(54 41) rotate(54) scale(.56)"/>
+      ${extra}
+    </svg>
+    <svg class="link" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path d="M50 0C50 22 34 28 50 50S50 85 50 100"/>
+    </svg>
+    <svg class="shoot" viewBox="0 0 100 70" preserveAspectRatio="none">
+      <path d="M50 35Q41 25 32 24M50 35Q65 30 68 23"/>
+      <use href="#leaf" transform="translate(35 25) scale(-.7 .7) rotate(19)"/>
+      <use href="#leaf" transform="translate(64 27) rotate(15) scale(.7)"/>
+    </svg>
+  </div>`
+}
+
+function picture(event) {
+  if (!event.photos.length) return ''
+  const selected = picked.get(event.id) || event.photos[0]
+  const controls = event.photos.length < 2 ? '' : `<div class="strip" role="group" aria-label="Фото — ${event.year}">
+    ${event.photos.map(id => `<button type="button" data-owner="${event.id}" data-image="${id}" aria-label="${captions[id]}" aria-pressed="${id === selected}">
+      <img alt="" src="../public/images/news${id}.jpg"></button>`).join('')}
+  </div>`
+  return `<figure><img class="main-photo" alt="${captions[selected]}" src="../public/images/news${selected}.jpg">
+    <figcaption aria-live="polite">${captions[selected]}. Сучасне фото</figcaption>${controls}</figure>`
+}
+
+function render() {
+  const visible = events.filter(event => long || event.short)
+    .sort((a,b) => a.id === 'now' ? -1 : b.id === 'now' ? 1 : b.year - a.year)
+  const pages = layout === 'pages'
+  const inline = narrow.matches || pages
+  const selected = visible.find(event => expanded.has(event.id))
+  view.dataset.layout = layout
+  view.querySelector('h1').innerHTML = {
+    chronicle:'Роки <em>і люди</em>', spread:'Нове Життя <em>в Бориславі</em>', pages:'Як зростала <em>наша церква</em>'
+  }[layout]
+  for (const link of links) {
+    if (link.hash === '#' + layout) link.setAttribute('aria-current','page')
+    else link.removeAttribute('aria-current')
+  }
+  for (const size of sizes) size.setAttribute('aria-pressed', String(long === (size.dataset.count === '10')))
+  const rightText = !inline && layout === 'spread'
+  list.innerHTML = visible.map((event,index) => {
+    const open = expanded.has(event.id)
+    return `<li>
+      ${vine(event,index===0)}
+      <h3><button class="entry" id="row-${event.id}" aria-expanded="${open}" aria-controls="${rightText?'detail':'story-'+event.id}">
+        <span class="year ${event.id==='now'?'today':''}">${event.year}</span>
+        <span class="subject">${event.title}</span>
+      </button></h3>
+      ${rightText?'':`<div class="story" id="story-${event.id}" ${open?'':'hidden'}>
+        <p>${event.text}</p>${inline && open ? picture(event) : ''}
+      </div>`}
+    </li>`
+  }).join('')
+  side.hidden = inline
+  side.innerHTML = inline ? '' : (picture(selected || events[0]) || '<figure><svg aria-hidden="true" viewBox="0 0 400 180"><use href="#facade"/></svg><figcaption>Сучасний Дім молитви. Ілюстрація</figcaption></figure>') + (rightText && selected ?
+    `<div class="story"><h2>${selected.title}</h2><p>${selected.text}</p></div>` : '')
+}
+
+view.addEventListener('click', event => {
+  const thumb = event.target.closest('[data-image]')
+  if (thumb) {
+    const id = Number(thumb.dataset.image)
+    picked.set(thumb.dataset.owner,id)
+    const figure = thumb.closest('figure')
+    const photo = figure.querySelector('.main-photo')
+    photo.src = thumb.querySelector('img').src
+    photo.alt = captions[id]
+    figure.querySelector('figcaption').textContent = captions[id] + '. Сучасне фото'
+    for (const item of figure.querySelectorAll('button')) item.setAttribute('aria-pressed',String(item === thumb))
+    return
+  }
+  const row = event.target.closest('.entry')
+  if (!row) return
+  const key = row.id.slice(4)
+  if (!expanded.delete(key)) {
+    if (layout !== 'pages') expanded.clear()
+    expanded.add(key)
+  }
+  render()
+  const current = document.getElementById(row.id)
+  current.focus({preventScroll:true})
+  const bounds = current.getBoundingClientRect()
+  if (bounds.top < 0 || bounds.bottom > innerHeight) current.scrollIntoView({block:'nearest'})
+})
+function setLayout() {
+  layout = (links.find(link => link.hash === location.hash) || links[0]).hash.slice(1)
+  if (layout !== 'pages') expanded = new Set([[...expanded].at(-1) || 'now'])
+  render()
+}
+window.addEventListener('hashchange',setLayout)
+narrow.addEventListener('change',render)
+for (const size of sizes) size.addEventListener('click',() => {
+  long = size.dataset.count === '10'
+  if (!long) expanded = new Set(events.filter(event => event.short && expanded.has(event.id)).map(event => event.id))
+  if (!expanded.size) expanded.add('now')
+  render()
+})
+setLayout()
+</script>
+</html>

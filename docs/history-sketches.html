@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нове Життя · Три ескізи історії</title>
+<style>
+@font-face{font-family:Roboto;font-style:normal;font-weight:400 700;src:url(../public/fonts/roboto-normal-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Roboto;font-style:normal;font-weight:400 700;src:url(../public/fonts/roboto-normal-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 700;src:url(../public/fonts/playfair-display-normal-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 700;src:url(../public/fonts/playfair-display-normal-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 700;src:url(../public/fonts/playfair-display-italic-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 700;src:url(../public/fonts/playfair-display-italic-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+*{box-sizing:border-box}
+:root{--ink:#343a40;--green:#216e4e;--light:#4cbd89;--body:#505c60;--rule:#cbd9d1;--book:"Playfair Display",Georgia,serif}
+body,h1,h2,h3,p,figure,ol{margin:0;padding:0}
+body{color:var(--ink);font:16px/1.6 Roboto,Arial,sans-serif}
+[hidden]{display:none!important}
+a{color:var(--green);text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+header,footer{background:#f4f6f5}
+.wrap,section{width:min(1160px,91%);margin:auto}
+header .wrap,nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+h1{font-size:16px;font-weight:500}
+nav a{text-decoration:none;display:block;border-block:3px solid transparent;padding:16px 4px;color:var(--ink);font-weight:500}
+nav a[aria-current],nav a:hover{border-bottom-color:var(--green);color:var(--green)}
+section{padding-block:clamp(36px,5vw,76px)}
+h2{font:600 clamp(36px,4vw,54px)/1.16 var(--book);text-wrap:balance}
+h2 i{color:var(--green)}
+h3{font:600 22px/1.23 var(--book);text-wrap:balance}
+p{color:var(--body);text-wrap:pretty}
+ol{list-style:none}
+footer .wrap{padding-block:24px;font-size:14px}
+footer p+p{margin-top:7px}
+#panorama h2{text-align:center}
+.slice{display:none;color:var(--green);fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.35}
+.town{display:block;width:100%;height:auto;color:var(--green);margin:30px auto 22px}
+#panorama ol{display:grid;grid-template-columns:repeat(4,1fr);gap:3.4%}
+.year{display:block;color:var(--green);font:500 clamp(38px,4vw,56px)/1.25 var(--book);font-variant-numeric:lining-nums}
+li:last-child .year{font-style:italic;font-size:clamp(32px,3.4vw,48px)}
+#panorama h3{margin:15px 0 10px}
+#panorama li{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;align-items:baseline}
+#album{display:grid;grid-template-columns:1fr 1.23fr;gap:6%;align-items:center}
+#album h2{margin:0 0 32px}
+#album li{border-top:1px solid var(--rule)}
+#album li:last-child{border-bottom:1px solid var(--rule)}
+button{display:grid;width:100%;cursor:pointer;align-items:center;grid-template-columns:28% 1fr auto;gap:10px;font:500 17px/1.35 Roboto,Arial,sans-serif;text-align:left;border:0;background:none;color:inherit;padding:18px 0}
+button:focus-visible{outline-offset:0}
+button::after{content:'+';font:400 25px/1 Roboto;color:var(--green)}
+button[aria-expanded=true]::after{content:'−'}
+button:hover,button[aria-expanded=true]{color:var(--green)}
+button .year,button span:first-child{font-size:clamp(26px,2.7vw,38px);color:inherit}
+#album li:last-child .year{font-size:clamp(21px,2.25vw,31px)}
+#album li p{margin:10px 6% 24px 0}
+figure{position:relative}
+figure img{width:100%;aspect-ratio:1.2;display:block;object-fit:cover}
+figcaption{margin-top:12px;color:var(--body);font:italic 500 16px/1.5 var(--book)}
+#branch{max-width:950px}
+#branch h2{text-align:center;margin-bottom:46px}
+#branch li{position:relative;display:grid;grid-template-columns:25% 15% 1fr;align-items:start;min-height:170px}
+#branch .year{text-align:right}
+#branch h3{margin:12px 0;font-size:clamp(24px,2.2vw,31px)}
+#branch p{font-size:17px;max-width:49ch}
+#branch li div{padding-bottom:46px}
+#branch li:last-child div{padding-bottom:0}
+.stem{position:relative;width:100%;height:100%;color:var(--green)}
+.stem svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#branch li:nth-child(even) svg{transform:scaleX(-1)}
+.stem svg>path{vector-effect:non-scaling-stroke}
+.stem svg>.sprig{transform:translate(67px,49px) scale(.83)}
+#branch li:first-child .stem svg>.sprig{transform:translate(52px,49px) scale(.83)}
+@media(max-width:960px){
+  #panorama ol{grid-template-columns:1fr 1fr;gap:32px 8%}
+  #panorama h3{margin:8px 0}
+  #album{gap:4%;grid-template-columns:1fr 1fr}
+  figure img{aspect-ratio:.87}
+  button{font-size:16px}
+  #branch li{grid-template-columns:22% 15% 1fr}
+}
+@media(max-width:760px){
+  header .wrap{display:block;text-align:center;padding-top:12px}
+  h1{font-size:14px}
+  nav{gap:8px;justify-content:space-evenly}
+  nav a{padding:10px 2px;font-size:15px}
+  #album{display:flex;flex-direction:column;gap:22px;align-items:stretch}
+  #album h2{margin-bottom:22px;text-align:center}
+  figure img{aspect-ratio:1.66}
+  #branch li{grid-template-columns:17% 1fr;min-height:195px}
+  #branch .year{text-align:left;grid-column:2}
+  #branch li div{grid-column:2;padding-bottom:32px}
+  #branch .stem{grid-column:1;grid-row:1/3}
+  #branch h3{margin:6px 0 10px}
+  #branch p{font-size:16px}
+  #branch h2{margin-bottom:32px}
+}
+@media(max-width:590px){
+  .wrap,section{width:89%}
+  nav a{font-size:14px}
+  #panorama ol{display:block}
+  #panorama li{padding:20px 0}
+  #panorama li+li{border-top:1px solid var(--rule)}
+  #panorama li:last-child{padding-bottom:0}
+  .town{display:none}
+  #panorama li{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;grid-row:auto;align-items:center;column-gap:8px}
+  #panorama h3,#panorama p{grid-column:1/-1}
+  #panorama .slice{display:block;width:100%;max-width:190px;height:90px;justify-self:end}
+  #panorama li:last-child .year{font-size:clamp(25px,7.5vw,32px)}
+  button{grid-template-columns:26% 1fr auto;font-size:15px;gap:7px}
+  #album li:last-child .year{font-size:19px}
+  #branch li{grid-template-columns:15% 1fr}
+  #branch h3{font-size:22px}
+  #branch .stem{left:-7%}
+  .stem use,.stem g,.stem path{vector-effect:non-scaling-stroke}
+  .stem svg>.sprig{transform:translate(68px,49px) scale(1,.52)}
+  #branch li:first-child .stem svg>.sprig{transform:translate(54px,49px) scale(1,.52)}
+  #branch li div{padding-bottom:22px}
+  h2{font-size:32px}
+}
+</style>
+<header><div class="wrap">
+  <h1>Історія церкви · Ескізи</h1>
+  <nav aria-label="Вибір ескізу">
+    <a href="#panorama">1. Панорама</a>
+    <a href="#album">2. Фотоархів</a>
+    <a href="#branch">3. Гілка</a>
+  </nav>
+</div></header>
+<main>
+<!-- Фасад із погодженого ескізу gallery-beliefs.html. -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><symbol id="facade" viewBox="0 0 400 180" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke-width=".65" d="M0 4 4 0M-1 1 1-1M3 5 5 3"/></pattern>
+ <g id="tree">
+  <path d="M0 68Q-1 40 1 23M0 52-9 34M1 44 12 32M1 38-5 29"/>
+  <path fill="white" d="M-4 42Q-10 45-14 39Q-24 39-21 33Q-29 29-24 21Q-27 15-20 12Q-18 3-9 5Q-6-2 4 3Q11-1 15 7Q24 8 22 17Q32 24 23 30Q26 36 15 37Q11 44 4 41Z"/>
+  <path fill="url(#hatch)" stroke="none" d="M-23 27Q-18 29-15 24Q-10 34-4 28Q4 30 7 22Q9 25 14 22Q23 22 21 14Q30 25 21 31Q25 36 14 36Q10 43 4 40L-6 42Q-12 45-15 38Q-23 39-23 27Z"/>
+  <path d="M-22 23q1-5 5-4m4-7q1-4 7-4M0 9q6-5 11 1M10 17l3-3M-9 24l3-2m-4 13 4-4m-15-1 3-4m17-6 3-2m-8 18 8-8m-15-10 2-3m18 15 2-2M-4 15l1-1M-11 71h22l10-5H4m-7 0h-14l-5 5h9"/>
+ </g>
+ <g id="window"><path fill="url(#hatch)" d="M0 0h10v24H0Z"/><path d="M5 1v23M0 3h10M-2 25h14"/></g>
+</defs>
+<g stroke-width=".95" opacity=".74"><path d="m4 117 18-6 11-8 8-2 15-10 11 2 12-10L95 81M307 87l17-6 16 5 14-6 12 7 7 1 16 12 9 1M6 104l8-1 16-10 10-1 13-10 9 1 4-5M336 96l17-5 4 1 12-2 23 16M26 111l13-6 8-1M355 104l8-3 16 4M22 49h52m-34-5h45m-22 10h34m190-18h65m-82 4h41m7-8h14M138 29l5 2q3-4 8-5m-39 11 5 2 7-4m126-18 6 3 9-5"/></g>
+<path fill="white" d="M69 145V57l66-4 21 4 6-7 47-24 74 46 15-5 38 20v56Z"/>
+<path fill="url(#hatch)" d="m69 60 82 5-15 19v12H69Zm67 24 34-36v47h-34Zm168-11 32 16v54h-32Z"/>
+<path d="m63 56 73-4 17 4M64 57l86 6m-83-3 81 6M70 61v35m68 0V84l25-32 46-23 73 46m-150 8 28-34 49-25 76 47-1 3-75-48-47 25-28 34Zm151-12 16-5 43 20-2 3-40-18-16 5M170 49v47m0 5v44M304 73v70m32-54v54M62 95h108v5H62Zm4-10 102 1m-102 4 102 1M66 84v11m21-11v11m22-11v11m22-11v11m21-11v11m14-11v11"/>
+<image href="../public/images/logo-dark.svg" x="213" y="68" width="70" height="27"/>
+<path d="M73 100v45m-6 0h269m-228 3h203m-237 3h185m-238 4h128m13 0h22m14-1h149m-77 5h76m-38 5h65M12 168h73m12-6h21"/>
+<g id="doors"><path fill="url(#hatch)" d="M81 109h22v34H81Z"/><path d="M92 115v28m-11-28h22m-13 12v5m4-5v5"/></g>
+<use href="#doors" x="29"/><use href="#doors" x="58"/>
+<use href="#window" x="189" y="65"/><use href="#window" x="189" y="109"/><use href="#window" x="275" y="109"/>
+<path fill="url(#hatch)" d="M204 41h7v6h-7Zm16 76h11v27h-11Z"/>
+<path d="M182 136h32v6h-32Zm2 6v3m28-3v3m30-9h29v6h-29Zm2 6v3m25-3v3M71 104h21m82 3h7m-6 4h4m40-10h14m-11 3h6m43-6h10m7 20h8m-6 3h5m-112-49h-4m-1 4h6m15-20h7m-5-3h9m57 11h8m-16-4h5"/>
+<use href="#tree" x="55" y="96"/><use href="#tree" x="345" y="96"/>
+</symbol>
+<g id="leaf" stroke-width="1.2">
+  <path d="M0 0Q-10-19 30-41Q31-8 0 0Z" fill="#e3f2e9"/>
+  <path d="M-3 6Q1-5 24-34M5-9 5-18M11-17l2-9M16-23l3-7M6-10l12-3M12-18l11-4M19-27l6-3"/>
+</g>
+</svg>
+<section id="panorama">
+<h2>Нове Життя <i>в Бориславі</i></h2>
+<svg class="town" viewBox="0 0 1200 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25">
+<defs>
+  <g id="pine">
+    <path d="M0 0v87M0 1l-7 16 6-3-10 17 6-2-11 16 9-2-13 18 13-5-16 19 23-6 22 5-15-18 12 4L7 41l8 3L5 28l6 2L1 13l6 3Z" fill="white"/>
+    <path d="M0 2l1 67 21 5-15-18 12 4L7 41l8 3L5 28l6 2L1 13l6 3Z" fill="url(#hatch)"/>
+    <path d="M-10 39l9-9m-12 22 11-10m-14 25 13-11m5-21 7 6m-7 7 12 9m-12 1 9 9"/>
+  </g>
+  <g id="house">
+    <path d="M3 52V23L26 3h48l17 22v27Z" fill="white"/>
+    <path d="M26 3h49l20 22H46Z" fill="url(#hatch)"/>
+    <path d="M0 25 26 1l21 23v28m6-47V-6h7V5M1 52h94M18 52V33h10v19M21 20v-5h5v5Zm33 12h8v11h-8Zm17 0h8v11h-8Z"/>
+    <path d="M53 35h9m9 0h8m-21-3v11m17-11v11M1 28l24-21 18 17m8 4h39M6 48h7m17-17h6"/>
+  </g>
+  <g id="rig">
+    <path fill="white" d="M0 109 20 0h7l22 109h-6L24 17 6 109Z"/>
+    <path d="M10 59h26M7 80h34M13 37h21M2 105l35-25-23-21 16-22-9-15m25 83L12 80l22-21-17-22 9-15M17 4h13M23-8v8M-6 110h66"/>
+  </g>
+</defs>
+<g id="landscape">
+<g opacity=".56">
+  <path d="M0 102 36 82 62 78 84 60 94 62 132 39l24 7 15-3 28 16 16 4 31 14 38-4 53-22 23-2 29-16 9 1 18-9 48 20 22 4 24 17 32 3 37 24 16-3 22 12 67-25 33 1 37-15 24 5 50-21 21 1 20 16 55 9 47 23 54-17 71 12 23-4 43 20 30 5"/>
+  <path d="M8 108 88 69l6 2 35-25m7 4 19 4m-61 26 37-21m-11 14 30-14m70 17 13 4m56 4 58-24 15-2 26-15 11-1 19-13m-69 48 63-34m-33 25 19-10m-14 17 14-7m14-20 6-8 18 7m8 7 43 8 17 13m-68-14 48 9m216 18 26-2 26-12 30 3 49-25 15 2m-82 34 64-26m-36 25 20-7"/>
+  <path d="M24 34h63m-31-6h47m56-9h31m-16 5h43m275 12h79m-43-7h87m-56 13h30m154-22h52m-37-6h61M1106 30h80m-92 6h49"/>
+</g>
+<path d="M0 142q62-51 128-48t112 12q90 25 176-7t155 9q35 23 102-5t125-3q68 23 150 3t137-9l115 42v40H0Z" fill="url(#hatch)" opacity=".42"/>
+<path d="M0 150q95-50 194-24t145 5q63-20 143 10t131-1q75-39 190-15l94 18 303 5v42H0Z" fill="white"/>
+<path d="M30 158q72-51 171-22m-38 9q99 17 175-4m4 7q58-26 112-7m144 19q141-59 221-24m-112-1 21-4 49 4m-7 6 19 4"/>
+<g transform="translate(289 67) scale(.84)"><use href="#rig"/></g>
+<use href="#rig" transform="translate(245 93) scale(.56)"/>
+<use href="#pine" transform="translate(75 89) scale(.93)"/><use href="#pine" transform="translate(48 124) scale(.64)"/>
+<use href="#house" transform="translate(136 122) scale(.82)"/><use href="#house" x="90" y="133"/>
+<use href="#tree" x="202" y="121"/><use href="#tree" transform="translate(242 139) scale(.63)"/>
+<use href="#house" transform="translate(343 129) scale(.68)"/><use href="#house" transform="translate(417 144) scale(.56)"/>
+<use href="#pine" transform="translate(413 110) scale(.75)"/><use href="#pine" transform="translate(384 134) scale(.6)"/>
+<use href="#tree" x="478" y="112"/>
+<use href="#house" transform="translate(704 119) scale(.84)"/><use href="#house" transform="translate(659 142) scale(.67)"/>
+<use href="#pine" transform="translate(778 71) scale(1.24)"/><use href="#pine" transform="translate(807 105) scale(.86)"/>
+<use href="#tree" x="622" y="112"/><use href="#tree" transform="translate(591 129) scale(.68)"/>
+<use href="#facade" x="815" y="22" width="395" height="180"/>
+<path d="M0 184h73m-32 5h87m14 3h49m-133 6h50m156-17h93m-66 6h110m-9-7h53m-246 20h108m-85-5h63m17 7h17m28-9h61m142-11h158m-131 5h37m57 6h110m-53-5h114m-82 10h69m277-14h50m-36 6h28"/>
+<path d="M343 167q115 9 181-6t132 2q17 6-91 18t-51 38m-130-48q98 12 157-4t100-4m-112 54q-52-13 49-26l65-9m-86 27q-8-7 54-13m-126-7h33m-50 5h26m110 17h33m-14-5h58"/>
+<path d="M224 29q7 0 12 6 1-7 10-10m15 21q5 0 8 4 5-7 10-6m309 19q7 0 10 4 4-7 11-6m22-20q6 0 11 5 1-6 9-9m9-13q7 0 9 4 4-6 10-7"/>
+</g>
+</svg>
+<ol>
+  <li><span class="year">1992</span><svg class="slice" aria-hidden="true" viewBox="0 16 330 192"><use href="#landscape"/></svg><h3>Перші зібрання</h3><p>У Бориславі громада збирається на недільні богослужіння. Починають діяти перші служіння.</p></li>
+  <li><span class="year">1998</span><svg class="slice" aria-hidden="true" viewBox="321 38 314 186"><use href="#landscape"/></svg><h3>Дім молитви</h3><p>У церкви з’являється власний дім. Тепер на зібрання може приходити більше людей.</p></li>
+  <li><span class="year">2005</span><svg class="slice" aria-hidden="true" viewBox="565 26 247 184"><use href="#landscape"/></svg><h3>Допомога родинам</h3><p>Громада розширює соціальне служіння й допомагає сім’ям, які опинилися у скруті.</p></li>
+  <li><span class="year">Сьогодні</span><svg class="slice" aria-hidden="true" viewBox="811 12 389 187"><use href="#landscape"/></svg><h3>Життя громади</h3><p>Ми зустрічаємося на богослужіннях і в домашніх групах, служимо місту й ділимося Євангелієм.</p></li>
+</ol>
+</section>
+<section id="album" hidden>
+<div>
+<h2>Роки <i>і люди</i></h2>
+<ol>
+  <li>
+    <h3><button type="button" aria-expanded="true" aria-controls="story0" data-photo="news5.jpg" data-caption="Недільне зібрання"><span class="year">1992</span><span>Перші зібрання</span></button></h3>
+    <p id="story0">У Бориславі громада збирається на недільні богослужіння. Починають діяти перші служіння.</p>
+  </li>
+  <li>
+    <h3><button type="button" aria-expanded="false" aria-controls="story1" data-photo="news3.jpg" data-caption="Будівля церкви"><span class="year">1998</span><span>Дім молитви</span></button></h3>
+    <p id="story1" hidden>У церкви з’являється власний дім. Тепер на зібрання може приходити більше людей.</p>
+  </li>
+  <li>
+    <h3><button type="button" aria-expanded="false" aria-controls="story2" data-photo="news6.jpg" data-caption="Люди нашої церкви"><span class="year">2005</span><span>Допомога родинам</span></button></h3>
+    <p id="story2" hidden>Громада розширює соціальне служіння й допомагає сім’ям, які опинилися у скруті.</p>
+  </li>
+  <li>
+    <h3><button type="button" aria-expanded="false" aria-controls="story3" data-photo="news1.jpg" data-caption="Громада біля Дому молитви"><span class="year">Сьогодні</span><span>Життя громади</span></button></h3>
+    <p id="story3" hidden>Ми зустрічаємося на богослужіннях і в домашніх групах, служимо місту й ділимося Євангелієм.</p>
+  </li>
+</ol>
+</div>
+<figure>
+  <img src="../public/images/news5.jpg" alt="">
+  <figcaption aria-live="polite">Недільне зібрання. Сучасне фото</figcaption>
+</figure>
+</section>
+<section id="branch" hidden>
+<h2>Як зростала <i>наша церква</i></h2>
+<ol>
+  <li><span class="year">1992</span><span class="stem" aria-hidden="true">
+<svg viewBox="0 0 120 180" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+  <path d="M73 17Q42 42 60 89C44 122 60 155 60 180"/>
+  <g class="sprig">
+    <path d="M-2 11Q9-15 27-22M1 3Q-8-8-21-12"/>
+    <use href="#leaf" transform="translate(19 -18) rotate(17) scale(.87)"/>
+    <use href="#leaf" transform="translate(-16 -10) scale(-.94 .94) rotate(-4)"/>
+    <use href="#leaf" transform="translate(5 -2) rotate(53) scale(.66)"/>
+  </g>
+  <use href="#leaf" transform="translate(70 20) rotate(-13) scale(.63)"/>
+  <path d="M54 109q-10-22-22-21m23 25q-10-15-26-10"/><g fill="currentColor"><circle cx="30" cy="88" r="4"/><circle cx="26" cy="104" r="4.5"/><circle cx="18" cy="94" r="3"/></g>
+</svg></span><div><h3>Перші зібрання</h3><p>У Бориславі громада збирається на недільні богослужіння. Починають діяти перші служіння.</p></div></li>
+  <li><span class="year">1998</span><span class="stem" aria-hidden="true">
+<svg viewBox="0 0 120 180" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+  <path d="M60 0C60 32 76 56 60 89C44 122 60 155 60 180"/>
+  <g class="sprig">
+    <path d="M-2 11Q9-15 27-22M1 3Q-8-8-21-12"/>
+    <use href="#leaf" transform="translate(19 -18) rotate(17) scale(.87)"/>
+    <use href="#leaf" transform="translate(-16 -10) scale(-.94 .94) rotate(-4)"/>
+    <use href="#leaf" transform="translate(5 -2) rotate(53) scale(.66)"/>
+  </g>
+
+  <use href="#leaf" transform="translate(53 120) rotate(70) scale(.78)"/><use href="#leaf" transform="translate(53 120) scale(-.73 .73) rotate(9)"/>
+</svg></span><div><h3>Дім молитви</h3><p>У церкви з’являється власний дім. Тепер на зібрання може приходити більше людей.</p></div></li>
+  <li><span class="year">2005</span><span class="stem" aria-hidden="true">
+<svg viewBox="0 0 120 180" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+  <path d="M60 0C60 32 76 56 60 89C44 122 60 155 60 180"/>
+  <g class="sprig">
+    <path d="M-2 11Q9-15 27-22M1 3Q-8-8-21-12"/>
+    <use href="#leaf" transform="translate(19 -18) rotate(17) scale(.87)"/>
+    <use href="#leaf" transform="translate(-16 -10) scale(-.94 .94) rotate(-4)"/>
+    <use href="#leaf" transform="translate(5 -2) rotate(53) scale(.66)"/>
+  </g>
+
+  <path d="M54 109q-10-22-22-21m23 25q-10-15-26-10"/><g fill="currentColor"><circle cx="30" cy="88" r="4"/><circle cx="26" cy="104" r="4.5"/><circle cx="18" cy="94" r="3"/></g>
+</svg></span><div><h3>Допомога родинам</h3><p>Громада розширює соціальне служіння й допомагає сім’ям, які опинилися у скруті.</p></div></li>
+  <li><span class="year">Сьогодні</span><span class="stem" aria-hidden="true">
+<svg viewBox="0 0 120 180" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+  <path d="M60 0C60 32 76 56 60 89Q38 127 68 154"/>
+  <g class="sprig">
+    <path d="M-2 11Q9-15 27-22M1 3Q-8-8-21-12"/>
+    <use href="#leaf" transform="translate(19 -18) rotate(17) scale(.87)"/>
+    <use href="#leaf" transform="translate(-16 -10) scale(-.94 .94) rotate(-4)"/>
+    <use href="#leaf" transform="translate(5 -2) rotate(53) scale(.66)"/>
+  </g>
+
+  <use href="#leaf" transform="translate(53 120) rotate(70) scale(.78)"/><use href="#leaf" transform="translate(53 120) scale(-.73 .73) rotate(9)"/>
+</svg></span><div><h3>Життя громади</h3><p>Ми зустрічаємося на богослужіннях і в домашніх групах, служимо місту й ділимося Євангелієм.</p></div></li>
+</ol>
+</section>
+</main>
+<footer><div class="wrap">
+<p>Ескізи для вибору стилю. Тексти скорочено. Дати 1990–1991 і 1992 та обставини появи Дому молитви у 1998 році ще слід звірити. Панорама умовна. Фото з сайту ілюструють сьогодення громади.</p>
+<p>Джерела ідей для композиції та навігації — <a href="https://github.com/Nutlope/hallmark">Hallmark</a> і <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">UI UX Pro Max</a>.</p>
+</div></footer>
+<script>
+const links = [...document.querySelectorAll('nav a')]
+function chooseSketch() {
+  const selected = links.find(link => link.hash === location.hash) || links[0]
+  for (const link of links) {
+    document.querySelector(link.hash).hidden = link !== selected
+    if (link === selected) link.setAttribute('aria-current', 'page')
+    else link.removeAttribute('aria-current')
+  }
+  window.scrollTo(0, 0)
+}
+for (const link of links) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    history.replaceState(null, '', link.hash)
+    chooseSketch()
+  })
+}
+chooseSketch()
+window.addEventListener('hashchange', chooseSketch)
+window.addEventListener('load', () => window.scrollTo(0, 0))
+const buttons = document.querySelectorAll('#album button')
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    const opening = button.getAttribute('aria-expanded') !== 'true'
+    for (const item of buttons) {
+      const active = opening && button === item
+      item.setAttribute('aria-expanded', String(active))
+      document.getElementById(item.getAttribute('aria-controls')).hidden = !active
+    }
+    if (opening) {
+      document.querySelector('figure img').src = '../public/images/' + button.dataset.photo
+      document.querySelector('figcaption').textContent = button.dataset.caption + '. Сучасне фото'
+    }
+  })
+}
+</script>
+</html>
