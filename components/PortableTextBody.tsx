@@ -1,5 +1,5 @@
 import { ImageWithFallback } from './ui/ImageWithFallback'
-import { PortableText, type PortableTextComponents } from '@portabletext/react'
+import { PortableText, type PortableTextBlockComponent, type PortableTextComponents } from '@portabletext/react'
 import type { PortableTextBlock } from '@portabletext/types'
 import { hasImageAsset, originalImageUrl } from '@/sanity/lib/image'
 import { PhotoViewer } from './ui/PhotoViewer'
@@ -13,7 +13,7 @@ type InlineImage = {
   dimensions?: { width: number; height: number } | null
 }
 
-const components: PortableTextComponents = {
+const components = {
   block: {
     normal: ({ children }) => (
       <p className="text-gray-600 leading-relaxed text-base lg:text-lg mb-4">{children}</p>
@@ -73,7 +73,7 @@ const components: PortableTextComponents = {
       )
     },
   },
-}
+} satisfies PortableTextComponents
 
 /**
  * Renders a Portable Text body with the site's typography. Used by the
@@ -83,8 +83,10 @@ const components: PortableTextComponents = {
  */
 export function PortableTextBody({
   value,
+  blockquote = components.block.blockquote,
 }: {
   value: PortableTextBlock[] | string | null | undefined
+  blockquote?: PortableTextBlockComponent
 }) {
   if (!value) return null
 
@@ -112,6 +114,7 @@ export function PortableTextBody({
 
   return <PortableText value={value} components={{
     ...components,
+    block: { ...components.block, blockquote },
     types: {
       image: ({ value: image }: { value: InlineImage }) => {
         const index = photos.findIndex((photo) => photo.id === (image._key ?? image.asset?._ref))

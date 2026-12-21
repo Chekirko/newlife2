@@ -77,6 +77,24 @@ async function check() {
   ministry.image = photo
   assert.equal((await render()).match(/aria-haspopup="dialog"/g)?.length, 2)
   console.log('Ministry images OK')
+
+  assert.doesNotMatch(mixed, /<blockquote/)
+  Object.assign(ministry, { bibleQuoteText: 'Невпинно моліться!', bibleQuoteReference: '1 Солунян 5:17' })
+  const verse = (await render()).match(/<figure\b[^>]*><svg aria-hidden="true".*?<\/figure>/s)?.[0] ?? ''
+  assert.match(verse, /<blockquote[^>]*>Невпинно моліться!<\/blockquote><figcaption[^>]*>1 Солунян 5:17<\/figcaption>/)
+  assert.doesNotMatch(verse, /border-l-|bg-gray-50/)
+  Object.assign(ministry, {
+    bibleQuoteReference: null,
+    fullDescription: [{
+      _type: 'block', _key: 'verse', style: 'blockquote', markDefs: [],
+      children: [{ _type: 'span', _key: 'words', text: 'Співайте Господу нову пісню', marks: ['em'] }],
+    }],
+  })
+  const ministryQuotes = await render()
+  assert.equal(ministryQuotes.match(/<figure\b[^>]*><svg aria-hidden="true"/g)?.length, 2)
+  assert.match(ministryQuotes, /<blockquote[^>]*><em[^>]*>Співайте Господу нову пісню<\/em>/)
+  assert.doesNotMatch(ministryQuotes, /<figcaption/)
+  console.log('Ministry Bible and Portable Text quotes OK')
 }
 
 void check()

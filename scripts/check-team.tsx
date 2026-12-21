@@ -6,6 +6,7 @@ import TeamMemberPage from '@/app/(front)/team/[slug]/page'
 import { TEAM_MEMBER_BY_SLUG_QUERY } from '@/app/(front)/team/[slug]/queries'
 import { HonorarySection } from '@/app/(front)/team/components/HonorarySection'
 import { TeamSection } from '@/app/(front)/team/components/TeamSection'
+import { PortableTextBody } from '@/components/PortableTextBody'
 import { client } from '@/sanity/lib/client'
 import type { SanityTeamMember } from '@/sanity/lib/types'
 
@@ -54,6 +55,24 @@ async function check() {
   for (const role of roles) assert.ok(profile.includes(`>${role}</span>`), `Missing role: ${role}`)
   assert.equal(profile.match(/<h1\b/g)?.length, 1)
   console.log('Team portraits, visible roles and Person JSON-LD OK')
+
+  member.bio = [{
+    _type: 'block', _key: 'verse', style: 'blockquote', markDefs: [],
+    children: [
+      { _type: 'span', _key: 'words', text: '«Невпинно моліться!»', marks: ['em'] },
+      { _type: 'span', _key: 'source', text: ' (1 Солунян 5:17)', marks: [] },
+    ],
+  }]
+  const bio = renderToStaticMarkup(await TeamMemberPage({ params: Promise.resolve({ slug: member.slug }) }))
+  const quote = bio.match(/<blockquote\b.*?<\/blockquote>/s)?.[0] ?? ''
+  assert.match(quote, /<svg aria-hidden="true"/)
+  assert.match(quote, /<em[^>]*>Невпинно моліться!<\/em> \(1 Солунян 5:17\)/)
+  assert.doesNotMatch(quote, /border-l-|bg-gray-50/)
+
+  const standard = renderToStaticMarkup(<PortableTextBody value={member.bio} />)
+  assert.match(standard, /border-l-4/)
+  assert.match(standard, /«Невпинно моліться!»/)
+  console.log('Profile and default quotes OK')
 }
 
 void check()
