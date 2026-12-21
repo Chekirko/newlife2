@@ -10,6 +10,7 @@ import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
 import { TEAM_MEMBER_BY_SLUG_QUERY, TEAM_MEMBER_SLUGS_QUERY } from './queries'
 import type { SanityTeamMember } from '@/sanity/lib/types'
 import { jsonLdHtml } from '@/lib/utils'
+import { ProfileQuote, formatProfileQuote } from './ProfileQuote'
 
 export const revalidate = 60 // Revalidate page every 60 seconds
 
@@ -139,7 +140,10 @@ export default async function TeamMemberPage({
               {/* Bio */}
               {member.bio && (
                 <div className="max-w-none">
-                  <PortableTextBody value={member.bio} />
+                  <PortableTextBody
+                    value={Array.isArray(member.bio) ? member.bio.map(formatProfileQuote) : member.bio}
+                    blockquote={ProfileQuote}
+                  />
                 </div>
               )}
             </div>

@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 
 import { ImagePlaceholder, NewsSlider, PageHero, PhotoViewer, PortableTextBody, type PhotoItem } from '@/components'
 import { PhotoGalleryGrid } from './components/PhotoGalleryGrid'
+import { MinistryQuote, MinistryTextQuote } from './components/MinistryQuote'
 import { client } from '@/sanity/lib/client'
 import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
 import {
@@ -192,25 +193,11 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
                 <h2 className="text-2xl lg:text-3xl font-bold text-gray-800 mb-4">
                   {ministry.title}
                 </h2>
-                <PortableTextBody value={ministry.fullDescription} />
+                <PortableTextBody value={ministry.fullDescription} blockquote={MinistryTextQuote} />
               </div>
 
               {/* Bible Quote */}
-              {ministry.bibleQuoteText && (
-                <blockquote className="relative my-10 py-6 px-8 rounded-xl bg-gray-50 border-l-4 border-primary">
-                  <svg className="absolute top-4 right-4 w-10 h-10 text-primary-text/20" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983z" />
-                  </svg>
-                  <p className="text-lg lg:text-xl italic text-gray-700 mb-3 leading-relaxed">
-                    &ldquo;{ministry.bibleQuoteText}&rdquo;
-                  </p>
-                  {ministry.bibleQuoteReference && (
-                    <cite className="text-primary-text font-semibold text-sm not-italic">
-                      — {ministry.bibleQuoteReference}
-                    </cite>
-                  )}
-                </blockquote>
-              )}
+              <MinistryQuote text={ministry.bibleQuoteText} reference={ministry.bibleQuoteReference} />
 
               {/* Responsible(s) — clickable link(s) to /team/[slug] */}
               {leaders.length === 1 && (
