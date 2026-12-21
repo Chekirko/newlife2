@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { PageHero } from '@/components'
+import { Beliefs } from './Beliefs'
 import { AboutWithStats } from '../components/AboutWithStats'
 import { getPageHeroes } from '@/lib/page-heroes'
 import { getSiteSettings } from '@/lib/site-settings'
@@ -158,42 +159,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* BELIEFS */}
-      <section className="py-16 lg:py-24">
-        <div className="container-larexa">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-primary-text font-semibold tracking-wide uppercase text-sm mb-3 block">
-              {about.beliefs.preTitle}
-            </span>
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 mb-4 leading-tight">
-              {about.beliefs.title}
-            </h2>
-            <p className="text-gray-600 text-lg">
-              Ключові істини нашого сповідання. Повне віровчення братства —{' '}
-              <a
-                href="https://www.chve.org.ua/doctrine/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary-text hover:underline"
-              >
-                на сайті УЦХВЄ
-              </a>
-              .
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {about.beliefs.items.map((belief) => (
-              <div
-                key={belief.title}
-                className="rounded-2xl border border-gray-100 bg-white p-6 shadow-card hover:shadow-hover-lg transition-shadow border-t-4 border-t-primary"
-              >
-                <h3 className="text-lg font-bold text-gray-800 mb-2">{belief.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed m-0">{belief.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Beliefs beliefs={about.beliefs} />
 
       {/* VALUES — staggered 3-column layout (intro integrated, gradient = featured) */}
       <section className="py-16 lg:py-24 bg-gray-100">

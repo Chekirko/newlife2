@@ -95,6 +95,12 @@
 
 ## Sanity Singletons & Site-wide Settings
 
+### Символи віровчення
+
+Новий пункт із наявним символом додає редактор у Studio. Для нового малюнка додайте у `lib/belief-symbols.ts` унікальне постійне `value`, українську назву `title` і контур `path` для поля 64 × 64. Не змінюйте старі `value` та `legacyKey`. Схема отримує список з реєстру, а SVG у Studio та на сайті використовує тільки локальні контури. Не вставляйте розмітку з CMS. Оновіть типи, запустіть `pnpm test` і збірку. Нова піктограма потребує випуску Studio і сайту. [Поведінка даних](architecture.md#галерея-служіння-й-віровчення) · [Стилі й інструкція для редактора](ui-context.md#галерея-служіння-й-віровчення).
+
+### Загальні правила
+
 - **Singleton pattern**: a document type that must have exactly ONE instance (e.g. `siteSettings`) is enforced in two places — (1) `sanity/structure.ts` pins a single fixed list item via `S.document().schemaType('x').documentId('x')` (the `documentId` equals the type name), and (2) `sanity.config.ts` strips `create`/`delete`/`duplicate`/`unpublish` from `document.actions` for that type (see `SINGLETON_TYPES` set). To add a new singleton, register it in both places.
 - **Seed singletons with a fixed `_id`** equal to the type name via `createOrReplace` (idempotent). For site settings, use `createIfNotExists` and patch only the seeded fields to preserve the schedule. See `scripts/seed-site-settings.ts` (dry-run by default, `--write` to commit; needs `SANITY_API_WRITE_TOKEN`).
 - **Server-fetch → client props**: a Client Component (`'use client'`) cannot fetch from Sanity. Fetch the data in the nearest Server Component (the layout/page) and pass it down as props. `app/(front)/layout.tsx` fetches `getSiteSettings()` once and passes `settings` to both `ChurchHeader` (client) and `ChurchFooter` (server) — never fetch the same singleton twice in one render.

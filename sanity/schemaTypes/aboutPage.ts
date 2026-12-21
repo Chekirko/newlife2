@@ -1,4 +1,7 @@
 import { defineType, defineField } from 'sanity'
+import { createElement } from 'react'
+import { beliefSymbols, getBeliefSymbol } from '../../lib/belief-symbols'
+import { BeliefSymbol } from '../../components/BeliefSymbol'
 import { TagInput } from '../components/TagInput'
 
 // =========================================
@@ -76,6 +79,13 @@ export const aboutPageType = defineType({
           type: 'object',
           fields: [
             defineField({
+              name: 'iconKey',
+              title: 'Символ',
+              type: 'string',
+              description: 'Без вибору зберігається початковий символ. Нові пункти отримують оливкову гілку.',
+              options: { list: beliefSymbols.map(({ title, value }) => ({ title, value })) },
+            }),
+            defineField({
               name: 'title',
               title: 'Заголовок',
               type: 'string',
@@ -90,9 +100,13 @@ export const aboutPageType = defineType({
             }),
           ],
           preview: {
-            select: { title: 'title', subtitle: 'text' },
-            prepare({ title, subtitle }) {
-              return { title: title || 'Пункт', subtitle: subtitle || undefined }
+            select: { key: '_key', iconKey: 'iconKey', title: 'title', subtitle: 'text' },
+            prepare({ key, iconKey, title, subtitle }) {
+              return {
+                title: title || 'Пункт',
+                subtitle: subtitle || undefined,
+                media: createElement(BeliefSymbol, { path: getBeliefSymbol(key, iconKey).path }),
+              }
             },
           },
         },

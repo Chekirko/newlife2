@@ -49,11 +49,7 @@ const doc = {
 
   beliefsPreTitle: a.beliefs.preTitle,
   beliefsTitle: a.beliefs.title,
-  beliefs: a.beliefs.items.map((b, i) => ({
-    _key: `belief-${i}`,
-    title: b.title,
-    text: b.text,
-  })),
+  beliefs: a.beliefs.items,
 
   valuesPreTitle: a.values.preTitle,
   valuesTitle: a.values.title,
