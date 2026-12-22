@@ -4,6 +4,12 @@ Read context files lazily to save tokens. If a new chat starts or you receive a 
 1. PROACTIVELY read ONLY `context/progress-tracker.md` to understand the current phase and next steps.
 2. Read the other files (`architecture.md`, `ui-context.md`, `code-standards.md`, `project-overview.md`) ONLY IF your task specifically touches those domains (e.g., UI changes, new database schemas, etc.).
 
+## Пропозиції щодо дизайну сайту
+
+Коли власник запитує про дизайн, попередні пропозиції, ознаки AI-слопу чи вибір пункту на сесію, після трекера відкрий [покажчик дизайну](docs/design/README.md) і потрібний файл за сторінкою або назвою елемента. Дотримуйся описаного там порядку роботи. На загальний запит запропонуй 2–3 актуальні пункти й порекомендуй один. Для конкретної сторінки покажи її пропозиції, для окремого елемента — лише відповідний пункт із варіантами й останніми рішеннями власника.
+
+Запит про ідеї — це обговорення. Змінюй сайт тільки в межах доручення власника. Вибір одного пункту не означає погодження всього каталогу. Після рішення збережи його з датою й станом біля відповідного коду в `docs/design/`, а в трекері залиш коротке посилання для наступної сесії.
+
 ## Rules
 
 - **CRITICAL (Karpathy Coder)** Before writing, editing, or reviewing any code, you MUST read [karpathy-coder](.agents/skills/karpathy-coder/SKILL.md) and apply its four principles. This includes a one-line change in a single file. Load any other skills required by the task as well.
