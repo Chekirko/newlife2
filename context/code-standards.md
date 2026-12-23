@@ -85,6 +85,8 @@
 
 ## Rich Text (Portable Text)
 
+- [Лист пастора](architecture.md#лист-пастора) має окремі короткі поля Portable Text. У них дозволені тільки звичайний абзац і декоратор `accent`. Спільний для Studio та сайту компонент відтворює лише текстові фрагменти та `em`, щоб у заголовку не з’явились вкладені блоки. Посилання на профіль формується окремо.
+
 - Long-form **body** fields (news `body`, event `body`, ministry `fullDescription`, teamMember `bio`) are **Portable Text** (`type: 'array', of: richTextBlocks`). The toolbar is defined ONCE in `sanity/schemaTypes/objects/richText.ts` (`richTextBlocks`): heading styles H2–H4 + Quote (these set the on-page text size — no custom px decorators), `strong`/`em`/`underline` decorators, bullet & numbered lists, a `link` annotation, and inline images (with `alt`). Add a new rich field by importing `richTextBlocks` and spreading it into `of`.
 - **Quote rendering** stays local to the page. Pass the optional `blockquote` renderer to `PortableTextBody` for a profile or ministry. Keep the default for other consumers. Preserve inline marks, links and the original Sanity data used for metadata. See [quote styles](ui-context.md#цитати-на-детальних-сторінках).
 - **Excerpt/card fields stay plain** `text` (news), `description` (event), `shortDescription` (ministry) — used by cards, sliders, and SEO meta. Never render Portable Text in a card; never put the card summary inside the rich field.

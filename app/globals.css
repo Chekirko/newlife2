@@ -1,6 +1,7 @@
 @import "./fonts.css";
 
 @import "tailwindcss";
+@import "./(front)/components/pastor-letter.css";
 
 /* =========================================
    TAILWIND v4 THEME CONFIGURATION

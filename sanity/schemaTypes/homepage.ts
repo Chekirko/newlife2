@@ -1,4 +1,5 @@
 import { defineType, defineField } from 'sanity'
+import { pastorGreeting } from './objects/pastorGreeting'
 
 // =========================================
 // HOMEPAGE — singleton document holding the homepage's editable content.
@@ -12,12 +13,14 @@ export const homepageType = defineType({
   icon: () => '🏠',
   groups: [
     { name: 'hero', title: 'Перший екран', default: true },
+    { name: 'pastorGreeting', title: 'Вітання пастора' },
     { name: 'featured', title: 'Актуальне слово' },
     { name: 'testimonials', title: 'Свідчення' },
     { name: 'faq', title: 'Часті запитання' },
     { name: 'whatYouFind', title: 'Що ви знайдете' },
   ],
   fields: [
+    pastorGreeting,
     defineField({
       name: 'featuredSermon',
       title: 'Актуальне слово (проповідь)',
