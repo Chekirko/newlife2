@@ -98,11 +98,13 @@ export const HOMEPAGE_QUERY = defineQuery(`
       question,
       answer
     },
-    whatYouFind[]{
-      icon,
+    communityLife[]{
+      _key,
       title,
       description,
-      image
+      secondTitle,
+      secondDescription,
+      "image": select(defined(image.asset->_id) => image)
     }
   }
 `)

@@ -1,6 +1,6 @@
 export { PastorGreeting } from './PastorGreeting'
 export { OurVision } from './OurVision'
-export { Ministries, type MinistryItem } from './Ministries'
+export { CommunityLife } from './CommunityLife'
 export { EventsSlider } from './EventsSlider'
 export { ActionBoxFullWidth } from './ActionBoxFullWidth'
 export { TestimonialsGrid, type TestimonialData } from './TestimonialsGrid'

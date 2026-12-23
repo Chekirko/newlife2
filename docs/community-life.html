@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Життя громади · Версія 3 · Нове Життя</title>
+<style>
+@font-face{font-family:Roboto;font-weight:400 700;src:url(../public/fonts/roboto-normal-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Roboto;font-weight:400 700;src:url(../public/fonts/roboto-normal-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+@font-face{font-family:Playfair;font-weight:400 700;src:url(../public/fonts/playfair-display-normal-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Playfair;font-weight:400 700;src:url(../public/fonts/playfair-display-normal-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+@font-face{font-family:Playfair;font-style:italic;font-weight:400 700;src:url(../public/fonts/playfair-display-italic-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Playfair;font-style:italic;font-weight:400 700;src:url(../public/fonts/playfair-display-italic-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+@font-face{font-family:Poppins;font-weight:400;src:url(../public/fonts/poppins-normal-400-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+@font-face{font-family:Poppins;font-weight:500;src:url(../public/fonts/poppins-normal-500-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+@font-face{font-family:Poppins;font-weight:700;src:url(../public/fonts/poppins-normal-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+/* Значення теми з app/globals.css для автономного порівняння */
+:root{
+  --color-primary:#4cbd89;--color-primary-text:#216e4e;
+  --color-gray-100:#f7f8f9;--color-gray-200:#f0f1f3;--color-gray-300:#dfe2e5;
+  --color-gray-600:#6b7177;--color-gray-700:#495057;--color-gray-800:#343a40;
+  --gradient-start:#97c74e;--gradient-end:#2ab9a5;
+  --gradient-btn-start:#4e7d2a;--gradient-btn-end:#1c7e70;
+  --font-base:Roboto,sans-serif;--font-heading:Poppins,sans-serif;
+  --text-base:.875rem;--text-sm:.7656rem;--text-lg:1.0938rem;
+}
+*{box-sizing:border-box}
+:root{--ink:var(--color-gray-800);--green:var(--color-primary-text);--book:Playfair,Georgia,serif}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:var(--color-gray-200);color:var(--ink);font:16px/1.55 Roboto,Arial,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh}
+button,select{background:none;color:inherit;font:inherit;border:0;cursor:pointer;min-height:44px;padding:0 12px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+header{background:white;border-bottom:1px solid #cfdad4;font-size:14px;font-weight:500}
+header :focus-visible,main:focus-visible{outline-offset:-3px}
+.tools,.brand,.devices,.photos,nav,.devices button{display:flex;align-items:center}
+.tools{max-width:1540px;margin:auto;padding:10px 3%;justify-content:space-between;gap:12px}
+.brand{gap:16px}
+.brand img{width:95px}
+h1{font:500 15px/1.3 Roboto,Arial,sans-serif;padding-left:16px;border-left:1px solid #cfdbd5}
+h1 small{display:block;color:#576c62;font-size:12px;margin-top:3px;font-weight:400}
+.devices{gap:2px;background:#f1f4f2;padding:3px;border-radius:8px}
+.devices button{gap:8px;border-radius:6px;min-height:40px;justify-content:center}
+.devices svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.devices button[aria-pressed=true]{background:var(--green);color:white}
+header button:hover{background:#e2efe8}
+.photos{gap:10px}
+select{background:white;border:1px solid #ccd7d2;border-radius:6px;padding-inline:10px;font-size:14px;min-width:0}
+
+.frame:focus-visible{outline-offset:-3px}
+#pick{border:1px solid var(--color-gray-300);border-radius:6px;color:var(--green);white-space:nowrap}
+dialog{width:min(740px,96vw);max-height:94dvh;padding:0;border:0;border-radius:12px;color:var(--ink);background:white}
+dialog::backdrop{background:rgb(33 37 41 / .6)}
+dialog form{padding:clamp(14px,3vw,28px)}
+dialog h2{font:700 24px/1.25 var(--font-heading)}
+dialog p{margin:8px 0 18px;color:var(--color-gray-700);font-size:14px}
+fieldset{border:0;border-top:1px solid var(--color-gray-300);padding:12px 0;min-width:0;margin:0}
+legend{padding:0 12px 0 0;font-size:14px;color:var(--green);font-weight:600}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.options label{display:grid;grid-template-columns:auto 90px 1fr;align-items:center;gap:10px;font-size:14px;line-height:1.3;cursor:pointer}
+.options input{accent-color:var(--green);width:18px;height:18px;margin:0}
+.options .shot{aspect-ratio:1.5;border-radius:6px}
+.options input:checked + .shot{outline:2px solid var(--green);outline-offset:2px}
+.options input:checked ~ span{color:var(--green);font-weight:600}
+.actions{display:flex;justify-content:flex-end;gap:6px;margin-top:10px;font-size:14px;font-weight:500}
+.actions button:last-child{color:white;background:var(--green);border-radius:6px;outline-color:var(--green)}
+@media(max-width:640px){
+  .options label{grid-template-columns:auto 1fr;align-content:start;gap:8px}
+  .options .shot{grid-column:span 2;grid-row:1}
+}
+.frame::-webkit-scrollbar{display:none}
+nav{border-top:1px solid var(--color-gray-200);justify-content:center;gap:6px}
+nav button{border-block:3px solid transparent;min-height:48px}
+nav button[aria-pressed=true]{border-bottom-color:var(--green);color:var(--green);font-weight:700}
+.context input{accent-color:var(--green);width:17px;height:17px;margin:0 8px 0 0}
+.context{display:flex;align-items:center;cursor:pointer;min-height:44px}
+.compact{display:none}
+main{overflow:auto;overflow-anchor:none;flex:1;min-height:0}
+#board{padding:0 16px 28px;display:grid;justify-content:center;gap:24px;align-items:start}
+.extent{position:relative;overflow:clip}
+.frame{position:relative;overflow:auto;scrollbar-width:none;background:white;box-shadow:0 2px 8px #21252912}
+.page{position:absolute;left:0;top:0;transform-origin:top left;container-type:inline-size}
+.legend{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;padding:12px 0}
+.legend strong{font-size:15px;font-weight:600}
+.legend button{font-weight:600;padding:0;min-height:32px;text-decoration:underline;text-decoration-color:var(--color-gray-600);text-underline-offset:4px}
+.legend span{font-variant-numeric:tabular-nums;color:var(--green);font-weight:500}
+#measure{position:absolute;inset:0 auto auto 0;width:1px;height:1px;overflow:clip;visibility:hidden}
+#measure .page{position:static}
+@media(max-width:1260px){
+  h1{display:none}
+  nav button{padding-inline:7px}
+}
+@media(max-width:900px){
+  nav{display:none}
+  .compact{display:flex;justify-content:center;align-items:center;gap:8px;padding:0 10px 8px}
+  #variant{flex:1;max-width:420px}
+  .context{display:none}
+  .compact .context{display:flex}
+  .devices button{padding:0 8px}
+  .photos>span{display:none}
+}
+@media(min-width:901px) and (max-width:1260px){.photos>span{display:none}}
+@media(max-width:990px){
+  .devices button{width:44px}
+  .devices button span{display:none}
+  .brand img{width:72px}
+  .tools{gap:6px;padding:6px 10px}
+  #board{padding-inline:8px}
+}
+@media(max-width:620px){
+  .brand{display:none}
+  .photos{flex:1;justify-content:flex-end}
+  .photos select{width:100%;max-width:180px;padding-inline:4px}
+  #board{padding:0;gap:12px}
+  .legend{padding:8px 12px;font-size:13px}
+  .legend strong{font-size:14px}
+  .compact{font-size:13px;padding-bottom:4px}
+  .tools{flex-wrap:wrap}
+  #pick{padding-inline:8px}
+  #variant{padding-inline:3px}
+}
+@media(max-width:454px){
+  .tools{display:grid;grid-template-columns:1fr auto auto;gap:4px;padding-inline:6px}
+  .devices{padding:0;gap:0;justify-self:start}
+  .devices button{width:38px;min-height:44px}
+  #pick{font-size:13px;padding-inline:6px}
+  .photos{min-width:0}
+  .photos select{font-size:13px;max-width:120px}
+}
+@media(max-width:369px){.tools{grid-template-columns:auto minmax(0,1fr) auto}}
+@media(max-height:500px){.tools,.compact{padding-block:2px}}
+/* Попередній ескіз №3 з what-you-find.html залишено для порівняння. */
+article{--ink:#1c322b;--green:#206c4b;--paper:white;--muted:#4d6057;--line:#ccd9d1;--accent:var(--green);--gutter:clamp(20px,6cqw,96px);
+  padding:clamp(40px,4.7cqw,80px) var(--gutter) clamp(52px,6cqw,100px);
+  font-size:clamp(16px,1.28cqw,19px);line-height:1.62;background:var(--paper);color:var(--ink)}
+.content{max-width:1160px;margin:auto}
+article .heading{margin:0 auto clamp(28px,3.3cqw,52px);text-align:center}
+article h2{font:500 clamp(40px,4.5cqw,68px)/1.12 var(--book);letter-spacing:-.035em;text-wrap:balance}
+article h2 em{color:var(--accent);font-weight:500}
+article .intro{color:var(--muted);max-width:54ch;margin:18px auto 0;text-wrap:balance}
+article h3{font:600 clamp(21px,1.72cqw,26px)/1.26 var(--book);letter-spacing:-.016em;text-wrap:balance}
+.text p{color:var(--muted);margin-top:10px}
+.shot{overflow:hidden;position:relative;isolation:isolate;background:#e2e9e4}
+.shot img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.v3{background:#faf9f5}
+.pair{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:7cqw}
+.pair+.pair{margin-top:clamp(40px,5cqw,85px)}
+.pair:nth-child(odd){grid-template-columns:1fr 1.1fr}
+.pair:nth-child(odd) .shot{order:1}
+.pair .shot{aspect-ratio:1.44}
+.pair .text+.text{margin-top:1.4em;border-top:1px solid var(--line);padding-top:1.4em}
+.pair h3{font-size:clamp(23px,2.1cqw,32px);color:var(--accent)}
+
+
+@container (min-width:700px) and (max-width:1099px){
+  article{--gutter:4.7cqw;padding-block:48px 58px}
+  .pair{grid-template-columns:1fr 1.1fr;gap:5cqw}
+  .pair:nth-child(odd){grid-template-columns:1.1fr 1fr}
+  .pair .shot{aspect-ratio:1.02}
+}
+@container (max-width:699px){
+  article{padding-block:38px 48px}
+  article h2{font-size:clamp(33px,9.35cqw,47px);line-height:1.15}
+  article h2 em{display:block}
+  article .intro{margin-top:15px;text-wrap:pretty}
+  .pair,.pair:nth-child(odd){display:block}
+  .pair .shot{aspect-ratio:1.57;margin:0 0 25px}
+  .pair .text+.text{margin-top:20px;padding-top:20px}
+}
+
+/* Розклад, заголовки й картки відтворюють головну сторінку. */
+.site{font:400 var(--text-base)/1.6 var(--font-base);color:var(--color-gray-600);background:var(--color-gray-100);padding:64px 0}
+.container-larexa{margin:auto;padding-inline:16px}
+.site h2,.site h3{color:var(--color-gray-800);font-family:var(--font-heading);font-weight:700}
+.site h2{font-size:30px;line-height:36px;margin-bottom:16px}
+.site h3{font-size:20px;line-height:28px}
+.title{max-width:768px;margin:0 auto 48px;text-align:center}
+.title span{display:block;color:var(--color-primary-text);text-transform:uppercase;font-size:var(--text-sm);font-weight:600;letter-spacing:.025em;line-height:1.42857;margin-bottom:12px}
+.title p,.summary{font-size:var(--text-lg);line-height:1.55556}
+.site .shot{background:var(--color-gray-200)}
+.cards{display:grid;grid-template-columns:1fr;gap:24px;padding-bottom:24px}
+.card{background:white;box-shadow:0 4px 6px -1px #0001,0 2px 4px -2px #0001;border-radius:12px;overflow:hidden}
+.card .shot{height:192px}
+.card .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end));opacity:.3}
+.card .shot:hover::after{opacity:0}
+.card .copy{padding:20px}
+.card h3{margin-bottom:12px}
+.card p{font-size:var(--text-sm);line-height:1.625;margin-bottom:16px}
+.schedule{position:relative;padding:128px 0;color:white;background:linear-gradient(150deg,var(--gradient-btn-end),var(--gradient-btn-start),var(--gradient-btn-end)) right bottom/260% 100%}
+.schedule h2{font-size:36px;line-height:40px;font-weight:400;color:white;margin:8px 0}
+.schedule .summary{margin-bottom:16px}
+.schedule svg{position:absolute;inset:auto 0 -1px;width:100%;height:150px;pointer-events:none;display:none}
+.schedule b{font:500 var(--text-base)/1.2 var(--font-heading)}
+.schedule a{display:inline-block;text-decoration:none;color:white;font-size:var(--text-sm);line-height:1.42857;font-weight:500;border-radius:4px;padding:8px 16px;border:2px solid white;margin:0 16px 6px 0}
+.schedule a:first-of-type,.schedule a:hover{background:white;color:var(--color-gray-800)}
+.news{background:#f9fafb}
+.news .title{margin-bottom:0}
+@container (min-width:576px){
+  .container-larexa{max-width:96%}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@container (min-width:768px){
+  .container-larexa{max-width:94%}
+  .schedule{padding:168px 0 208px}
+  .schedule svg{display:block}
+}
+@container (min-width:992px){
+  .site:not(.schedule){padding-block:96px}
+  .site h2{font-size:36px;line-height:40px}
+  .schedule .container-larexa>div{width:50%}
+  .cards{grid-template-columns:repeat(3,1fr);gap:32px;padding-bottom:32px}
+  .card .copy{padding:24px}
+}
+@container (min-width:1140px){.container-larexa{max-width:1140px}}
+@container (min-width:1200px){.container-larexa{max-width:1200px}}
+
+/* Одна композиція на комп’ютері й планшеті, три способи показати пари на телефоні. */
+.life .shot{border-radius:12px}
+.life h3{margin-bottom:8px}
+.group+.group{margin-top:24px}
+.detail+.detail{margin-top:16px}
+.wide .group{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px}
+.wide .group:nth-child(even) .shot{order:1}
+.wide .shot{aspect-ratio:4/3}
+.wide .group+.group{margin-top:40px}
+.wide .detail+.detail{padding-top:20px;margin-top:20px;border-top:1px solid var(--color-gray-300)}
+@container (min-width:992px){
+  .site.wide{padding-block:64px}
+  .wide .group{grid-template-columns:5fr 7fr;gap:64px}
+  .wide .group:nth-child(even){grid-template-columns:7fr 5fr}
+  .wide .group+.group{margin-top:32px}
+  .wide .shot{aspect-ratio:16/9}
+}
+/* Версія 3. Масштаб першого ескізу з типографікою і кольорами головної. */
+.large{font-size:clamp(16px,1.28cqw,19px);line-height:1.62}
+.large .title{max-width:none;margin-bottom:clamp(32px,3.3cqw,52px)}
+.large .title p{max-width:54ch;margin-inline:auto;text-wrap:balance}
+.large h2{font-size:clamp(40px,4.5cqw,68px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.large h3{font-size:clamp(23px,2.1cqw,32px);line-height:1.26;margin-bottom:10px;text-wrap:balance}
+.large .group,.large .group:nth-child(even){grid-template-columns:1fr 1.1fr;gap:5cqw}
+.large .group:nth-child(even){grid-template-columns:1.1fr 1fr}
+.large .group+.group{margin-top:clamp(40px,5cqw,85px)}
+.large .shot{aspect-ratio:1.02}
+.large .detail+.detail{margin-top:1.4em;padding-top:1.4em}
+@container (min-width:1100px){
+  .large .group{grid-template-columns:1.1fr 1fr;gap:7cqw}
+  .large .group:nth-child(even){grid-template-columns:1fr 1.1fr}
+  .large .shot{aspect-ratio:1.44}
+}
+@container (max-width:699px){
+  .life{padding-block:48px}
+  .life .title{margin-bottom:24px}
+  .life .group+.group{padding-top:20px;margin-top:20px;border-top:1px solid var(--color-gray-300)}
+  .life h3{margin-bottom:4px}
+}
+.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.triptych .shot{aspect-ratio:1.15;border-radius:8px}
+.aside .group{display:flow-root}
+.aside .shot{float:right;width:29%;aspect-ratio:1;margin:0 0 12px 16px;border-radius:8px}
+.aside .group:nth-child(2) .shot{float:left;margin:0 16px 12px 0}
+.aside .detail+.detail{clear:both}
+.switches{display:flex;gap:4px;margin-bottom:16px}
+.switches button{flex:1;min-width:0;padding:0 4px;border-radius:5px;font-weight:500;color:var(--color-primary-text);background:white;border:1px solid var(--color-gray-300)}
+.switches [aria-selected=true]{border-color:transparent;background:linear-gradient(150deg,var(--gradient-btn-end),var(--gradient-btn-start),var(--gradient-btn-end)) right bottom/260% 100%;color:white}
+.switches button:focus-visible,.panel:focus-visible{outline-color:var(--color-primary-text)}
+.panel .shot{aspect-ratio:2.2;margin-bottom:20px}
+.panel .detail+.detail{border-top:1px solid var(--color-gray-300);padding-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="tools">
+    <div class="brand"><img src="../public/images/logo-dark.svg" alt="Нове Життя"><h1>Життя громади<small>Ескіз №3 · Версія 3</small></h1></div>
+    <div class="devices" role="group" aria-label="Ширина макета">
+      <button data-size="1366" aria-label="Комп’ютер, 1366 пікселів" title="Комп’ютер · 1366 px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span>Комп’ютер</span></button>
+      <button data-size="820" aria-label="Планшет, 820 пікселів" title="Планшет · 820 px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 19h2"/></svg><span>Планшет</span></button>
+      <button data-size="390" aria-label="Телефон, 390 пікселів" title="Телефон · 390 px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg><span>Телефон</span></button>
+    </div>
+    <label class="context" title="Прокрутіть вгору до розкладу або вниз до новин"><input id="context" type="checkbox" checked>Сусідні блоки</label>
+    <label class="photos"><span>Фото</span><select id="photos" aria-label="Набір фотографій"><option value="church">Фото громади</option><option value="original">Фото з карток</option></select></label>
+    <button id="pick" aria-haspopup="dialog" aria-controls="editor">Вибір фото</button>
+  </div>
+  <nav aria-label="Варіанти оформлення"></nav>
+  <div class="compact">
+    <select id="variant" aria-label="Варіант оформлення"></select>
+    <label class="context"><input id="compactContext" type="checkbox" checked>Сусідні блоки</label>
+  </div>
+</header>
+<dialog id="editor" aria-labelledby="editor-heading" aria-describedby="editor-note">
+  <form method="dialog">
+    <h2 id="editor-heading">Фото для трьох пар</h2>
+    <p id="editor-note">Виберіть один кадр із кожної пари. Усі шість описів залишаться. Це демонстрація без запису в Sanity. Вибір діє до перезавантаження макета.</p>
+    <div id="options"></div>
+    <div class="actions"><button type="submit" value="cancel">Скасувати</button><button type="submit" value="apply">Показати в макеті</button></div>
+  </form>
+</dialog>
+<main tabindex="0" aria-label="Порівняння ескізів">
+  <div id="board"></div>
+  <div id="measure" inert aria-hidden="true"></div>
+</main>
+<template id="schedule">
+  <section class="site schedule">
+    <div class="container-larexa"><div>
+      <b>Приєднуйтесь до нас</b>
+      <h2>Розклад богослужінь</h2>
+      <p class="summary">Неділя 11:00 — Недільне богослужіння | Вівторок 19:00 — Вечір молитви | П'ятниця 19:00 — Вечір молитви | Субота 19:00 — Молодіжне служіння</p>
+      <a href="https://newlife2.vercel.app/contact" target="_blank" rel="noopener">Запланувати візит</a><a href="https://newlife2.vercel.app/contact#map" target="_blank" rel="noopener">Як нас знайти</a>
+    </div></div>
+    <svg viewBox="0 0 500 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0,150 L0,40 Q250,150 500,40 L580,150 Z" fill="white"/></svg>
+  </section>
+</template>
+<template id="news">
+  <section class="site news"><div class="container-larexa"><div class="title">
+    <span>Останні новини</span><h2>Що нового в церкві</h2>
+    <p>Новини та оновлення з життя нашої спільноти</p>
+  </div></div></section>
+</template>
+<script>
+const $ = selector => document.querySelector(selector)
+const topics = [
+  ['Проповідь Слова Божого', 'Зрозуміле викладання Біблії, яке допомагає застосувати біблійні принципи у повсякденному житті та дає відповіді на важливі питання.', 'hero-church-3', 'Зала церкви під час богослужіння', '50% 74%'],
+  ['Прославлення', 'Жива музика, щирі пісні та атмосфера Божої присутності, де ви можете вільно висловити свою любов до Бога.', 'news4', 'Музиканти й співаки на сцені', '53% 55%'],
+  ['Дружня спільнота', 'Теплі стосунки, щира дружба та люди, які стануть для вас справжньою сім\'єю у вірі.', 'news6', 'Люди в залі церкви', '46% 45%'],
+  ['Практична допомога', 'Підтримка у складних життєвих ситуаціях: душпастирська опіка, матеріальна допомога та молитвенна підтримка.', 'news1', 'Громада на подвір’ї церкви біля басейну', '58% 60%'],
+  ['Робота з молоддю та дітьми', 'Цікаві програми для молоді та дітей, де вони можуть розвиватися, дружити та пізнавати Бога.', 'news5', 'Спільна зустріч у церкві', '48% 65%'],
+  ['Атмосфера прийняття', 'Місце, де вас приймуть такими, якими ви є, без осуду. Божа любов для кожного.', 'news3', 'Будівля церкви «Нове Життя»', '55% 52%']
+]
+const previousHeading = '<div class="heading"><h2>Більше, ніж <em>просто церква</em></h2><p class="intro">Церква — це місце, де кожен може знайти спільноту, підтримку та духовне зростання.</p></div>'
+const board = $('#board')
+const main = $('main')
+const devices = [...document.querySelectorAll('[data-size]')]
+function photo(index) {
+  const [, , filename, alt, position] = topics[index]
+  const original = $('#photos').value === 'original'
+  const file = original ? 'action' + (index+1) : filename
+  return '<figure class="shot"><img src="../public/images/' + file + '.jpg" alt="' +
+    (original ? '' : alt) + '" style="object-position:' + (original ? 'center' : position) + '"></figure>'
+}
+const groups = [[0,1], [2,5], [3,4]]
+const chosen = groups.map(([a]) => a)
+const editor = $('#editor')
+$('#pick').onclick = () => {
+  $('#options').innerHTML = groups.map((pair,i) => {
+    const options = pair.map(index =>
+      '<label><input type="radio" name="photo' + i + '" value="' + index + '"' +
+      (chosen[i] === index ? ' checked' : '') + '>' + photo(index) + '<span>' + topics[index][0] + '</span></label>'
+    ).join('')
+    return '<fieldset><legend>Пара ' + (i+1) + '</legend><div class="options">' + options + '</div></fieldset>'
+  }).join('')
+  editor.showModal()
+}
+editor.querySelector('form').onsubmit = event => {
+  if (event.submitter?.value !== 'apply') return
+  const fields = new FormData(event.currentTarget)
+  groups.forEach((_,i) => { chosen[i] = Number(fields.get('photo' + i)) })
+  if (selected === 'live') selected = width === 390 ? 'aside' : 'large'
+  render()
+}
+const names = {
+  row:'А · Фото в ряд', aside:'Б · Фото збоку', tabs:'В · Три теми', all:'Усі три',
+  large:'Версія 3 · Життя громади', wide:'Версія 2 · Компактна', before:'Перший ескіз №3', live:'Чинні картки'
+}
+const mobile = ['row','aside','tabs']
+const title = '<div class="title"><span>Що ви знайдете</span><h2>Більше, ніж просто церква</h2><p>Церква — це місце, де кожен може знайти спільноту, підтримку та духовне зростання.</p></div>'
+let width = innerWidth < 700 ? 390 : innerWidth < 1100 ? 820 : 1366
+let phone = 'aside'
+let selected = width === 390 ? phone : 'large'
+let topic = 0
+let context = true
+
+function copy(i, style='detail') {
+  return '<div class="' + style + '"><h3>' + topics[i][0] + '</h3><p>' + topics[i][1] + '</p></div>'
+}
+function layout(id) {
+  if (id === 'before') {
+    const pairs = groups.map(([a,b],i) => '<div class="pair">' + photo(chosen[i]) + '<div>' +
+      copy(a,'text') + copy(b,'text') + '</div></div>').join('')
+    return '<article class="v3 sample"><div class="content">' + previousHeading + pairs + '</div></article>'
+  }
+  let content
+  if (id === 'live') {
+    content = '<div class="cards">' + topics.map((_,i) =>
+      '<div class="card">' + photo(i) + copy(i,'copy') + '</div>').join('') + '</div>'
+  } else if (id === 'tabs') {
+    const tabs = ['Віра','Спільнота','Служіння'].map((label,i) =>
+      '<button role="tab" id="tab' + i + '" aria-controls="pair' + i + '" aria-selected="' +
+      (topic === i) + '" tabindex="' + (topic === i ? 0 : -1) + '">' + label + '</button>').join('')
+    const panels = groups.map(([a,b],i) =>
+      '<div class="panel" role="tabpanel" tabindex="0" id="pair' + i + '" aria-labelledby="tab' +
+      i + '"' + (topic === i ? '' : ' hidden') + '>' + photo(chosen[i]) + copy(a) + copy(b) + '</div>').join('')
+    content = '<div class="switches" role="tablist" aria-label="Теми">' + tabs + '</div>' + panels
+  } else {
+    const row = id === 'row'
+    const strip = row ? '<div class="triptych">' + chosen.map(photo).join('') + '</div>' : ''
+    content = strip + '<div>' + groups.map(([a,b],i) =>
+      '<div class="group">' + (row ? '' : photo(chosen[i])) + '<div>' + copy(a) + copy(b) + '</div></div>').join('') + '</div>'
+  }
+  return '<section class="sample site ' + (id === 'live' ? '' : 'life ') + (id === 'large' ? 'wide ' : '') + id +
+    '"><div class="container-larexa">' + title + content + '</div></section>'
+}
+function selectTopic(index) {
+  topic = index
+  const tabs = board.querySelectorAll('[role=tab]')
+  tabs.forEach((button, i) => {
+    button.tabIndex = i === topic ? 0 : -1
+    button.setAttribute('aria-selected', i === topic)
+    document.getElementById(button.getAttribute('aria-controls')).hidden = i !== topic
+  })
+  fit()
+  tabs[topic].focus({preventScroll:true})
+}
+function bindTabs() {
+  const tabs = board.querySelectorAll('[role=tab]')
+  tabs.forEach((button,i) => {
+    button.onclick = () => selectTopic(i)
+    button.onkeydown = event => {
+      const actions = {ArrowLeft:(i+2)%3, ArrowRight:(i+1)%3, Home:0, End:2}
+      if (!Object.hasOwn(actions,event.key)) return
+      event.preventDefault()
+      selectTopic(actions[event.key])
+    }
+  })
+}
+function choose(id) {
+  selected = id
+  if (mobile.includes(id) || id === 'all') phone = id
+  render()
+}
+function fit(reset=false) {
+  const space = board.clientWidth - 2 * parseFloat(getComputedStyle(board).paddingLeft)
+  const columns = selected === 'all' && space >= 984 ? 3 : 1
+  const scale = Math.min(1,(space - (columns-1)*24)/(columns*width))
+  board.style.gridTemplateColumns = 'repeat(' + columns + ',' + width*scale + 'px)'
+  const base = $('#measure .sample').offsetHeight
+  for (const view of board.children) {
+    const page = view.querySelector('.page')
+    const frame = view.querySelector('.frame')
+    const sample = view.querySelector('.sample')
+    page.style.transform = 'scale(' + scale + ')'
+    const height = sample.offsetHeight
+    const saving = Math.round(100*(base-height)/base)
+    const comparison = saving === 0 ? '≈ як на сайті' : (saving > 0 ? '−' : '+') + Math.abs(saving) + '%'
+    view.querySelector('.legend span').textContent = height + ' px' + (view.dataset.id === 'live' ? '' : ' · ' + comparison)
+    frame.style.height = Math.max(240,main.clientHeight - view.querySelector('.legend').offsetHeight - 10) + 'px'
+    view.querySelector('.extent').style.height = Math.ceil(page.offsetHeight * scale) + 'px'
+    if (reset) frame.scrollTop = Math.max(0, sample.offsetTop * scale - 24)
+  }
+}
+function render() {
+  const phoneMode = width === 390
+  const variants = phoneMode ? [...mobile,'all','before','live'] : ['large','wide','before','live']
+  const ids = selected === 'all' ? mobile : [selected]
+  for (const button of devices) button.setAttribute('aria-pressed', Number(button.dataset.size) === width)
+  for (const button of document.querySelectorAll('nav button')) {
+    button.hidden = !variants.includes(button.dataset.id)
+    button.setAttribute('aria-pressed', button.dataset.id === selected)
+  }
+  $('#variant').replaceChildren(...variants.map(id => new Option(names[id],id,false,id===selected)))
+  $('#measure').innerHTML = '<div class="page" style="width:' + width + 'px">' + layout('live') + '</div>'
+  board.replaceChildren()
+  for (const id of ids) {
+    const view = document.createElement('div')
+    view.dataset.id = id
+    const label = selected === 'all' ? '<button>' + names[id] + ' ↗</button>' : '<strong>' + names[id] + '</strong>'
+    view.innerHTML = '<div class="legend">' + label + '<span aria-live="polite" title="Висота секції та різниця з чинною секцією"></span></div>' +
+      '<div class="frame" tabindex="0" role="region" aria-label="' + names[id] + '"><div class="extent">' +
+      '<div class="page" style="width:' + width + 'px">' + (context ? $('#schedule').innerHTML : '') +
+      layout(id) + (context ? $('#news').innerHTML : '') + '</div></div></div>'
+    if (selected === 'all') view.querySelector('button').onclick = () => {choose(id); $('.frame').focus()}
+    board.append(view)
+  }
+  bindTabs()
+  main.scrollTop = 0
+  fit(true)
+}
+for (const id of Object.keys(names)) {
+  const button = document.createElement('button')
+  button.dataset.id = id
+  button.textContent = names[id]
+  button.onclick = () => choose(id)
+  $('nav').append(button)
+}
+for (const device of devices) {
+  device.onclick = () => {
+    width = Number(device.dataset.size)
+    if (!['live','before'].includes(selected)) selected = width === 390 ? phone : 'large'
+    render()
+  }
+}
+$('#variant').onchange = event => choose(event.target.value)
+$('#photos').onchange = render
+for (const input of document.querySelectorAll('.context input')) {
+  input.onchange = () => {
+    context = input.checked
+    $('#context').checked = $('#compactContext').checked = context
+    render()
+  }
+}
+render()
+new ResizeObserver(() => fit(true)).observe(main)
+document.fonts.ready.then(() => fit(true))
+</script>
+</body>
+</html>

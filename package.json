@@ -15,7 +15,7 @@
     "seed:homepage": "tsx scripts/seed-homepage.ts",
     "seed:testimonials": "tsx scripts/seed-testimonials.ts",
     "seed:faq": "tsx scripts/seed-faq.ts",
-    "seed:homepage-sections": "tsx scripts/seed-homepage-sections.ts",
+    "migrate:community-life": "tsx --env-file-if-exists=.env.local scripts/migrate-community-life.ts",
     "seed:about": "tsx scripts/seed-about-page.ts",
     "seed:media": "tsx scripts/seed-media.ts",
     "migrate:pt": "tsx scripts/migrate-portable-text.ts",
