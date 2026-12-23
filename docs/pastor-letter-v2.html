@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лист пастора · Ескіз 2 · Нове Життя</title>
+<style>
+@font-face{font-family:Roboto;font-weight:400 700;src:url(../public/fonts/roboto-normal-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Roboto;font-weight:400 700;src:url(../public/fonts/roboto-normal-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+@font-face{font-family:Playfair;font-weight:400 700;src:url(../public/fonts/playfair-display-normal-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Playfair;font-weight:400 700;src:url(../public/fonts/playfair-display-normal-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+@font-face{font-family:Playfair;font-style:italic;font-weight:400 700;src:url(../public/fonts/playfair-display-italic-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Playfair;font-style:italic;font-weight:400 700;src:url(../public/fonts/playfair-display-italic-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--green:#216e4e;--ink:#1f342c;--book:Playfair,Georgia,serif;--line:#d6e0da;--tint:#eff5f1}
+body,h1,h2,h3,p,figure{margin:0}
+body{font:15px/1.5 Roboto,Arial,sans-serif;color:var(--ink);background:#e5ebe8;display:flex;height:100vh;height:100dvh;flex-direction:column}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select,summary,input[type=checkbox]{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;background:transparent;font-weight:500;font-size:14px;min-height:42px;border:0;border-radius:7px}
+button:hover{background:var(--tint)}
+button:active{transform:translateY(1px)}
+a{color:inherit}
+:focus-visible{outline:3px solid #297954;outline-offset:2px}
+.skip{position:absolute;z-index:5;top:6px;left:10px;background:white;padding:10px}
+.skip:not(:focus){transform:translateY(-150%)}
+header,nav,.brand,.actions,.section-head,.row,.tools{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;gap:16px;padding:12px clamp(14px,2vw,36px);border-bottom:1px solid var(--line);background:white}
+.brand{gap:16px}
+.brand img{width:90px}
+h1{font-size:16px;font-weight:600;line-height:1.2;border-left:1px solid var(--line);padding-left:16px}
+h1 small{display:block;font-size:12px;font-weight:400;margin-top:4px;color:#536960}
+header svg,aside svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav{background:#f2f5f3;padding:4px;border-radius:10px;gap:2px}
+nav button[aria-pressed=true]{background:white;color:#15563c;box-shadow:0 1px 4px #142c2226;font-weight:600}
+.primary{background:#1f6048;color:white;padding:0 17px}
+.primary:hover,.primary[aria-expanded=true]{background:#153e31}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--green);margin:0}
+.check{font-size:14px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.actions{gap:18px}
+main{min-height:0;display:flex;flex:1}
+#stage{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.tools{justify-content:space-between;gap:4px;flex-wrap:wrap;padding:4px 18px;border-bottom:1px solid var(--line);background:#f7f9f8;color:#455c50}
+.tools button,.tools output{font-size:13px;min-height:34px}
+.tools output{display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.tools button[aria-pressed=true]{color:#16563e;background:#deebe3}
+.tools .row{gap:2px}
+#viewport{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;overflow-anchor:none}
+#viewport:focus-visible{outline-offset:-3px}
+#page{margin:auto;container-type:inline-size;box-shadow:0 1px 16px #162c2012;background:white}
+#page>*{overflow-wrap:anywhere}
+#empty{text-align:center;background:white;color:#4a6258;padding:80px 15px}
+@media(max-width:1080px){
+  .brand img{display:none}
+  h1{border:0;padding:0}
+  header{gap:6px}
+  header button{padding:0 9px}
+  .actions{gap:12px}
+}
+@media(max-width:940px){
+  header{flex-wrap:wrap;padding:7px 12px}
+  nav{order:3;width:100%;justify-content:center;padding:3px}
+  nav button{flex:1;min-height:36px}
+  h1 small{display:none}
+  .brand img{display:block;width:74px}
+  .tools{padding:2px 8px}
+}
+@media(max-width:590px){
+  header{padding:5px 8px}
+  .brand img,nav svg,.primary svg{display:none}
+  nav button{font-size:13px;padding:0 3px}
+  .tools output,.tools button{font-size:12px}
+  .tools button{padding:0 6px}
+  .tools output{padding-right:4px}
+  h1{font-size:14px}
+  .actions{gap:9px}
+  .actions button{font-size:13px;min-height:36px;padding:0 9px}
+  .check{font-size:13px}
+  .check .long{display:none}
+}
+@media(max-width:400px){
+  .tools{justify-content:center}
+  .tools output{display:none}
+}
+/* Сусідні секції головної */
+.wrap{max-width:1140px;margin:auto;padding:0 16px}
+#vision{padding:96px 0;background:white;color:#343a40}
+#vision .intro{max-width:768px;margin-bottom:48px}
+#vision .intro>span{color:var(--green);text-transform:uppercase;font:600 14px/1.6 Roboto,Arial,sans-serif;letter-spacing:.025em}
+#vision h2{font-size:36px;line-height:1.25;margin:12px 0 16px}
+#vision p,#schedule p{font-size:18px;line-height:1.625}
+#vision p{color:#6b7177}
+#vision a{display:inline-block;font-weight:600;font-size:14px;margin-top:20px;color:var(--green);text-decoration:none}
+#vision a:hover{text-decoration:underline}
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.tiles>*{border-radius:8px;min-height:220px;grid-column:span 3}
+.tiles img{width:100%;height:0;min-height:100%;object-fit:cover}
+.mission,#schedule{background:linear-gradient(150deg,#1c7e70 0%,#4e7d2a 50%,#1c7e70 100%) right bottom/260% 100%;color:white}
+.mission:hover,#schedule:hover{background-position:left bottom}
+.mission{grid-column:span 6;padding:48px;font-size:20px;font-weight:500}
+.mission h3{margin-top:12px;font-size:30px;line-height:1.375}
+#schedule{position:relative;padding:168px 0 208px}
+#schedule .wrap>div{width:50%}
+#schedule h2{font-size:36px;line-height:1.25;font-weight:400;margin:8px 0}
+#schedule a{font-size:14px;display:inline-block;margin:16px 12px 0 0;padding:11px 22px;border:1px solid white;border-radius:4px;text-decoration:none;font-weight:500}
+#schedule a:first-of-type,#schedule a:hover{background:white;color:#343a40}
+#schedule a:focus-visible{outline-color:white}
+#schedule svg{position:absolute;bottom:0;left:0;width:100%;height:150px;pointer-events:none}
+@container(max-width:1279px){.wrap{max-width:94%}}
+@container(max-width:1023px){
+  #vision{padding:64px 0}
+  #vision h2{font-size:30px}
+  .mission{padding:32px;font-size:18px}
+  .mission h3{font-size:24px}
+  #schedule .wrap>div{width:auto}
+}
+@container(max-width:767px){
+  .wrap{max-width:100%}
+  .tiles{display:flex;flex-direction:column;gap:16px}
+  .tiles img{height:220px;min-height:220px}
+  .mission{padding:24px;font-size:16px}
+  .mission h3{font-size:20px}
+  #schedule{padding:88px 0}
+  #schedule svg{display:none}
+}
+/* Лист */
+#letter{background:#f7f8f9;padding:clamp(48px,5.8cqw,92px) 7%;color:#394641;font-size:clamp(16px,1.32cqw,18px);line-height:1.65;text-wrap:pretty}
+.layout{max-width:1100px;margin:auto;display:grid;grid-template-columns:39% minmax(0,1fr);column-gap:9%;align-items:center}
+.layout figure{position:relative;grid-row:1/3;background:white;padding:10px;box-shadow:0 14px 32px #23332915,0 1px 4px #2333291f;transform:rotate(-2.5deg)}
+.crop{overflow:hidden;aspect-ratio:4/5}
+.crop img{display:block;width:100%;height:100%;object-fit:cover;object-position:47% 18%}
+.crop img.original{transform:scale(1.18);transform-origin:47% 32%}
+.sprig{position:absolute;bottom:-8%;left:-13%;width:46%;filter:drop-shadow(2px 5px 3px #292d1e24)}
+.lead{align-self:end}
+#kicker{display:flex;align-items:center;gap:14px;font:700 12px/1.5 Roboto,Arial,sans-serif;text-transform:uppercase;letter-spacing:.17em;color:var(--green)}
+#kicker:before{content:"";flex:0 0 44px;border-top:1px solid}
+#headline{font:600 clamp(31px,3.85cqw,55px)/1.13 var(--book);letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+#letter em{font:italic 600 1.18em/1.25 var(--book);color:var(--green)}
+#letter #headline em{font:inherit;font-style:italic}
+.lead>:not([hidden])~h2{margin-top:15px}
+.lead>:not([hidden])~#intro,#prose p{margin-top:1em}
+.end{align-self:start}
+.byline{display:inline-block;line-height:1.4;text-decoration:none;color:var(--ink);margin-top:1.6em}
+.byline strong{font:600 24px/1.35 var(--book)}
+.byline[href] strong:after{content:"↗";font:18px Arial,sans-serif;margin-left:10px;color:var(--green)}
+.byline[href]:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.byline small{display:block;font-size:14px;color:var(--green);margin-top:5px}
+@container(min-width:640px) and (max-width:1099px){
+  #letter{padding:54px 7%;font-size:17px}
+  .layout{max-width:820px;grid-template-columns:35% minmax(0,1fr);gap:34px 8%}
+  .layout figure{grid-row:1;padding:7px}
+  .lead{align-self:center}
+  #headline{font-size:clamp(30px,4.55cqw,43px)}
+  .end{grid-column:1/-1}
+  #prose p:first-child{margin-top:0}
+  #prose{max-width:72ch}
+}
+@container(max-width:639px){
+  #letter{padding:36px 6%}
+  .layout{display:block;max-width:500px}
+  .layout figure{width:min(58%,224px);padding:6px;margin:0 auto 36px}
+  .crop{aspect-ratio:1.06}
+  #kicker{justify-content:center;text-align:center}
+  #kicker:after{content:"";flex:0 0 44px;border-top:1px solid}
+  #headline{text-align:center;font-size:clamp(27px,7.6cqw,38px)}
+}
+.layout.no-photo{display:block;max-width:690px}
+/* Редактор */
+aside{background:white;border-left:1px solid var(--line);width:clamp(338px,30vw,414px);max-width:100%;display:flex;flex-direction:column}
+.section-head{justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--line)}
+.section-head h2{font-size:17px}
+.section-head button{color:var(--green);min-height:38px}
+#fields{padding:16px 20px 24px;overflow:auto;overscroll-behavior:contain;flex:1;scroll-padding:14px}
+fieldset{padding:0;border:none;margin:0;min-width:0}
+legend{font-size:14px;font-weight:600;padding:12px 0 0}
+.note,#hint{color:#53665d;font-size:13px;line-height:1.45}
+#hint{margin:6px 0 4px}
+#fields .check{margin:15px 0 0;font-weight:500}
+.field{display:block;margin-top:17px}
+.field label,summary{font-weight:600;font-size:14px}
+.field .row{justify-content:space-between;margin-bottom:4px}
+input:not([type=checkbox]),textarea,select{display:block;width:100%;border:1px solid #bfcfc5;border-radius:6px;padding:9px 10px;background:white;line-height:1.45;font-size:16px}
+textarea{resize:vertical;min-height:60px}
+input[type=file]{font-size:13px}
+.accent{color:#17553d;background:var(--tint);min-height:34px;padding:0 10px;font-size:13px}
+.accent i{font:italic 600 18px var(--book)}
+.accent:hover{background:#d9ecdf}
+.marks{display:flex;flex-wrap:wrap;gap:5px}
+.marks button{font:italic 600 14px/1.3 var(--book);color:var(--green);text-align:left;overflow-wrap:anywhere;min-height:34px;max-width:100%;padding:4px 6px}
+.marks button:after{content:"×";font:18px Roboto,Arial,sans-serif}
+details{margin:20px 0 0;border-block:1px solid var(--line);padding:12px 0}
+summary{padding:6px 0}
+#profilePath{font-size:13px;overflow-wrap:anywhere;color:#53665d;margin-top:8px}
+#reset{margin-top:12px;border:1px solid var(--line);width:100%}
+#fileError{font-size:14px;color:#912211}
+@media(max-width:820px){
+  main{flex-direction:column}
+  aside{width:100%;height:51%;border-top:1px solid var(--line);border-left:0}
+  .section-head{padding:4px 12px}
+  #fields{padding:10px 15px 24px}
+  .editing .tools{display:none}
+}
+@media(max-height:490px) and (max-width:820px){
+  .editing #stage{display:none}
+  .editing aside{height:100%}
+}
+</style>
+</head>
+<body>
+<a class="skip skip-content" href="#viewport">До перегляду</a>
+<header>
+  <div class="brand"><img src="../public/images/logo-dark.svg" alt="Нове Життя"><h1>Лист пастора<small>Ескіз 2</small></h1></div>
+  <nav aria-label="Формат перегляду">
+    <button data-size="1366"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Комп’ютер</button>
+    <button data-size="820"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 19h2"/></svg>Планшет</button>
+    <button data-size="390"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg>Телефон</button>
+  </nav>
+  <div class="actions">
+    <label class="check"><input type="checkbox" id="context" checked><span>Сусідні<span class="long"> блоки</span></span></label>
+    <button class="primary" id="edit" aria-controls="editor" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1Z M14 6l4 4M4 16l4 4"/></svg>Редактор</button>
+  </div>
+</header>
+<main>
+  <div id="stage">
+    <div class="tools">
+      <div class="row" role="group" aria-label="Перейти до секції">
+        <button data-go="vision">Хто ми</button><button data-go="letter" aria-pressed="true">Лист</button><button data-go="schedule">Розклад</button>
+      </div>
+      <output id="size" aria-label="Ширина макета та масштаб"></output>
+    </div>
+    <div id="viewport" tabindex="0" role="region" aria-label="Перегляд головної сторінки">
+      <div id="page">
+        <section id="vision">
+          <div class="wrap">
+            <div class="intro">
+              <span>Хто ми</span>
+              <h2>Люди, які знаходять Щастя і дарують Його іншим</h2>
+              <p>Церква «Нове Життя» — це спільнота людей, які вірять у силу Божої любові та прагнуть ділитися нею з кожним.</p>
+              <a href="https://newlife2.vercel.app/about" target="_blank" rel="noopener">Дізнатися більше про нас →</a>
+            </div>
+            <div class="tiles">
+              <img src="../public/images/vision1.jpg" alt="Мальований портрет чоловіка у старовинному вбранні">
+              <img src="../public/images/vision2.jpg" alt="Чорно-білий портрет молодого чоловіка з краваткою-метеликом">
+              <div class="mission">Наша місія —<h3>Допомагати кожній людині пізнати Бога як джерело істинного Щастя, відновлювати сім'ї та служити громаді через практичну любов, змінюючи атмосферу в Україні.</h3></div>
+            </div>
+          </div>
+        </section>
+        <article id="letter" tabindex="-1">
+          <div class="layout">
+            <figure>
+              <div class="crop"><img class="original" id="photo" src="pastor-portrait.jpg" alt="Михайло Дрен" width="960" height="1280"></div>
+<svg class="sprig" viewBox="0 0 180 180" aria-hidden="true">
+            <defs>
+              <g id="leaf">
+                <path d="M0 0Q11 -17 57 -4Q26 12 0 0" fill="currentColor"/>
+                <path d="M0 0Q16 2 57 -4Q26 12 0 0" fill="#0d391f" opacity=".25"/>
+                <path d="M0 0Q17 0 50 -3" stroke="#d3d5a9" stroke-width=".8" fill="none"/>
+              </g>
+            </defs>
+            <path d="M18 174Q68 105 133 36M61 120Q54 89 52 56M80 99L135 85M42 142L89 143" stroke="#786845" stroke-width="2" fill="none"/>
+            <g color="#61794a">
+              <use href="#leaf" transform="translate(120 51) rotate(-39)"/>
+              <use href="#leaf" transform="translate(100 76) rotate(-80) scale(1.14)"/>
+              <use href="#leaf" transform="translate(78 100) rotate(-96) scale(.85)"/>
+              <use href="#leaf" transform="translate(54 79) rotate(-98)"/>
+              <use href="#leaf" transform="translate(57 103) rotate(-134) scale(1.12)"/>
+              <use href="#leaf" transform="translate(39 143) rotate(-117) scale(.92)"/>
+            </g>
+            <g color="#80935c">
+              <use href="#leaf" transform="translate(108 67) rotate(-10)"/>
+              <use href="#leaf" transform="translate(115 90) rotate(4)"/>
+              <use href="#leaf" transform="translate(85 98) rotate(21) scale(1.15)"/>
+              <use href="#leaf" transform="translate(64 117) rotate(11) scale(.75)"/>
+              <use href="#leaf" transform="translate(68 143) rotate(-3)"/>
+              <use href="#leaf" transform="translate(45 141) rotate(28) scale(.89)"/>
+            </g>
+          </svg>
+            </figure>
+            <div class="lead">
+              <p id="kicker"></p>
+              <h2 id="headline"></h2>
+              <p id="intro"></p>
+            </div>
+            <div class="end">
+              <div id="prose"></div>
+              <a class="byline" target="_blank" rel="noopener"><strong></strong><small></small></a>
+            </div>
+          </div>
+        </article>
+        <div id="empty" hidden>Вітання приховано. Увімкніть його в редакторі.</div>
+        <section id="schedule">
+          <div class="wrap"><div>
+            <span>Приєднуйтесь до нас</span>
+            <h2>Розклад богослужінь</h2>
+            <p>Неділя 11:00 — Недільне богослужіння | Вівторок 19:00 — Вечір молитви | П&#x27;ятниця 19:00 — Вечір молитви | Субота 19:00 — Молодіжне служіння</p>
+            <a href="https://newlife2.vercel.app/contact" target="_blank" rel="noopener">Запланувати візит</a>
+            <a href="https://newlife2.vercel.app/contact#map" target="_blank" rel="noopener">Як нас знайти</a>
+          </div></div>
+          <svg viewBox="0 0 500 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0,150 L0,40 Q250,150 500,40 L580,150 Z" fill="white"/></svg>
+        </section>
+      </div>
+    </div>
+  </div>
+  <aside id="editor" hidden aria-label="Демонстраційний редактор">
+    <div class="section-head"><h2>Вітання пастора</h2><button id="done">Готово ✓</button></div>
+    <div id="fields">
+      <p class="note">Демо без запису в Sanity. Зміни видно одразу. Перезавантаження поверне початковий лист.</p>
+      <label class="check"><input id="show" type="checkbox" checked>Показувати вітання</label>
+      <div class="field"><label for="label">Надзаголовок</label><input id="label" value="Вітання пастора"></div>
+      <div class="field">
+        <div class="row"><label for="title">Заголовок</label><button class="accent" data-for="title"><i aria-hidden="true">А</i> Акцент</button></div>
+        <textarea rows="2" id="title" aria-describedby="hint">Ласкаво просимо до нашої церковної родини</textarea>
+        <div class="marks"></div>
+      </div>
+      <p id="hint" role="status" aria-live="polite">Виділіть слова й натисніть «Акцент». Щоб прибрати виділення, натисніть на фразу з ×.</p>
+      <div class="field">
+        <div class="row"><label for="opening">Вступ</label><button class="accent" data-for="opening"><i aria-hidden="true">А</i> Акцент</button></div>
+        <textarea rows="3" id="opening">Наша дружня команда завжди готова допомогти вам зрозуміти ваші духовні потреби та підтримати на шляху віри.</textarea>
+        <div class="marks"></div>
+      </div>
+      <div class="field">
+        <div class="row"><label for="body">Текст листа</label><button class="accent" data-for="body"><i aria-hidden="true">А</i> Акцент</button></div>
+        <textarea rows="8" id="body">Дорогі друзі! Я вірю, що ваш візит на наш сайт — не випадковість. Бог має чудовий план для вашого життя, і ми хочемо допомогти вам відкрити його.
+
+У церкві «Нове Життя» ви знайдете теплу атмосферу, щирі стосунки та можливість зростати духовно. Ми віримо, що разом ми можемо змінювати наше місто та світ навколо.</textarea>
+        <div class="marks"></div>
+      </div>
+      <details>
+        <summary>Профіль, посилання та фото</summary>
+        <div class="field"><label for="person">Профіль служителя</label>
+          <select id="person"><option value="pastor">Михайло Дрен · Старший пастор</option><option value="demo">Свої дані для перевірки</option><option value="none">Без профілю</option></select>
+        </div>
+        <div id="custom" hidden>
+          <div class="field"><label for="author">Ім’я</label><input id="author" value="Михайло Дрен"></div>
+          <div class="field"><label for="role">Сан</label><input id="role" value="Старший пастор"></div>
+          <div class="field"><label for="slug">Адреса після /team/</label><input id="slug" value="mikhailo-dren" spellcheck="false" autocomplete="off"></div>
+          <p class="note">Введіть ідентифікатор наявного профілю або залиште поле порожнім для підпису без посилання.</p>
+        </div>
+        <p id="profilePath"></p>
+        <fieldset>
+          <legend>Фото в листі</legend>
+          <label class="check"><input type="checkbox" id="showPhoto" checked>Показувати фото</label>
+          <div class="field"><label for="file">Інше фото з пристрою</label><input type="file" accept="image/jpeg,image/png,image/webp" id="file"></div>
+          <p id="fileError" role="alert" aria-live="assertive"></p>
+          <button id="original" hidden>Повернути фото профілю</button>
+        </fieldset>
+      </details>
+      <button id="reset">Відновити початковий лист</button>
+    </div>
+  </aside>
+</main>
+<script>
+const $ = selector => document.querySelector(selector)
+const byId = id => document.getElementById(id)
+const view = $('#viewport')
+const page = $('#page')
+const editor = $('#editor')
+const devices = [...document.querySelectorAll('[data-size]')]
+const sections = [...document.querySelectorAll('[data-go]')]
+let width = innerWidth < 640 ? 390 : innerWidth < 1100 ? 820 : 1366
+let target = 'letter'
+
+function go(id) {
+  if (byId(id).hidden) id = $('#context').checked ? 'schedule' : 'empty'
+  target = id
+  const node = byId(id)
+  const rect = node.getBoundingClientRect()
+  const gap = id === 'letter' ? Math.max(0,(view.clientHeight - rect.height)/2) : 0
+  view.scrollTop += rect.top - view.getBoundingClientRect().top - gap
+  sections.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.go === id)))
+}
+function resize() {
+  if (!view.clientWidth) return
+  const actual = width === 390 ? Math.min(width,view.clientWidth) : width
+  const zoom = Math.min(1,view.clientWidth/actual)
+  page.style.width = actual+'px'
+  page.style.zoom = zoom
+  $('#size').textContent = actual+' px · '+Math.round(zoom*100)+' %'
+  devices.forEach(button => button.setAttribute('aria-pressed',String(+button.dataset.size === width)))
+  go(target)
+}
+devices.forEach(button => button.onclick = () => {width = +button.dataset.size; resize()})
+sections.forEach(button => button.onclick = () => go(button.dataset.go))
+view.addEventListener('scroll', () => {
+  const middle = view.getBoundingClientRect().top + view.clientHeight/2
+  const current = sections.find(button => {
+    const box = byId(button.dataset.go).getBoundingClientRect()
+    return box.top <= middle && box.bottom > middle
+  })
+  if (current) sections.forEach(button => button.setAttribute('aria-pressed',String(button === current)))
+})
+function context() {
+  const visible = $('#context').checked
+  $('#vision').hidden = $('#schedule').hidden = !visible
+  $('#empty').hidden = visible || $('#show').checked
+  $('#letter').hidden = !$('#show').checked
+  sections.forEach(button => button.hidden = byId(button.dataset.go).hidden)
+  go('letter')
+}
+$('#show').onchange = $('#context').onchange = context
+function edit(open) {
+  editor.hidden = !open
+  document.body.classList.toggle('editing',open)
+  $('#edit').setAttribute('aria-expanded',String(open))
+  target = 'letter'
+  resize()
+  if (open) $('#done').focus({preventScroll:true})
+  else $('#edit').focus({preventScroll:true})
+}
+$('#edit').onclick = () => edit(editor.hidden)
+$('#done').onclick = () => edit(false)
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !editor.hidden) edit(false)
+})
+function follow(node) {
+  if (node.hidden || $('#letter').hidden) return
+  const frame = view.getBoundingClientRect()
+  const rect = node.getBoundingClientRect()
+  if (rect.top < frame.top || rect.bottom > frame.bottom)
+    view.scrollTop += rect.top - frame.top - Math.max(18,(frame.height-rect.height)/2)
+}
+
+// One flag per text offset keeps accents attached to the selection, including repeated words.
+const hint = $('#hint').textContent
+function richField(id, output, initial) {
+  const field = byId(id)
+  const bar = field.nextElementSibling
+  const button = document.querySelector('[data-for="'+id+'"]')
+  const label = field.labels[0].textContent
+  button.setAttribute('aria-label','Акцент · '+label)
+  let previous, flags
+
+  function followSelection() {
+    if (id !== 'body') return follow(output)
+    const paragraphs = field.value.slice(0,field.selectionStart).split('\n').filter(line => line.trim())
+    follow(output.children[Math.max(0,paragraphs.length-1)] || output)
+  }
+
+  function render() {
+    const text = field.value
+    output.replaceChildren()
+    bar.replaceChildren()
+    output.hidden = !text.trim()
+    let index = 0
+    for (const line of text.split('\n')) {
+      const part = id === 'body' ? document.createElement('p') : output
+      const end = index + line.length
+      while (index < end) {
+        const start = index, marked = flags[index]
+        while (index < end && flags[index] === marked) index++
+        const fragment = text.slice(start,index)
+        if (!marked) { part.append(fragment); continue }
+        const accent = document.createElement('em')
+        accent.textContent = fragment
+        part.append(accent)
+        const remove = document.createElement('button')
+        remove.textContent = fragment
+        remove.setAttribute('aria-label','Зняти акцент «'+fragment+'»')
+        const stop = index
+        remove.onclick = () => {
+          flags.fill(false,start,stop)
+          render()
+          button.focus({preventScroll:true})
+          follow(output)
+        }
+        bar.append(remove)
+      }
+      if (line.trim() && part !== output) output.append(part)
+      if (part === output && end < text.length) output.append(' ')
+      index++
+    }
+  }
+
+  field.oninput = () => {
+    const text = field.value
+    let start = 0, suffix = 0
+    while (start < Math.min(text.length,previous.length) && text[start] === previous[start]) start++
+    while (suffix < Math.min(text.length,previous.length)-start && text.at(-1-suffix) === previous.at(-1-suffix)) suffix++
+    const removed = previous.length-start-suffix
+    const inherit = removed ? flags.slice(start,start+removed).every(Boolean) : Boolean(flags[start-1] && flags[start])
+    flags = flags.slice(0,start).concat(Array(text.length-start-suffix).fill(inherit),flags.slice(start+removed))
+    previous = text
+    render()
+    followSelection()
+  }
+  field.onfocus = () => follow(output)
+  button.onmousedown = event => event.preventDefault()
+  button.onclick = () => {
+    const selected = field.value.slice(field.selectionStart,field.selectionEnd)
+    if (!selected.trim()) {
+      $('#hint').textContent = 'Спершу виділіть слова в полі «'+label+'».'
+      field.focus()
+      field.setCustomValidity('Виділіть слово або фразу')
+      field.reportValidity()
+      field.setCustomValidity('')
+      return
+    }
+    const start = field.selectionStart + selected.length - selected.trimStart().length
+    const stop = start + selected.trim().length
+    flags.fill(!flags.slice(start,stop).every(Boolean),start,stop)
+    $('#hint').textContent = hint
+    render()
+    followSelection()
+  }
+  function restore() {
+    field.value = previous = field.defaultValue
+    flags = Array(previous.length).fill(false)
+    const start = previous.indexOf(initial)
+    if (initial && start >= 0) flags.fill(true,start,start+initial.length)
+    render()
+  }
+  restore()
+  return restore
+}
+const resetFields = [
+  richField('title',$('#headline'),'церковної родини'),
+  richField('opening',$('#intro'),''),
+  richField('body',$('#prose'),'Дорогі друзі!')
+]
+function labelText() {
+  $('#kicker').textContent = $('#label').value.trim()
+  $('#kicker').hidden = !$('#kicker').textContent
+}
+$('#label').oninput = () => {labelText(); follow($('#kicker'))}
+labelText()
+
+const photo = $('#photo')
+const original = photo.src
+let local = ''
+function profile() {
+  const mode = $('#person').value
+  const custom = mode === 'demo'
+  $('#custom').hidden = !custom
+  const name = (custom ? $('#author').value : $('#author').defaultValue).trim()
+  const role = (custom ? $('#role').value : $('#role').defaultValue).trim()
+  const slug = (custom ? $('#slug').value : $('#slug').defaultValue).trim()
+  const valid = /^[\p{L}\p{N}][\p{L}\p{N}_-]*$/u.test(slug)
+  const link = $('.byline')
+  $('.byline strong').textContent = name
+  $('.byline small').textContent = role
+  link.hidden = mode === 'none' || !name
+  if (valid && !link.hidden) link.href = 'https://newlife2.vercel.app/team/'+encodeURIComponent(slug)
+  else link.removeAttribute('href')
+  $('#profilePath').textContent = link.hidden ? 'Підпис приховано' : valid ? '/team/'+slug : 'Без посилання на профіль'
+  const hide = !$('#showPhoto').checked || (!local && (mode === 'none' || (custom && name !== $('#author').defaultValue)))
+  $('figure').hidden = hide
+  $('.layout').classList.toggle('no-photo',hide)
+  photo.alt = link.hidden ? 'Портрет' : name
+  photo.classList.toggle('original',!local)
+  photo.src = local || original
+  $('#original').hidden = !local
+}
+for (const input of document.querySelectorAll('details input:not([type=file]),details select'))
+  input.oninput = () => {profile(); follow(input.id === 'showPhoto' ? $('figure') : $('.byline'))}
+
+function clearPhoto() {
+  if (local) URL.revokeObjectURL(local)
+  local = ''
+  $('#file').value = $('#fileError').textContent = ''
+  profile()
+}
+$('#original').onclick = () => {clearPhoto(); follow($('figure'))}
+$('#file').onchange = async event => {
+  const file = event.target.files[0]
+  if (!file) return
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+    $('#fileError').textContent = 'Виберіть JPEG, PNG або WebP.'
+    return
+  }
+  const url = URL.createObjectURL(file)
+  const test = new Image()
+  test.src = url
+  try { await test.decode() } catch {
+    URL.revokeObjectURL(url)
+    $('#fileError').textContent = 'Не вдалося відкрити фото.'
+    return
+  }
+  if ($('#file').files[0] !== file) {URL.revokeObjectURL(url); return}
+  if (local) URL.revokeObjectURL(local)
+  local = url
+  $('#showPhoto').checked = true
+  $('#fileError').textContent = ''
+  profile()
+  follow($('figure'))
+}
+$('#reset').onclick = () => {
+  resetFields.forEach(reset => reset())
+  for (const input of document.querySelectorAll('#label,#custom input')) input.value = input.defaultValue
+  $('#person').value = 'pastor'
+  $('#show').checked = $('#showPhoto').checked = true
+  $('#hint').textContent = hint
+  $('details').open = false
+  clearPhoto()
+  labelText()
+  context()
+  $('#fields').scrollTop = 0
+  $('#label').focus({preventScroll:true})
+}
+profile()
+resize()
+new ResizeObserver(resize).observe(view)
+document.fonts.ready.then(resize)
+</script>
+</body>
+</html>

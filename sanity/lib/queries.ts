@@ -66,6 +66,19 @@ export const PAGE_HEROES_QUERY = defineQuery(`
 /** Editable homepage singleton. */
 export const HOMEPAGE_QUERY = defineQuery(`
   *[_type == "homepage"][0]{
+    pastorGreeting{
+      ...,
+      "photo": select(defined(photo.asset->_id) => photo)
+    },
+    "greetingProfile": select(
+      pastorGreeting.authorMode == "none" => null,
+      pastorGreeting.authorMode in ["member", "custom"] => pastorGreeting.member->,
+      *[_type == "teamMember" && title == "Старший пастор" && !("honorary" in category)]
+        | order(order asc, _id asc)[0]
+    ){
+      name, title, "slug": slug.current,
+      "photo": select(defined(photo.asset->_id) => photo)
+    },
     featuredSermon->{
       _id, title, category, youtubeUrl, scripture, description, date, speaker, tags,
       "image": select(defined(image.asset->url) => image)

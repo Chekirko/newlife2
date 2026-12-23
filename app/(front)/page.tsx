@@ -17,10 +17,9 @@ import { FeaturedSermon } from './components/FeaturedSermon'
 import { client } from '@/sanity/lib/client'
 import { scheduleSummary } from '@/lib/service-schedule'
 import { NEWS_QUERY } from '@/sanity/lib/queries'
-import { EVENTS_QUERY, SENIOR_PASTOR_QUERY } from './queries'
+import { EVENTS_QUERY } from './queries'
 import { LATEST_SERMON_QUERY } from './media/queries'
 import type { SanityNews, SanityEvent } from '@/sanity/lib/types'
-import type { SENIOR_PASTOR_QUERYResult } from '@/sanity/lib/sanity.types'
 import { toMediaCard, type RawMediaItem } from '@/lib/media'
 import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import { pageUrls, SITE_URL } from '@/lib/site'
@@ -50,12 +49,11 @@ export default async function HomePage() {
     now: _now.toISOString(),
     today: startOfKyivDay(_now),
   }
-  const [newsRaw, eventsRaw, settings, homepage, pastor, latestSermonRaw] = await Promise.all([
+  const [newsRaw, eventsRaw, settings, homepage, latestSermonRaw] = await Promise.all([
     client.fetch<SanityNews[]>(NEWS_QUERY),
     client.fetch<SanityEvent[]>(EVENTS_QUERY, eventParams),
     getSiteSettings(),
     getHomepage(),
-    client.fetch<SENIOR_PASTOR_QUERYResult>(SENIOR_PASTOR_QUERY),
     client.fetch<RawMediaItem | null>(LATEST_SERMON_QUERY),
   ])
 
@@ -175,19 +173,7 @@ export default async function HomePage() {
         ctaHref="/about"
       />
 
-      {/* PASTOR WELCOME - PastorGreeting з Larexa demo style */}
-      <PastorGreeting
-        preTitle="Вітання пастора"
-        title="Ласкаво просимо до нашої церковної родини"
-        subtitle="Наша дружня команда завжди готова допомогти вам зрозуміти ваші духовні потреби та підтримати на шляху віри."
-        description="Дорогі друзі! Я вірю, що ваш візит на наш сайт — не випадковість. Бог має чудовий план для вашого життя, і ми хочемо допомогти вам відкрити його."
-        description2="У церкві «Нове Життя» ви знайдете теплу атмосферу, щирі стосунки та можливість зростати духовно. Ми віримо, що разом ми можемо змінювати наше місто та світ навколо."
-        quote={{
-          author: pastor?.name ?? 'Пастор',
-          role: pastor?.title ?? 'Старший пастор',
-        }}
-        image={pastor?.photo ? urlFor(pastor.photo).width(800).height(800).url() : '/images/pastor-welcome.jpg'}
-      />
+      <PastorGreeting letter={homepage.pastorGreeting} profile={homepage.greetingProfile} />
 
       {/* SERVICE SCHEDULE - розклад богослужінь рано (коли/де — ключове для гостя) */}
       <HeroGradientImage
