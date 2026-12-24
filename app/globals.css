@@ -2,6 +2,7 @@
 
 @import "tailwindcss";
 @import "./(front)/components/pastor-letter.css";
+@import "./(front)/components/community-life.css";
 
 /* =========================================
    TAILWIND v4 THEME CONFIGURATION

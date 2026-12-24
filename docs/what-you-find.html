@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Більше, ніж просто церква · П’ять ескізів · Нове Життя</title>
+<style>
+@font-face{font-family:Roboto;font-weight:400 700;src:url(../public/fonts/roboto-normal-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Roboto;font-weight:400 700;src:url(../public/fonts/roboto-normal-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+@font-face{font-family:Playfair;font-weight:400 700;src:url(../public/fonts/playfair-display-normal-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Playfair;font-weight:400 700;src:url(../public/fonts/playfair-display-normal-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+@font-face{font-family:Playfair;font-style:italic;font-weight:400 700;src:url(../public/fonts/playfair-display-italic-400-700-cyrillic.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Playfair;font-style:italic;font-weight:400 700;src:url(../public/fonts/playfair-display-italic-400-700-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+02BC}
+*{box-sizing:border-box}
+:root{--ink:#1c322b;--green:#206c4b;--paper:#fff;--book:Playfair,Georgia,serif}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:#e9eeeb;color:var(--ink);font:16px/1.55 Roboto,Arial,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh}
+button,select{background:none;color:inherit;font:inherit;border:0;cursor:pointer;min-height:44px;padding:0 12px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+header{background:white;border-bottom:1px solid #cfdad4;font-size:14px;font-weight:500}
+header :focus-visible,main:focus-visible{outline-offset:-3px}
+.tools,.brand,.devices,.photos,nav,.devices button{display:flex;align-items:center}
+.tools{max-width:1540px;margin:auto;padding:10px 3%;justify-content:space-between;gap:12px}
+.brand{gap:16px}
+.brand img{width:95px}
+h1{font:500 15px/1.3 Roboto,Arial,sans-serif;padding-left:16px;border-left:1px solid #cfdbd5}
+h1 small{display:block;color:#576c62;font-size:12px;margin-top:3px;font-weight:400}
+.devices{gap:2px;background:#f1f4f2;padding:3px;border-radius:8px}
+.devices button{gap:8px;border-radius:6px;min-height:40px;justify-content:center}
+.devices svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.devices button[aria-pressed=true]{background:#174e3b;color:white}
+header button:hover{background:#e2efe8}
+.photos{gap:10px}
+select{background:white;border:1px solid #ccd7d2;border-radius:6px;padding-inline:10px;font-size:14px;min-width:0}
+nav{justify-content:center;gap:clamp(2px,1vw,22px);border-top:1px solid #e5ebe7}
+nav button{min-height:50px;border-block:3px solid transparent}
+nav button[aria-pressed=true]{border-bottom-color:var(--green);color:var(--green)}
+nav span{font:italic 500 15px var(--book);color:var(--green);margin-right:7px}
+.compact{display:none}
+main{overflow:auto;overflow-anchor:none;flex:1;min-height:0}
+#board{margin:auto;padding:20px;display:grid;align-items:start;justify-content:center;gap:24px}
+.name{display:block;text-align:left;padding:0 0 9px;font-size:16px;font-weight:600;color:#284d3c}
+.name:hover{text-decoration:underline}
+.frame{position:relative;overflow:clip;background:white;box-shadow:0 1px 4px #12382913,0 10px 30px #12382908}
+.page{position:absolute;top:0;left:0;transform-origin:0 0;container-type:inline-size}
+.status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1120px){
+  h1{display:none}
+  nav{gap:2px;font-size:13px}
+  nav button{padding-inline:8px}
+}
+@media(max-width:930px){
+  nav{display:none}
+  .compact{display:flex;padding:0 3% 8px;justify-content:center;gap:6px}
+  #variant{flex:1;max-width:500px}
+  .compact button{font-size:22px;line-height:1;width:44px}
+  .devices button{padding:0 9px}
+  .photos>span{display:none}
+}
+@media(max-width:730px){
+  .devices button{width:44px}
+  .devices button span{display:none}
+  .brand img{width:74px}
+  .tools{gap:6px;padding:6px 3%}
+  #board{padding:10px}
+}
+@media(max-width:480px){
+  .brand{display:none}
+  .photos{flex:1;justify-content:flex-end}
+  .photos select{width:100%;max-width:180px;padding-inline:4px}
+  #board{padding:0;gap:12px}
+  .name{padding:10px}
+}
+@media(max-height:460px){
+  .tools{padding-block:2px}
+  .compact{padding-bottom:2px}
+}
+
+/* Спільні тексти та пропорції в межах обраної ширини */
+article{--muted:#4d6057;--line:#ccd9d1;--accent:var(--green);--gutter:clamp(20px,6cqw,96px);
+  padding:clamp(40px,4.7cqw,80px) var(--gutter) clamp(52px,6cqw,100px);
+  font-size:clamp(16px,1.28cqw,19px);line-height:1.62;background:var(--paper);color:var(--ink)}
+.content{max-width:1160px;margin:auto}
+.heading{margin:0 auto clamp(28px,3.3cqw,52px);text-align:center}
+h2{font:500 clamp(40px,4.5cqw,68px)/1.12 var(--book);letter-spacing:-.035em;text-wrap:balance}
+h2 em{color:var(--accent);font-weight:500}
+.intro{color:var(--muted);max-width:54ch;margin:18px auto 0;text-wrap:balance}
+h3{font:600 clamp(21px,1.72cqw,26px)/1.26 var(--book);letter-spacing:-.016em;text-wrap:balance}
+.text p,.answer p{color:var(--muted);margin-top:10px}
+.shot{overflow:hidden;position:relative;isolation:isolate;background:#e2e9e4}
+.shot img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+@media(prefers-reduced-motion:no-preference){
+  .feature img,.answer img{animation:appear .38s ease-out}
+  @keyframes appear{from{opacity:.25}to{opacity:1}}
+}
+
+/* 1 і 5. Фотографія змінюється разом із розкритим пунктом. */
+.spread{display:grid;grid-template-columns:1.08fr 1fr;gap:6cqw;align-items:center}
+.feature{align-self:stretch;min-height:34cqw;position:relative}
+.feature .shot{position:absolute;inset:0}
+.entry{border-top:1px solid var(--line)}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.entry button{font:inherit;letter-spacing:inherit;display:flex;justify-content:space-between;align-items:center;gap:15px;width:100%;text-align:left;padding:clamp(15px,1.4cqw,24px) 0}
+.entry button:focus-visible{outline-offset:1px}
+.entry button:hover,.entry button[aria-expanded=true]{color:var(--accent)}
+.entry button::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/100% 1.6px no-repeat, linear-gradient(currentColor,currentColor) center/1.6px 100% no-repeat}
+.entry button[aria-expanded=true]::after{background-size:100% 1.6px,0 0}
+.answer{padding-bottom:clamp(18px,1.7cqw,28px)}
+.answer p{margin:-5px 4% 0 0}
+.answer .shot{display:none}
+.v1 .feature{min-height:36cqw}
+.v5{background:#123e32;color:#fffdf5;--muted:#e0ebe4;--line:#507363;--accent:#cfebaa}
+.v5 .spread{grid-template-columns:1fr 1.03fr;gap:7cqw}
+.v5 .heading{text-align:left;margin:0 0 32px}
+.v5 h2{font-size:clamp(44px,5.05cqw,77px)}
+.v5 h2 em{display:block}
+.v5 .intro{margin-left:0;text-wrap:pretty}
+.v5 .entry button{font:500 clamp(18px,1.53cqw,23px)/1.35 Roboto,Arial,sans-serif;letter-spacing:0;padding-block:15px}
+.v5 .feature{align-self:center;aspect-ratio:4/5;width:100%}
+.v5 .shot{background:#244d40}
+
+/* 2. Фоторепортаж */
+.v2 .heading{display:grid;grid-template-columns:1.45fr 1fr;align-items:end;gap:5cqw;text-align:left}
+.v2 .intro{margin:0 0 .35em;text-wrap:pretty}
+.mosaic{display:grid;grid-template-columns:1.85fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(6px,1cqw,18px);height:36cqw}
+.mosaic .shot:first-child{grid-row:span 2}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;margin-top:3.5cqw}
+.stories .text{padding-top:1.4em;border-top:1px solid var(--line)}
+.stories h3{color:var(--green)}
+
+/* 3. Життя громади */
+.v3{background:#faf9f5}
+.pair{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:7cqw}
+.pair+.pair{margin-top:clamp(40px,5cqw,85px)}
+.pair:nth-child(odd){grid-template-columns:1fr 1.1fr}
+.pair:nth-child(odd) .shot{order:1}
+.pair .shot{aspect-ratio:1.44}
+.pair .text+.text{margin-top:1.4em;border-top:1px solid var(--line);padding-top:1.4em}
+.pair h3{font-size:clamp(23px,2.1cqw,32px);color:var(--accent)}
+
+/* 4. Панорама */
+.panorama{aspect-ratio:3.6;margin-inline:calc(-1 * var(--gutter))}
+.panorama .shot{height:100%}
+.v4 .content{max-width:none}
+.numbered{max-width:1130px;margin:4cqw auto 0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:2.6em 6cqw}
+.numbered .text{display:grid;grid-template-columns:1.3em 1fr;column-gap:.34em;align-items:start;font:400 clamp(46px,4.35cqw,68px)/1 var(--book);font-variant-numeric:lining-nums}
+.numbered span{color:#527d63;letter-spacing:-.06em;grid-row:span 2}
+.numbered p{font:400 clamp(16px,1.28cqw,19px)/1.62 Roboto,Arial,sans-serif;grid-column:2}
+@container (min-width:700px) and (max-width:1099px){
+  article{--gutter:4.7cqw;padding-block:48px 58px}
+  .spread,.v5 .spread{grid-template-columns:.92fr 1.12fr;gap:4.5cqw}
+  .feature{align-self:center;aspect-ratio:4/5;width:100%}
+  .v5 .spread{grid-template-columns:1.1fr .95fr}
+  .v5 .copy{display:contents}
+  .v5 .heading{grid-column:span 2;margin:0;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:3cqw}
+  .v5 .intro{margin:0}
+  .v2 .heading{grid-template-columns:1.1fr 1fr}
+  .mosaic{height:46cqw;grid-template-columns:1.55fr 1fr}
+  .stories{grid-template-columns:repeat(2,1fr);gap:32px 5cqw}
+  .pair{grid-template-columns:1fr 1.1fr;gap:5cqw}
+  .pair:nth-child(odd){grid-template-columns:1.1fr 1fr}
+  .pair .shot{aspect-ratio:1.02}
+  .panorama{aspect-ratio:2.8}
+  .numbered{gap:2em 4cqw;margin-top:42px}
+  .numbered .text{display:block}
+  .numbered span{display:block;font-size:38px;margin-bottom:14px}
+}
+@container (max-width:699px){
+  article{padding-block:38px 48px}
+  h2,.v5 h2{font-size:clamp(33px,9.35cqw,47px);line-height:1.15}
+  h2 em{display:block}
+  .intro{margin-top:15px;text-wrap:pretty}
+  .spread,.v5 .spread,.pair,.pair:nth-child(odd),.v2 .heading{display:block}
+  .feature{display:none}
+  .answer .shot{display:block;aspect-ratio:1.65;margin-bottom:14px}
+  .answer p{margin:0}
+  .entry button{padding:17px 0}
+  .v2 .intro{margin-top:14px}
+  .mosaic{height:81cqw;grid-template-columns:1fr 1fr;grid-template-rows:1.9fr 1fr}
+  .mosaic .shot:first-child{grid-row:auto;grid-column:span 2}
+  .stories{display:block;margin-top:26px}
+  .stories .text{padding-top:18px;margin-top:18px}
+  .stories .text:first-child{padding:0;border:0}
+  .pair .shot{aspect-ratio:1.57;margin:0 0 25px}
+  .pair .text+.text{margin-top:20px;padding-top:20px}
+  .panorama{aspect-ratio:1.8}
+  .numbered{display:flex;flex-direction:column;gap:26px;margin-top:30px}
+  .numbered .text{font-size:34px;column-gap:12px}
+  .numbered p{margin-top:7px}
+  .v5 .heading{margin-bottom:24px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="tools">
+    <div class="brand"><img src="../public/images/logo-dark.svg" alt="Нове Життя"><h1>Ескізи головної<small>Що ви знайдете</small></h1></div>
+    <div class="devices" role="group" aria-label="Ширина макета">
+      <button data-size="1366" aria-label="Комп’ютер, 1366 пікселів" title="Комп’ютер · 1366 px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span>Комп’ютер</span></button>
+      <button data-size="820" aria-label="Планшет, 820 пікселів" title="Планшет · 820 px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 19h2"/></svg><span>Планшет</span></button>
+      <button data-size="390" aria-label="Телефон, 390 пікселів" title="Телефон · 390 px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg><span>Телефон</span></button>
+    </div>
+    <label class="photos"><span>Фото</span><select id="photos" aria-label="Набір фотографій"><option value="church">Життя церкви</option><option value="original">Як на сайті</option></select></label>
+  </div>
+  <nav aria-label="Варіанти оформлення"></nav>
+  <div class="compact">
+    <button id="back" aria-label="Попередній ескіз">←</button>
+    <select id="variant" aria-label="Варіант оформлення"></select>
+    <button id="next" aria-label="Наступний ескіз">→</button>
+  </div>
+</header>
+<main tabindex="0" aria-label="Перегляд ескізів">
+  <div id="board"></div>
+</main>
+<p class="status" role="status"></p>
+<script>
+const $ = selector => document.querySelector(selector)
+const names = ['Усі разом', 'Журнальний розворот', 'Фоторепортаж', 'Життя громади', 'Панорама', 'Зелений розворот']
+const topics = [
+  ['Проповідь Слова Божого', 'Зрозуміле викладання Біблії, яке допомагає застосувати біблійні принципи у повсякденному житті та дає відповіді на важливі питання.', 'hero-church-3', 'Зала церкви під час богослужіння', '50% 74%'],
+  ['Прославлення', 'Жива музика, щирі пісні та атмосфера Божої присутності, де ви можете вільно висловити свою любов до Бога.', 'news4', 'Музиканти й співаки на сцені', '53% 55%'],
+  ['Дружня спільнота', 'Теплі стосунки, щира дружба та люди, які стануть для вас справжньою сім\'єю у вірі.', 'news6', 'Люди в залі церкви', '46% 45%'],
+  ['Практична допомога', 'Підтримка у складних життєвих ситуаціях: душпастирська опіка, матеріальна допомога та молитвенна підтримка.', 'news1', 'Громада на подвір’ї церкви біля басейну', '58% 60%'],
+  ['Робота з молоддю та дітьми', 'Цікаві програми для молоді та дітей, де вони можуть розвиватися, дружити та пізнавати Бога.', 'news5', 'Спільна зустріч у церкві', '48% 65%'],
+  ['Атмосфера прийняття', 'Місце, де вас приймуть такими, якими ви є, без осуду. Божа любов для кожного.', 'news3', 'Будівля церкви «Нове Життя»', '55% 52%']
+]
+const heading = '<div class="heading"><h2>Більше, ніж <em>просто церква</em></h2><p class="intro">Церква — це місце, де кожен може знайти спільноту, підтримку та духовне зростання.</p></div>'
+const board = $('#board')
+const main = $('main')
+const devices = [...document.querySelectorAll('[data-size]')]
+let width = innerWidth < 700 ? 390 : innerWidth < 1100 ? 820 : 1366
+let current = 1
+const opened = {1:0, 5:0}
+
+function photo(index) {
+  const [, , filename, alt, position] = topics[index]
+  const original = $('#photos').value === 'original'
+  const file = original ? 'action' + (index+1) : filename
+  return '<figure class="shot"><img src="../public/images/' + file + '.jpg" alt="' +
+    (original ? '' : alt) + '" style="object-position:' + (original ? 'center' : position) + '"></figure>'
+}
+function textBlock(index, numbered = false) {
+  const [title, copy] = topics[index]
+  const number = numbered ? '<span aria-hidden="true">0' + (index+1) + '</span>' : ''
+  return '<div class="text">' + number + '<h3>' + title + '</h3><p>' + copy + '</p></div>'
+}
+function spread(id) {
+  const active = opened[id]
+  const image = '<div class="feature">' + photo(Math.max(0,active)) + '</div>'
+  const list = topics.map(([title, copy], i) => {
+    const panel = 'answer-' + id + '-' + i
+    return '<div class="entry"><h3><button aria-expanded="' + (active === i) + '" aria-controls="' + panel +
+      '">' + title + '</button></h3><div class="answer" id="' + panel + '"' + (active === i ? '' : ' hidden') +
+      '>' + (active === i ? photo(i) : '') + '<p>' + copy + '</p></div></div>'
+  }).join('')
+  const items = '<div class="list">' + list + '</div>'
+  if (id === 1) return heading + '<div class="spread">' + image + items + '</div>'
+  return '<div class="spread"><div class="copy">' + heading + items + '</div>' + image + '</div>'
+}
+function composition(id) {
+  if (id === 2) {
+    return heading + '<div class="mosaic">' + [2,1,5].map(photo).join('') +
+      '</div><div class="stories">' + topics.map((_, i) => textBlock(i)).join('') + '</div>'
+  }
+  if (id === 3) {
+    return heading + [[0,1],[2,5],[3,4]].map(([a,b]) =>
+      '<div class="pair">' + photo(a) + '<div>' + textBlock(a) + textBlock(b) + '</div></div>').join('')
+  }
+  if (id === 4) {
+    return heading + '<div class="panorama">' + photo(0) + '</div><div class="numbered">' +
+      topics.map((_, i) => textBlock(i, true)).join('') + '</div>'
+  }
+  return spread(id)
+}
+
+function bindSpread(article, id) {
+  const buttons = [...article.querySelectorAll('.entry button')]
+  buttons.forEach((button, index) => {
+    button.onclick = () => {
+      const before = button.getBoundingClientRect().top
+      const next = opened[id] === index ? -1 : index
+      opened[id] = next
+      buttons.forEach((item, i) => {
+        const answer = document.getElementById(item.getAttribute('aria-controls'))
+        const expanded = next === i
+        item.setAttribute('aria-expanded', expanded)
+        answer.hidden = !expanded
+        answer.querySelector('figure')?.remove()
+        if (expanded) answer.insertAdjacentHTML('afterbegin', photo(i))
+      })
+      article.querySelector('.feature').innerHTML = photo(Math.max(0, next))
+      fit()
+      const bounds = main.getBoundingClientRect()
+      const target = Math.max(bounds.top + 6, Math.min(before, bounds.bottom - 165))
+      main.scrollTop += button.getBoundingClientRect().top - target
+    }
+  })
+}
+function fit() {
+  const available = board.clientWidth - 2 * parseFloat(getComputedStyle(board).paddingLeft)
+  const columns = current === 0 ? Math.min(5, Math.max(1, Math.floor((available + 24) / (width + 24)))) : 1
+  const scale = Math.min(1, available / width)
+  board.style.gridTemplateColumns = 'repeat(' + columns + ', ' + (width*scale) + 'px)'
+  for (const page of board.querySelectorAll('.page')) {
+    page.style.width = width + 'px'
+    page.style.transform = 'scale(' + scale + ')'
+    page.parentElement.style.height = Math.ceil(page.offsetHeight * scale) + 'px'
+  }
+}
+function render() {
+  const ids = current === 0 ? [1,2,3,4,5] : [current]
+  board.replaceChildren()
+  for (const id of ids) {
+    const card = document.createElement('div')
+    if (!current) {
+      const label = document.createElement('button')
+      label.className = 'name'
+      label.textContent = id + '. ' + names[id] + ' ↗'
+      label.onclick = () => { select(id); main.focus() }
+      card.append(label)
+    }
+    card.insertAdjacentHTML('beforeend', '<div class="frame"><div class="page"><article class="v' + id +
+      '" aria-label="' + names[id] + '"><div class="content">' + composition(id) + '</div></article></div></div>')
+    board.append(card)
+    if (id === 1 || id === 5) bindSpread(card, id)
+  }
+  fit()
+}
+function select(id) {
+  current = id
+  $('#variant').value = id
+  for (const item of document.querySelectorAll('nav button')) {
+    item.setAttribute('aria-pressed', Number(item.dataset.id) === current)
+  }
+  devices.forEach(item => item.setAttribute('aria-pressed', Number(item.dataset.size) === width))
+  $('.status').textContent = names[id] + ', ' + width + ' пікселів'
+  render()
+  main.scrollTop = 0
+}
+
+for (const id of [1,2,3,4,5,0]) {
+  const tab = document.createElement('button')
+  tab.dataset.id = id
+  tab.innerHTML = (id ? '<span>0' + id + '</span>' : '') + names[id]
+  tab.onclick = () => select(id)
+  $('nav').append(tab)
+  $('#variant').add(new Option((id ? id + '. ' : '') + names[id], id))
+}
+devices.forEach(item => item.onclick = () => { width = Number(item.dataset.size); select(current) })
+$('#back').onclick = () => select((current + 5) % 6)
+$('#next').onclick = () => select((current + 1) % 6)
+$('#variant').onchange = event => select(Number(event.target.value))
+$('#photos').onchange = render
+select(current)
+new ResizeObserver(fit).observe(main)
+document.fonts.ready.then(fit)
+</script>
+</body>
+</html>

@@ -1,4 +1,5 @@
-import { defineType, defineField } from 'sanity'
+import { defineType, defineField, defineArrayMember } from 'sanity'
+import { CommunityLifeInput } from '../components/CommunityLifeInput'
 import { pastorGreeting } from './objects/pastorGreeting'
 
 // =========================================
@@ -230,68 +231,31 @@ export const homepageType = defineType({
       ],
     }),
     defineField({
-      name: 'whatYouFind',
-      title: 'Що ви знайдете',
+      name: 'communityLife',
+      title: 'Життя громади',
       type: 'array',
       group: 'whatYouFind',
-      description: 'Картки «Більше, ніж просто церква». Іконку оберіть зі списку.',
+      description: 'Три блоки по дві теми. Перетягніть блок, щоб змінити порядок разом із фото.',
+      validation: rule => rule.length(3).error('Має бути рівно три блоки'),
+      components: { input: CommunityLifeInput },
       of: [
-        {
+        defineArrayMember({
           type: 'object',
+          name: 'communityBlock',
+          title: 'Блок із двома темами',
           fields: [
             defineField({
-              name: 'icon',
-              title: 'Іконка',
-              type: 'string',
-              options: {
-                list: [
-                  { title: 'Біблія / Слово', value: 'fas fa-book-bible' },
-                  { title: 'Музика / Прославлення', value: 'fas fa-music' },
-                  { title: 'Серце / Любов', value: 'fas fa-heart' },
-                  { title: 'Допомога (руки)', value: 'fas fa-hands-helping' },
-                  { title: 'Діти / Молодь', value: 'fas fa-child' },
-                  { title: 'Відкриті двері', value: 'fas fa-door-open' },
-                  { title: 'Молитва', value: 'fas fa-pray' },
-                  { title: 'Спільнота (люди)', value: 'fas fa-users' },
-                  { title: 'Турбота (серце в руці)', value: 'fas fa-hand-holding-heart' },
-                  { title: 'Хрест', value: 'fas fa-cross' },
-                  { title: 'Голуб / Дух', value: 'fas fa-dove' },
-                  { title: 'Зірка', value: 'fas fa-star' },
-                ],
-              },
-              validation: (rule) => rule.required().error('Оберіть іконку'),
-            }),
-            defineField({
-              name: 'title',
-              title: 'Заголовок',
-              type: 'string',
-              validation: (rule) => rule.required().error("Заголовок обов'язковий"),
-            }),
-            defineField({
-              name: 'description',
-              title: 'Опис',
-              type: 'text',
-              rows: 3,
-              validation: (rule) => rule.required().error("Опис обов'язковий"),
-            }),
-            defineField({
-              name: 'image',
-              title: 'Зображення',
-              type: 'image',
+              name: 'image', title: 'Спільне фото', type: 'image',
               options: { hotspot: true },
+              description: 'Виберіть точку фокуса для квадратного кадру на телефоні.',
             }),
+            defineField({ name: 'title', title: 'Перший заголовок', type: 'string', validation: rule => rule.required().regex(/\S/) }),
+            defineField({ name: 'description', title: 'Перший опис', type: 'text', rows: 3, validation: rule => rule.required().regex(/\S/) }),
+            defineField({ name: 'secondTitle', title: 'Другий заголовок', type: 'string', validation: rule => rule.required().regex(/\S/) }),
+            defineField({ name: 'secondDescription', title: 'Другий опис', type: 'text', rows: 3, validation: rule => rule.required().regex(/\S/) }),
           ],
-          preview: {
-            select: { title: 'title', subtitle: 'description', media: 'image' },
-            prepare({ title, subtitle, media }) {
-              return {
-                title: title || 'Картка',
-                subtitle: subtitle || undefined,
-                media,
-              }
-            },
-          },
-        },
+          preview: { select: { title: 'title', subtitle: 'secondTitle', media: 'image' } },
+        }),
       ],
     }),
   ],

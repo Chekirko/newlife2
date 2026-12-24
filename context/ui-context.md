@@ -1,5 +1,13 @@
 # UI Context
 
+## Життя громади на головній
+
+У Studio відкрийте «Головна сторінка» → «Що ви знайдете» → «Життя громади». У кожному з трьох блоків змінюйте одне спільне фото, два заголовки та два описи. Щоб перемістити пару разом із фото, перетягніть цілий блок. Встановіть точку фокуса на важливій частині фото. Заголовок секції та вступ задані в компоненті.
+
+Кнопки «Телефон», «Планшет» і «Комп’ютер» показують поточну чернетку на 390, 820 і 1366 px. Повторне натискання згортає перегляд. Перевірте обидва описи й кадрування перед публікацією. Вибір із двох фото у [дослідному макеті](../docs/community-life.html) замінено одним полем на блок.
+
+На телефоні до 699 px діє Б «Фото збоку». Фото завширшки 29% стоїть праворуч, ліворуч, праворуч. Від 700 px фотографія та описи утворюють дві колонки зі зміною сторін, від 1100 px пропорція кадру 1,44. Шрифти й кольори головної, масштаб версії 3. Усі заповнені теми видно одразу. [Структура даних](architecture.md#життя-громади).
+
 ## Лист пастора на головній
 
 [Погоджена версія 2](../docs/pastor-letter-v2.html) між «Хто ми» та розкладом. Фон `#f7f8f9`, портрет у білій рамці з оливковою гілочкою, заголовок Playfair Display, текст Roboto. До 640 px портрет над текстом. На 640–1099 px портрет поруч із заголовком і вступом, абзаци й підпис під ними. Від 1100 px портрет поруч з усім листом. Без фото текст займає одну колонку.
@@ -139,7 +147,7 @@ Bright `.bg-grad` remains for decoration. Ministry card captions use an **opaque
 - `prefers-reduced-motion: reduce` damps animations/transitions globally.
 - Skip-link (`Перейти до вмісту`) targets `<main id="main-content">` in `app/(front)/layout.tsx`.
 - Header nav: active item gets `aria-current="page"` (via `usePathname()`); the "Про нас" dropdown is a keyboard-operable disclosure (`aria-haspopup`/`aria-expanded`, opens on click+hover, closes on Escape/blur); mobile toggle has `aria-expanded`. The closed mobile menu is inert. Escape returns focus to the toggle. Moving focus outside the header closes the menu. Decorative `<i class="fa…">` icons are `aria-hidden="true"`.
-- «Що ви знайдете» на головній зникає разом із заголовком, якщо немає карток із назвою й описом. Без фото картка показує текст без порожнього місця для зображення та без іконки при наведенні.
+- «Що ви знайдете» зникає разом із заголовком за відсутності повних пар заголовок–опис. Без фото текст займає доступну ширину.
 - Homepage FAQ uses grouped native `details` and `summary` with the first answer open initially. Without a complete question and answer, the entire section including its contact sidebar is hidden.
 - «Як нас знайти» веде на `/contact#map`. Якір стоїть на спільній сітці контактів і карти з відступом під фіксовану шапку. На телефоні спочатку видно адресу, далі йдуть інші контакти, розклад і карта. На комп’ютері адреса й карта поруч.
 - `PageHero` renders the background through `ImageWithFallback` and `next/image` (`fill priority`).

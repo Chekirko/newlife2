@@ -4,21 +4,34 @@ Read context files lazily to save tokens. If a new chat starts or you receive a 
 1. PROACTIVELY read ONLY `context/progress-tracker.md` to understand the current phase and next steps.
 2. Read the other files (`architecture.md`, `ui-context.md`, `code-standards.md`, `project-overview.md`) ONLY IF your task specifically touches those domains (e.g., UI changes, new database schemas, etc.).
 
+## Обговорення та пропозиції
+
+Коли власник лише запитує ідеї, пропозиції, пояснення, дослідження чи порівняння варіантів або обговорює рішення, не запускай збірку й не оновлюй `context/progress-tracker.md`. Це правило діє для всіх тем, навіть якщо для відповіді потрібно переглянути код або сайт. Якщо власник прямо просить виконати одну з цих дій, виконай лише запитану дію.
+
 ## Пропозиції щодо дизайну сайту
 
 Коли власник запитує про дизайн, попередні пропозиції, ознаки AI-слопу чи вибір пункту на сесію, після трекера відкрий [покажчик дизайну](docs/design/README.md) і потрібний файл за сторінкою або назвою елемента. Дотримуйся описаного там порядку роботи. На загальний запит запропонуй 2–3 актуальні пункти й порекомендуй один. Для конкретної сторінки покажи її пропозиції, для окремого елемента — лише відповідний пункт із варіантами й останніми рішеннями власника.
 
-Запит про ідеї — це обговорення. Змінюй сайт тільки в межах доручення власника. Вибір одного пункту не означає погодження всього каталогу. Після рішення збережи його з датою й станом біля відповідного коду в `docs/design/`, а в трекері залиш коротке посилання для наступної сесії.
+Запит про ідеї — це обговорення. Змінюй сайт тільки в межах доручення власника. Вибір одного пункту не означає погодження всього каталогу. Після рішення збережи його з датою й станом біля відповідного коду в `docs/design/`. Коротке посилання в трекері залиш після впровадження або на пряме прохання власника.
+
+### Принципи дизайну й порівняння ескізів
+
+1. Перед ескізом або зміною оглянь сторінку цілком. Звір її з [UI-контекстом](context/ui-context.md), [глобальними стилями](app/globals.css), чинними компонентами та рішеннями власника. Врахуй сусідні секції, їхні фони, заголовки, відступи й дії.
+2. Використовуй дизайн-систему сайту та [погоджені зразки Larexa](docs/branch-review-2026-12-13.md). Відтворюй чинні кольори, ролі шрифтів, контейнер, сітку й відступи. Для автономного ескізу звір значення зі стилями сайту. Відхилення обґрунтуй і запропонуй окремо. Оформлення «Листа» чи «Літопису» не стає загальним правилом автоматично.
+3. Перевір схожі композиції й механіки на інших сторінках. Зберігай звичну поведінку спільних елементів. Перш ніж повторити виразний прийом іншої секції, поясни, чим він корисний саме тут.
+4. Окремо продумай телефон, планшет в обох орієнтаціях і комп’ютер. Перевір читабельність, кадрування, порядок змісту та взаємодію. Для компактності спершу зміни компонування. Не зменшуй шрифт і не прибирай зміст заради показника висоти.
+5. Показуй ескіз на тлі сусідніх секцій чинної сторінки. Дай змогу порівняти з поточним блоком на однаковій ширині, з однаковими текстами й фото. Позначай демонстраційні матеріали.
+6. Перевіряй перевагу кожного варіанта за метою зміни. Якщо важлива довжина сторінки, виміряй висоту чинного блоку й ескізів за однакових умов. Для прихованого вмісту окремо вкажи, що потрібно зробити, щоб побачити решту. Відрізняй виміряне від припущень.
 
 ## Rules
 
 - **CRITICAL (Karpathy Coder)** Before writing, editing, or reviewing any code, you MUST read [karpathy-coder](.agents/skills/karpathy-coder/SKILL.md) and apply its four principles. This includes a one-line change in a single file. Load any other skills required by the task as well.
 - **CRITICAL (Lazy Skill Loading)**: Before implementing any task, check the **Skill Registry** table below. If your task matches a trigger domain, you MUST read the corresponding `SKILL.md` file to load the skill's workflow, standards, and decision framework. Read `references/` files from the same directory ONLY when you need deep implementation patterns (e.g., JSON-LD templates, WCAG criteria details, profiling recipes). Never load all skills at once — load only what the current task requires.
-- **CRITICAL (Six-File Context System)**: You MUST automatically adhere to the Six-File Context model. At the end of EVERY completed task, you MUST autonomously update `context/progress-tracker.md` with the new state. If your implementation alters any architecture or UI conventions, update the corresponding context file(s) before concluding your turn.
+- **CRITICAL (Six-File Context System)**: Update `context/progress-tracker.md` at the end of each completed task, except for discussions and proposals as defined above. If your implementation alters any architecture or UI conventions, update the corresponding context file(s) before concluding your turn.
 - Always use `defineQuery()` from `next-sanity` for GROQ queries.
 - **CRITICAL (Package Manager)**: This is a `pnpm` workspace. NEVER use `npm` or `yarn`. Always use `pnpm install`, `pnpm run dev`, `pnpm run build`, etc.
 - **CRITICAL (Terminal Hangs)**: On Windows (Antigravity 2.0), wrap long-running terminal commands in `cmd /c` (e.g. `cmd /c "pnpm run build"`) to prevent the agent from hanging on "Running...".
-- Always run `pnpm run build` before considering any unit complete.
+- Run `pnpm run build` before considering any unit complete, except for discussions and proposals as defined above.
 - Never use PowerShell pipes for files containing Cyrillic text.
 - **CRITICAL (Weak References)**: При створенні або модифікації будь-якої Sanity-схеми, що містить `type: 'reference'` — ЗАВЖДИ додавай `weak: true`. Фронтенд-компонент, що рендерить referenced-дані, ОБОВ'ЯЗКОВО повинен мати null-guard (`{data.ref && ...}`). Див. `context/code-standards.md` → Sanity References.
 - For skill rationale and full analysis, see `skills_analysis_for_newlife2.md` (read only if needed for background context).

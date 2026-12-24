@@ -11,7 +11,7 @@ const ActionBoxFullWidth = dynamic(() => import('./components/ActionBoxFullWidth
 import { HomeHero } from './components/HomeHero'
 import { PastorGreeting } from './components/PastorGreeting'
 import { OurVision } from './components/OurVision'
-import { Ministries } from './components/Ministries'
+import { CommunityLife } from './components/CommunityLife'
 import { EventsSlider } from './components/EventsSlider'
 import { FeaturedSermon } from './components/FeaturedSermon'
 import { client } from '@/sanity/lib/client'
@@ -188,15 +188,7 @@ export default async function HomePage() {
         className="py-12"
       />
 
-      {/* WHAT YOU'LL FIND - Що ви знайдете в церкві */}
-      <Ministries
-        preTitle="Що ви знайдете"
-        title="Більше, ніж просто церква"
-        description="Церква — це місце, де кожен може знайти спільноту, підтримку та духовне зростання."
-        items={homepage.whatYouFind}
-        columns={3}
-        className="bg-gray-100"
-      />
+      <CommunityLife blocks={homepage.communityLife} />
 
       {/* NEWS - NewsSlider (після розкладу богослужінь) */}
       {newsData.length > 0 && (

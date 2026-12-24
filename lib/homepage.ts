@@ -7,7 +7,6 @@ import { HOME_HERO } from '@/lib/home-hero'
 import { initialLetter, type LetterProfile, type PastorLetter } from '@/lib/pastor-letter'
 import type { TestimonialData } from '@/app/(front)/components/TestimonialsGrid'
 import type { FAQItem } from '@/app/(front)/components/FAQSplit'
-import type { MinistryItem } from '@/app/(front)/components/Ministries'
 import { TESTIMONIALS_FALLBACK } from '@/lib/testimonials-data'
 
 type HeroData = NonNullable<NonNullable<HOMEPAGE_QUERYResult>['hero']>
@@ -24,7 +23,7 @@ export async function getHomepage(): Promise<{
   greetingProfile: LetterProfile
   testimonials: TestimonialData[]
   faq: FAQItem[]
-  whatYouFind: MinistryItem[]
+  communityLife: NonNullable<NonNullable<HOMEPAGE_QUERYResult>['communityLife']>
   featuredSermon: RawMediaItem | null
 }> {
   const data = await client.fetch<HOMEPAGE_QUERYResult>(
@@ -56,17 +55,6 @@ export async function getHomepage(): Promise<{
       answer: f.answer!,
     }))
 
-  const cmsWhatYouFind = (data?.whatYouFind ?? [])
-    .filter((w) => w?.title?.trim() && w.description?.trim())
-    .map((w): MinistryItem => ({
-      icon: w.icon ?? '',
-      title: w.title!,
-      description: w.description!,
-      image: w.image?.asset?._ref
-        ? urlFor(w.image).width(600).height(400).url()
-        : undefined,
-    }))
-
   return {
     pastorGreeting: data?.pastorGreeting ?? initialLetter,
     greetingProfile: data?.greetingProfile ?? null,
@@ -80,7 +68,7 @@ export async function getHomepage(): Promise<{
     },
     testimonials: cmsTestimonials,
     faq: cmsFaq,
-    whatYouFind: cmsWhatYouFind,
+    communityLife: data?.communityLife ?? [],
     // Manually-picked "Актуальне слово" (a weak ref → may be null if unset/deleted).
     featuredSermon: (data?.featuredSermon as RawMediaItem | null) ?? null,
   }
