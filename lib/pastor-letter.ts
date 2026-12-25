@@ -1,8 +1,7 @@
+import { paragraph, type AccentParagraph as Paragraph } from './accent-text'
 import type { Homepage, HOMEPAGE_QUERYResult } from '@/sanity/lib/sanity.types'
 
 type StoredLetter = NonNullable<Homepage['pastorGreeting']>
-// Studio stores [] for markDefs even though TypeGen infers null for blocks without annotations.
-type Paragraph = Omit<NonNullable<StoredLetter['body']>[number], 'markDefs'>
 export type PastorLetter = Omit<StoredLetter, 'heading' | 'intro' | 'body' | 'photo'> & {
   heading?: Paragraph[]
   intro?: Paragraph[]
@@ -10,16 +9,6 @@ export type PastorLetter = Omit<StoredLetter, 'heading' | 'intro' | 'body' | 'ph
   photo?: StoredLetter['photo'] | null
 }
 export type LetterProfile = NonNullable<HOMEPAGE_QUERYResult>['greetingProfile'] | null
-
-// Keys are local to their array. Studio can start an existing homepage from the same copy as the site.
-function paragraph(key: string, before: string, accent = '', after = '') {
-  return {
-    _type: 'block' as const, _key: key, style: 'normal' as const, markDefs: [],
-    children: [before, accent, after].flatMap((text, index) => text ? [{
-      _type: 'span' as const, _key: `span${index}`, text, marks: index === 1 ? ['accent'] : [],
-    }] : []),
-  }
-}
 
 export const initialLetter = {
   visible: true,

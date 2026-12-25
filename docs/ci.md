@@ -30,6 +30,7 @@ CI використовує лише публічні `NEXT_PUBLIC_SANITY_PROJEC
 
 Локальний тест галереї підхоплює `.env.local`, якщо файл існує. У CI він використовує змінні workflow. Повний перелік перевірок містить команда `test` у [package.json](../package.json). Зокрема, три перевірки інтеграцій працюють без записів у CMS, завантаження файлів на сервер або надсилання листів.
 
+- `check-our-vision.tsx` — початковий розворот, акценти, внутрішні посилання, обробка порожніх полів, два фото або одне та три ширини перегляду Studio. Використовує підміну відповіді Sanity без запису в CMS.
 - `check-gallery-input.tsx` — реальний Sanity callback `onSelectFile`, multiple picker, Select зі Studio, readOnly, ліміт 10 і вимкнені uploads.
 - `check-studio-reconnect.mjs` — patched browser dependency, віртуальний 45-секундний heartbeat, warning/error, reconnect і cleanup без очікування реальних 45 секунд.
 - `check-contact-form.ts` — серверна валідація/honeypot, HTTP contract лімітів, відмови Resend та plain-text payload. Окремий процес `tsx --conditions=react-server` для server-only модулів; mock HTTP, без mail/Redis credentials або live Redis/Lua. Конфігурація робочої форми — `docs/contact-form.md`.

@@ -1,111 +1,83 @@
-﻿import Link from 'next/link'
+import Link from 'next/link'
+import { getImageProps } from 'next/image'
+import { inline, paragraphs } from '../../../lib/accent-text'
+import { visionPath, type Vision } from '../../../lib/our-vision'
+import { hasImageAsset, urlFor } from '../../../sanity/lib/image'
 
-// =========================================
-// OUR VISION - Church vision section
-// With gradient block and images
-// =========================================
+type Photo = NonNullable<Vision['mainPhoto']>
 
-export interface OurVisionProps {
-  preTitle?: string
-  title: string
-  subtitle?: string
-  visionText: string
-  visionHighlight?: string
-  image1?: string
-  image2?: string
-  ctaText?: string
-  ctaHref?: string
-  className?: string
+function VisionPhoto({ photo, detail, previewWidth }: {
+  photo: Photo
+  detail: boolean
+  previewWidth?: number
+}) {
+  const alt = photo.alt?.trim() || ''
+  function variant(mobile: boolean) {
+    // The two frames have nearly the same aspect ratio, wider on phones.
+    const aspect = mobile ? 1.48 : 1.14
+    return getImageProps({
+      src: urlFor(photo).url(), alt, fill: true,
+      sizes: detail ? '(max-width: 699px) 49vw, (min-width: 1200px) 280px, 23vw'
+        : '(max-width: 699px) 95vw, (min-width: 1200px) 570px, 46vw',
+      loader: ({ width }) => urlFor(photo).width(width).height(Math.round(width / aspect))
+        .fit('max').auto('format').url(),
+    }).props
+  }
+  const small = variant(true)
+  const large = variant(false)
+  return (
+    <picture>
+      {!previewWidth && <source media="(max-width: 699px)" sizes={small.sizes} srcSet={small.srcSet} />}
+      <img {...(previewWidth && previewWidth < 700 ? small : large)} alt={alt} />
+    </picture>
+  )
 }
 
-export const OurVision = ({
-  preTitle,
-  title,
-  subtitle,
-  visionText,
-  visionHighlight,
-  image1 = '/images/church-worship.jpg',
-  image2 = '/images/church-community.jpg',
-  ctaText,
-  ctaHref,
-  className,
-}: OurVisionProps) => {
+export function OurVision({ vision, previewWidth }: { vision: Vision; previewWidth?: number }) {
+  const heading = paragraphs(vision.heading)[0]
+  const intro = paragraphs(vision.intro)
+  const mission = paragraphs(vision.mission)
+  if (vision.visible === false || (!heading && !intro.length && !mission.length)) return null
+
+  const photos = [vision.mainPhoto, vision.detailPhoto].filter(hasImageAsset)
+  const href = visionPath(vision.linkPath)
+  const label = vision.preTitle?.trim()
   return (
-    <section className={`py-16 lg:py-24 ${className || ''}`}>
-      <div className="container-larexa">
-        {/* Header */}
-        <div className="mb-12 max-w-3xl">
-          {preTitle && (
-            <p className="font-heading text-primary-text font-semibold tracking-wide uppercase text-sm mb-3">
-              {preTitle}
-            </p>
+    <section
+      id={previewWidth ? undefined : 'who-we-are'}
+      className="our-vision scroll-mt-[140px] lg:scroll-mt-[180px]"
+      aria-label={label || 'Хто ми'}
+    >
+      <div className={photos.length ? 'vision-layout' : 'vision-layout no-photos'}>
+        <div className="vision-lead">
+          {label && <p className="letter-label">{label}</p>}
+          {heading && <h2>{inline(heading)}</h2>}
+          {intro.map(block => <p className="vision-intro" key={block._key}>{inline(block)}</p>)}
+        </div>
+        {photos.length > 0 && (
+          <div className="vision-photos">
+            {photos.map((photo, index) => (
+              <VisionPhoto key={index} photo={photo} detail={index === 1} previewWidth={previewWidth} />
+            ))}
+          </div>
+        )}
+        <div className="vision-end">
+          {mission.length > 0 && (
+            <div className="vision-mission">
+              {vision.missionLabel?.trim() && <span>{vision.missionLabel.trim()}</span>}
+              {mission.map(block => <p key={block._key}>{inline(block)}</p>)}
+            </div>
           )}
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 mb-4 leading-tight">
-            {title}
-          </h2>
-          {subtitle && (
-            <p className="text-lg text-gray-600 leading-relaxed">
-              {subtitle}
-            </p>
-          )}
-          {ctaText && ctaHref && (
-            <Link
-              href={ctaHref}
-              className="inline-flex items-center gap-2 mt-5 text-primary-text font-semibold hover:gap-3 transition-all"
-            >
-              {ctaText}
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          {href && vision.linkText?.trim() && (
+            <Link href={href} target={previewWidth ? '_blank' : undefined} prefetch={false}>
+              <span>{vision.linkText.trim()}</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </Link>
           )}
         </div>
-
-        {/* Grid layout */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
-          {/* Image 1 */}
-          <div className="md:col-span-3">
-            <div 
-              className="h-48 md:h-full w-full rounded-lg overflow-hidden bg-cover bg-center bg-gray-200"
-              style={{ 
-                backgroundImage: `url(${image1})`,
-                minHeight: '220px'
-              }}
-            />
-          </div>
-
-          {/* Image 2 */}
-          <div className="md:col-span-3">
-            <div 
-              className="h-48 md:h-full w-full rounded-lg overflow-hidden bg-cover bg-center bg-gray-200"
-              style={{ 
-                backgroundImage: `url(${image2})`,
-                minHeight: '220px'
-              }}
-            />
-          </div>
-
-          {/* Vision block with gradient */}
-          <div className="md:col-span-6">
-            <div className="bg-grad-readable h-full w-full rounded-lg p-6 md:p-8 lg:p-12 flex items-center" style={{ minHeight: '220px' }}>
-              <div className="text-white">
-                {visionHighlight && (
-                  <span className="block text-base md:text-lg lg:text-xl font-medium mb-2 md:mb-3">
-                    {visionHighlight}
-                  </span>
-                )}
-                <h3 className="text-white text-xl md:text-2xl lg:text-3xl font-bold leading-snug">
-                  {visionText}
-                </h3>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   )
 }
-
-export default OurVision
-
-

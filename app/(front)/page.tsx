@@ -161,17 +161,7 @@ export default async function HomePage() {
       )}
 
       {/* OUR VISION - Before Pastor Greeting */}
-      <OurVision
-        preTitle="Хто ми"
-        title="Люди, які знаходять Щастя і  дарують Його іншим"
-        subtitle="Церква «Нове Життя» — це спільнота людей, які вірять у силу Божої любові та прагнуть ділитися нею з кожним."
-        visionHighlight="Наша місія —"
-        visionText="Допомагати кожній людині пізнати Бога як джерело істинного Щастя, відновлювати сім'ї та служити громаді через практичну любов, змінюючи атмосферу в Україні."
-        image1="/images/vision1.jpg"
-        image2="/images/vision2.jpg"
-        ctaText="Дізнатися більше про нас"
-        ctaHref="/about"
-      />
+      <OurVision vision={homepage.ourVision} />
 
       <PastorGreeting letter={homepage.pastorGreeting} profile={homepage.greetingProfile} />
 
