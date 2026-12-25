@@ -4,6 +4,7 @@ import { HOMEPAGE_QUERY } from '@/sanity/lib/queries'
 import type { HOMEPAGE_QUERYResult } from '@/sanity/lib/sanity.types'
 import type { RawMediaItem } from '@/lib/media'
 import { HOME_HERO } from '@/lib/home-hero'
+import { initialVision, type Vision } from '@/lib/our-vision'
 import { initialLetter, type LetterProfile, type PastorLetter } from '@/lib/pastor-letter'
 import type { TestimonialData } from '@/app/(front)/components/TestimonialsGrid'
 import type { FAQItem } from '@/app/(front)/components/FAQSplit'
@@ -19,6 +20,7 @@ function opt(value: string | null | undefined): string | undefined {
 
 export async function getHomepage(): Promise<{
   hero: HomeHeroData
+  ourVision: Vision
   pastorGreeting: PastorLetter
   greetingProfile: LetterProfile
   testimonials: TestimonialData[]
@@ -57,6 +59,7 @@ export async function getHomepage(): Promise<{
 
   return {
     pastorGreeting: data?.pastorGreeting ?? initialLetter,
+    ourVision: data?.ourVision ?? initialVision,
     greetingProfile: data?.greetingProfile ?? null,
     hero: {
       preTitle: hero ? opt(hero.preTitle) ?? '' : HOME_HERO.preTitle,

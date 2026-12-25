@@ -1,20 +1,8 @@
 import Link from 'next/link'
 import { ImageWithFallback } from '../../../components/ui/ImageWithFallback'
 import type { LetterProfile, PastorLetter } from '../../../lib/pastor-letter'
+import { paragraphs, inline } from '../../../lib/accent-text'
 import { hasImageAsset, urlFor } from '../../../sanity/lib/image'
-
-type TextBlocks = PastorLetter['body']
-
-// These three small fields accept only spans and the local accent mark.
-function paragraphs(blocks: TextBlocks) {
-  return (blocks ?? []).filter(block => block?.children?.some(span => span?.text?.trim()))
-}
-
-function inline(block: NonNullable<TextBlocks>[number]) {
-  return block.children?.map(span => span?.marks?.includes('accent')
-    ? <em key={span._key}>{span.text}</em>
-    : span?.text)
-}
 
 type Props = {
   letter: PastorLetter

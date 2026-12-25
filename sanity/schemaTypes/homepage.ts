@@ -1,6 +1,7 @@
 import { defineType, defineField, defineArrayMember } from 'sanity'
 import { CommunityLifeInput } from '../components/CommunityLifeInput'
 import { pastorGreeting } from './objects/pastorGreeting'
+import { ourVision } from './objects/ourVision'
 
 // =========================================
 // HOMEPAGE — singleton document holding the homepage's editable content.
@@ -14,6 +15,7 @@ export const homepageType = defineType({
   icon: () => '🏠',
   groups: [
     { name: 'hero', title: 'Перший екран', default: true },
+    { name: 'ourVision', title: 'Хто ми' },
     { name: 'pastorGreeting', title: 'Вітання пастора' },
     { name: 'featured', title: 'Актуальне слово' },
     { name: 'testimonials', title: 'Свідчення' },
@@ -21,6 +23,7 @@ export const homepageType = defineType({
     { name: 'whatYouFind', title: 'Що ви знайдете' },
   ],
   fields: [
+    ourVision,
     pastorGreeting,
     defineField({
       name: 'featuredSermon',

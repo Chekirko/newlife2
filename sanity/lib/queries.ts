@@ -66,6 +66,11 @@ export const PAGE_HEROES_QUERY = defineQuery(`
 /** Editable homepage singleton. */
 export const HOMEPAGE_QUERY = defineQuery(`
   *[_type == "homepage"][0]{
+    ourVision{
+      ...,
+      "mainPhoto": select(defined(mainPhoto.asset->_id) => mainPhoto),
+      "detailPhoto": select(defined(detailPhoto.asset->_id) => detailPhoto)
+    },
     pastorGreeting{
       ...,
       "photo": select(defined(photo.asset->_id) => photo)

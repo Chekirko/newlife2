@@ -1,18 +1,7 @@
-import { defineArrayMember, defineField } from 'sanity'
-import { Accent, AccentIcon, PastorLetterInput } from '../../components/PastorLetterInput'
+import { defineField } from 'sanity'
+import { PastorLetterInput } from '../../components/PastorLetterInput'
+import { accentText as text } from './accentText'
 import { initialLetter } from '../../../lib/pastor-letter'
-
-const text = [
-  defineArrayMember({
-    type: 'block',
-    styles: [{ title: 'Текст', value: 'normal' }],
-    lists: [],
-    marks: {
-      decorators: [{ title: 'Акцент', value: 'accent', icon: AccentIcon, component: Accent }],
-      annotations: [],
-    },
-  }),
-]
 
 export const pastorGreeting = defineField({
   type: 'object',

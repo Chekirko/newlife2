@@ -1,18 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button, Card, Flex, Stack, Text } from '@sanity/ui'
-import { set, useClient, type BlockDecoratorProps, type ObjectInputProps } from 'sanity'
+import { set, useClient, type ObjectInputProps } from 'sanity'
 import { defineQuery } from 'next-sanity'
 import { apiVersion } from '../env'
 import { initialLetter, type LetterProfile, type PastorLetter } from '../../lib/pastor-letter'
 import { PastorGreeting } from '../../app/(front)/components/PastorGreeting'
-
-export function AccentIcon() {
-  return <i style={{ fontFamily: 'var(--font-alt)' }}>А</i>
-}
-
-export function Accent({ children }: BlockDecoratorProps) {
-  return <em style={{ color: 'var(--color-primary-text)', fontFamily: 'var(--font-alt)', fontWeight: 600 }}>{children}</em>
-}
 
 // Resolve the current draft selection without publishing the homepage.
 const LETTER_PREVIEW_QUERY = defineQuery(`
