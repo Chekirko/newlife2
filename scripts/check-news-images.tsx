@@ -6,7 +6,8 @@ import HomePage from '@/app/(front)/page'
 import NewsPage from '@/app/(front)/news/page'
 import NewsDetailPage from '@/app/(front)/news/[slug]/page'
 import { NEWS_CATEGORIES_QUERY, NEWS_COUNT_QUERY, NEWS_PAGINATED_QUERY, NEWS_RECENT_QUERY } from '@/app/(front)/news/queries'
-import { NewsSlider } from '@/components/sections/NewsSlider'
+import { NewsMagazine, ServicePoster } from '@/app/(front)/components/HomeUpdates'
+import { serviceSchedule } from '@/lib/service-schedule'
 import { client } from '@/sanity/lib/client'
 import { NEWS_QUERY } from '@/sanity/lib/queries'
 
@@ -41,12 +42,13 @@ async function check() {
     assert.match(aside, /href="\/news\/other"/)
     for (const width of [140, 1200]) assert.equal(list.includes(`w%3D${width}`), image === photo)
     const home = await HomePage()
-    const slider = React.Children.toArray(home.props.children).find(
-      (child) => React.isValidElement(child) && child.type === NewsSlider,
+    const magazine = React.Children.toArray(home.props.children).find(
+      (child) => React.isValidElement(child) && child.type === NewsMagazine,
     )
-    assert.ok(slider)
-    const html = renderToStaticMarkup(slider)
+    assert.ok(magazine)
+    const html = renderToStaticMarkup(magazine)
     assert.match(html, /Зустріч/)
+    assert.match(html, /href="\/news\/meeting"/)
     assert.doesNotMatch(html, /placeholder\.jpg/)
     assert.equal(html.includes('0123456789abcdef'), image === photo)
     const article = await detail()
@@ -63,6 +65,32 @@ async function check() {
     assert.match(article, /Текст новини/)
   }
   news.image = null
+  assert.equal(renderToStaticMarkup(<NewsMagazine news={[]} />), '')
+  assert.match(NEWS_QUERY, /order\(publishedAt desc, _id asc\)\[0\.\.\.5\]/)
+  const stories = Array.from({ length: 5 }, (_, i) => ({
+    ...news, _id: String(i), slug: 'post-' + i, image: null, mainCategory: null, ministry: null,
+  }))
+  const journal = renderToStaticMarkup(
+    <NewsMagazine news={stories} copy={{ preTitle: 'Вісник', title: 'Життя церкви', archiveLabel: 'Архів' }} />,
+  )
+  assert.match(journal, /Вісник.*Життя церкви.*Архів/)
+  assert.deepEqual(journal.match(/href="\/news\/post-\d"/g), stories.map(item => `href="/news/${item.slug}"`))
+  assert.equal(journal.match(/Текст новини/g)?.length, 1)
+  assert.doesNotMatch(journal, /<details|<button|undefined/)
+  const address = { city: 'Борислав', street: 'вул. Тестова, 1' }
+  const empty = renderToStaticMarkup(<ServicePoster services={[]} address={address} />)
+  assert.match(empty, /Уточніть час богослужінь.*Контакти/)
+  assert.doesNotMatch(empty, /Запланувати візит/)
+  const { services } = serviceSchedule([
+    { day: 'Субота', time: '23:00', endTime: '02:00', endsNextDay: true, label: 'Молитва' },
+    { day: 'Неділя', time: '25:00' },
+  ])
+  const poster = renderToStaticMarkup(
+    <ServicePoster services={services} address={address} copy={{ title: 'Зустрічі', visitLabel: 'Завітати' }} />,
+  )
+  assert.match(poster, /Зустрічі.*Субота.*23:00.*02:00.*наступного дня.*Молитва/)
+  assert.match(poster, /Борислав, вул. Тестова, 1.*href="\/contact".*Завітати.*href="\/contact#map"/)
+  assert.doesNotMatch(poster, /25:00/)
   news.gallery = [null, broken, { ...photo, alt: 'Фото зустрічі' }]
   const gallery = await detail()
   assert.match(gallery, /alt="Фото зустрічі"/)

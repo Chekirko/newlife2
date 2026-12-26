@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Розклад і новини · Ескізи головної · Нове Життя</title>
+<link rel="stylesheet" href="home-preview/controls.css">
+</head>
+<body>
+<a class="skip-content" href="#stage">До вибраної секції</a>
+<header>
+  <div class="top">
+    <div class="brand">
+      <img src="../public/images/logo-dark.svg" alt="Нове Життя">
+      <h1>Ескізи головної</h1>
+    </div>
+    <div id="devices" role="group" aria-label="Ширина екрана"></div>
+    <label class="compact">Екран <select id="device"></select></label>
+    <button id="zoom" title="Перемкнути між масштабом 100 % і припасуванням до вікна" aria-pressed="false">Масштаб</button>
+  </div>
+  <nav class="picks" aria-label="Секції головної">
+    <div class="pick" id="schedule"></div>
+    <div class="pick" id="news"></div>
+  </nav>
+</header>
+<main id="stage">
+  <div id="sheet"><iframe title="Головна від листа пастора до частих запитань"></iframe></div>
+</main>
+<footer>
+  <span id="info" role="status" aria-live="polite"></span>
+  <span class="hint">Прокручуйте, щоб побачити сусідні секції</span>
+</footer>
+
+<!-- Локальний знімок п’яти секцій. Нові композиції використовують ті самі записи. -->
+<template id="home">
+<link rel="stylesheet" href="home-preview/site.css">
+<link rel="stylesheet" href="home-preview/variants.css">
+<main>
+<div class="pastor-letter">
+<section aria-label="Вітання пастора" class="letter-paper"><div class="letter-layout"><figure><div class="letter-crop"><img alt="Михайло Дрен" class="profile-photo" src="pastor-portrait.jpg" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0"/></div></figure><div class="letter-lead">
+<p class="letter-label">Вітання пастора</p>
+<h2>Ласкаво просимо до нашої <em>церковної родини</em></h2><p>Наша дружня команда завжди готова допомогти вам зрозуміти ваші духовні потреби та підтримати на шляху віри.</p></div><div class="letter-end"><p><em>Дорогі друзі!</em> Я вірю, що ваш візит на наш сайт — не випадковість. Бог має чудовий план для вашого життя, і ми хочемо допомогти вам відкрити його.</p><p>У церкві «Нове Життя» ви знайдете теплу атмосферу, щирі стосунки та можливість зростати духовно. Ми віримо, що разом ми можемо змінювати наше місто та світ навколо.</p><a class="letter-author" href="https://newlife2.vercel.app/team/mikhailo-dren"><strong>Михайло Дрен</strong><small>Старший пастор</small></a></div></div></section></div>
+
+<section class="p-0 py-10 bg-grad-readable pattern-overlay-2 relative py-12" id="wave"><div class="container-larexa"><div class="flex flex-wrap py-0 md:py-10 items-center"><div class="w-full lg:w-1/2 all-text-white my-10 md:mt-0 relative"><div class="text-left py-0 md:py-10 my-10">
+<p class="font-heading font-medium text-h6 leading-heading mb-2">Приєднуйтесь до нас</p>
+<h2 class="text-4xl font-normal">Розклад богослужінь</h2>
+<p class="mb-4 text-lg">Неділя 11:00 — Недільне богослужіння | Вівторок 19:00 — Вечір молитви | П'ятниця 19:00 — Вечір молитви | Субота 19:00 — Молодіжне служіння</p><a class="btn btn-white mr-4" href="https://newlife2.vercel.app/contact">Запланувати візит</a><a class="btn btn-outline-white" href="https://newlife2.vercel.app/contact#map">Як нас знайти</a></div></div></div></div><div class="absolute bottom-0 left-0 w-full hidden md:block -mb-1"><svg height="150" preserveaspectratio="none" viewbox="0 0 500 150" width="100%"><path d="M0,150 L0,40 Q250,150 500,40 L580,150 Z" fill="white"></path></svg></div></section>
+
+<section class="community-life"><div class="community-body"><div class="community-heading"><span>Що ви знайдете</span>
+<h2>Більше, ніж просто церква</h2><p>Церква — це місце, де кожен може знайти спільноту, підтримку та духовне зростання.</p></div><div>
+<div class="community-row"><picture><img alt="Зал під час богослужіння" src="../public/images/hero-church-3.jpg" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0"/></picture><div><div class="community-topic">
+<h3>Проповідь Слова Божого</h3><p>Зрозуміле викладання Біблії, яке допомагає застосувати біблійні принципи у повсякденному житті та дає відповіді на важливі питання.</p></div><div class="community-topic">
+<h3>Прославлення</h3><p>Жива музика, щирі пісні та атмосфера Божої присутності, де ви можете вільно висловити свою любов до Бога.</p></div></div></div>
+<div class="community-row"><picture><img alt="Люди в молитовному залі" src="../public/images/news6.jpg" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0"/></picture><div><div class="community-topic">
+<h3>Дружня спільнота</h3><p>Теплі стосунки, щира дружба та люди, які стануть для вас справжньою сім'єю у вірі.</p></div><div class="community-topic">
+<h3>Атмосфера прийняття</h3><p>Місце, де вас приймуть такими, якими ви є, без осуду. Божа любов для кожного.</p></div></div></div>
+<div class="community-row"><picture><img alt="Громада перед церквою під час хрещення" src="../public/images/news1.jpg" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0"/></picture><div><div class="community-topic">
+<h3>Практична допомога</h3><p>Підтримка у складних життєвих ситуаціях: душпастирська опіка, матеріальна допомога та молитвенна підтримка.</p></div><div class="community-topic">
+<h3>Робота з молоддю та дітьми</h3><p>Цікаві програми для молоді та дітей, де вони можуть розвиватися, дружити та пізнавати Бога.</p></div></div></div></div></div></section>
+
+<section class="py-16 lg:py-24 bg-gray-50" id="slider"><div class="container-larexa"><div class="max-w-3xl mx-auto text-center mb-12"><span class="text-primary-text font-semibold tracking-wide uppercase text-sm block mb-3">Останні новини</span>
+<h2 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">Що нового в церкві</h2>
+<p class="text-gray-600 text-lg mb-0">Новини та оновлення з життя нашої спільноти</p></div><div class="relative"><button aria-label="Попередня новина" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 lg:-translate-x-6 z-10 w-10 h-10 lg:w-12 lg:h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors"><svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button><div class="overflow-hidden"><div class="flex transition-transform duration-500 ease-out" style="transform:translateX(-0%)">
+<div class="flex-shrink-0 px-2 lg:px-3" style="width:33.333333333333336%"><a class="block group" href="https://newlife2.vercel.app/news/peredrizdvyana-zustrich-dlya-bagatoditnikh-rodin"><div class="bg-white rounded-xl shadow-md overflow-hidden h-full hover:shadow-xl transition-shadow duration-300"><div class="relative h-48 lg:h-52 overflow-hidden"><img alt="Передріздвяна зустріч для багатодітних родин" class="object-cover transition-transform duration-500 group-hover:scale-105" src="home-preview/news-1.webp" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0"/><span class="absolute top-3 left-3 bg-grad-readable text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">Подія</span></div><div class="p-5 lg:p-6"><div class="flex items-center gap-2 mb-2 text-sm text-gray-500 min-w-0"><time class="flex items-center gap-1 shrink-0">15 грудня 2026</time><span class="text-gray-300 shrink-0">|</span><span class="text-primary-text text-xs font-medium truncate max-w-[160px]" title="Благодійність">Благодійність</span></div>
+<h3 class="text-lg font-bold text-gray-800 mb-2 group-hover:text-primary-text transition-colors line-clamp-2">Передріздвяна зустріч для багатодітних родин</h3>
+<p class="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-0">15 грудня церква «Нове життя» у Бориславі приймала 13 сімей, у яких виховується 55 дітей. Цю зустріч ми підготували спільно з відділенням соціальної роботи Бориславського міського центру надання соціальних послуг.</p></div></div></a></div>
+<div class="flex-shrink-0 px-2 lg:px-3" style="width:33.333333333333336%"><a class="block group" href="https://newlife2.vercel.app/news/sbogodni-vidbulosya-tradiciine-svyato-podyaki"><div class="bg-white rounded-xl shadow-md overflow-hidden h-full hover:shadow-xl transition-shadow duration-300"><div class="relative h-48 lg:h-52 overflow-hidden"><img alt="Сбогодні відбулося традиційне Свято подяки" class="object-cover transition-transform duration-500 group-hover:scale-105" src="home-preview/news-2.webp" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0"/><span class="absolute top-3 left-3 bg-grad-readable text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">Богослужіння</span></div><div class="p-5 lg:p-6"><div class="flex items-center gap-2 mb-2 text-sm text-gray-500 min-w-0"><time class="flex items-center gap-1 shrink-0">11 жовтня 2026</time></div>
+<h3 class="text-lg font-bold text-gray-800 mb-2 group-hover:text-primary-text transition-colors line-clamp-2">Сбогодні відбулося традиційне Свято подяки</h3>
+<p class="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-0">Сьгодні в нашій церкві відбулося традиційне Свято подяки.
+
+Дякуйте Господу, добрий бо Він, бо повіки Його милосердя!» (Пс. 106:1)
+
+Дякуємо Богові за кожен день, за хліб на столі, за мир у душі та любов, яка нас об'єднує.</p></div></div></a></div>
+<div class="flex-shrink-0 px-2 lg:px-3" style="width:33.333333333333336%"><a class="block group" href="https://newlife2.vercel.app/news/mizhnarodnii-den-nechuyuchikh-u-nashii-cerkvi"><div class="bg-white rounded-xl shadow-md overflow-hidden h-full hover:shadow-xl transition-shadow duration-300"><div class="relative h-48 lg:h-52 overflow-hidden"><img alt="Міжнародний день нечуючих у нашій церкві" class="object-cover transition-transform duration-500 group-hover:scale-105" src="home-preview/news-3.webp" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0"/><span class="absolute top-3 left-3 bg-grad-readable text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">Богослужіння</span></div><div class="p-5 lg:p-6"><div class="flex items-center gap-2 mb-2 text-sm text-gray-500 min-w-0"><time class="flex items-center gap-1 shrink-0">27 вересня 2026</time><span class="text-gray-300 shrink-0">|</span><span class="text-primary-text text-xs font-medium truncate max-w-[160px]" title="Служіння нечуючим">Служіння нечуючим</span></div>
+<h3 class="text-lg font-bold text-gray-800 mb-2 group-hover:text-primary-text transition-colors line-clamp-2">Міжнародний день нечуючих у нашій церкві</h3>
+<p class="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-0">На сьогоднішньому ранковому богослужінні ми мали змогу зануритися в світ нечуючих і побачити їх незламну віру.</p></div></div></a></div>
+<div class="flex-shrink-0 px-2 lg:px-3" style="width:33.333333333333336%"><a class="block group" href="https://newlife2.vercel.app/news/u-nashii-cerkvi-rozpochalasya-nova-sesiya-seminariyi"><div class="bg-white rounded-xl shadow-md overflow-hidden h-full hover:shadow-xl transition-shadow duration-300"><div class="relative h-48 lg:h-52 overflow-hidden"><img alt="У нашій церкві розпочалася нова сесія семінарії!" class="object-cover transition-transform duration-500 group-hover:scale-105" src="home-preview/news-4.webp" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0"/><span class="absolute top-3 left-3 bg-grad-readable text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">Навчання</span></div><div class="p-5 lg:p-6"><div class="flex items-center gap-2 mb-2 text-sm text-gray-500 min-w-0"><time class="flex items-center gap-1 shrink-0">11 вересня 2026</time><span class="text-gray-300 shrink-0">|</span><span class="text-primary-text text-xs font-medium truncate max-w-[160px]" title="Служіння навчання та освіти">Служіння навчання та освіти</span></div>
+<h3 class="text-lg font-bold text-gray-800 mb-2 group-hover:text-primary-text transition-colors line-clamp-2">У нашій церкві розпочалася нова сесія семінарії!</h3>
+<p class="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-0">Цього разу ми занурюємося у вивчення Послання до Євреїв разом із викладачем Антоном Куксою. Це особливий час, щоб глибше пізнавати Боже Слово та зміцнюватися у вірі.</p></div></div></a></div>
+<div class="flex-shrink-0 px-2 lg:px-3" style="width:33.333333333333336%"><a class="block group" href="https://newlife2.vercel.app/news/vidkrittya-novogo-navchalnogo-roku-v-centri-indigo"><div class="bg-white rounded-xl shadow-md overflow-hidden h-full hover:shadow-xl transition-shadow duration-300"><div class="relative h-48 lg:h-52 overflow-hidden"><img alt='Відкриття нового навчального року в центрі "Індиго"' class="object-cover transition-transform duration-500 group-hover:scale-105" src="home-preview/news-5.webp" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0"/><span class="absolute top-3 left-3 bg-grad-readable text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">Садочок</span></div><div class="p-5 lg:p-6"><div class="flex items-center gap-2 mb-2 text-sm text-gray-500 min-w-0"><time class="flex items-center gap-1 shrink-0">6 вересня 2026</time><span class="text-gray-300 shrink-0">|</span><span class="text-primary-text text-xs font-medium truncate max-w-[160px]" title='Центр розвитку дітей "Індиго"'>Центр розвитку дітей "Індиго"</span></div>
+<h3 class="text-lg font-bold text-gray-800 mb-2 group-hover:text-primary-text transition-colors line-clamp-2">Відкриття нового навчального року в центрі "Індиго"</h3>
+<p class="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-0">У церкві «Нове життя» стартувало навчання для малечі! На дітей чекали перші заняття, ігри з аніматорами та солодке частування.</p></div></div></a></div>
+<div class="flex-shrink-0 px-2 lg:px-3" style="width:33.333333333333336%"><a class="block group" href="https://newlife2.vercel.app/news/molitva-za-molod-cerkvi-naperedodni-dnya-molodi"><div class="bg-white rounded-xl shadow-md overflow-hidden h-full hover:shadow-xl transition-shadow duration-300"><div class="relative h-48 lg:h-52 overflow-hidden"><img alt="Молитва за молодь церкви напередодні Дня молоді" class="object-cover transition-transform duration-500 group-hover:scale-105" src="home-preview/news-6.webp" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0"/><span class="absolute top-3 left-3 bg-grad-readable text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">Молодь</span></div><div class="p-5 lg:p-6"><div class="flex items-center gap-2 mb-2 text-sm text-gray-500 min-w-0"><time class="flex items-center gap-1 shrink-0">9 серпня 2026</time><span class="text-gray-300 shrink-0">|</span><span class="text-primary-text text-xs font-medium truncate max-w-[160px]" title="Молодіжне служіння">Молодіжне служіння</span></div>
+<h3 class="text-lg font-bold text-gray-800 mb-2 group-hover:text-primary-text transition-colors line-clamp-2">Молитва за молодь церкви напередодні Дня молоді</h3>
+<p class="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-0">Церква покликана допомагати молоді у духовному та патріотичному формуванні. Напередодні Дня молоді ми звершили особливу молитву за юнаків і дівчат нашої громади, міста та всієї України</p></div></div></a></div></div></div><button aria-label="Наступна новина" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 lg:translate-x-6 z-10 w-10 h-10 lg:w-12 lg:h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors"><svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button></div><div class="flex justify-center gap-2 mt-8"><button aria-label="Слайд 1" class="w-3 h-3 rounded-full transition-colors bg-primary"></button><button aria-label="Слайд 2" class="w-3 h-3 rounded-full transition-colors bg-gray-300 hover:bg-gray-400"></button><button aria-label="Слайд 3" class="w-3 h-3 rounded-full transition-colors bg-gray-300 hover:bg-gray-400"></button><button aria-label="Слайд 4" class="w-3 h-3 rounded-full transition-colors bg-gray-300 hover:bg-gray-400"></button></div></div></section>
+
+<section class="py-16 lg:py-24"><div class="container-larexa"><div class="flex flex-wrap -mx-4"><div class="w-full lg:w-2/3 px-4 mb-8 lg:mb-0">
+<h2 class="text-3xl mb-4">Часті запитання</h2>
+<p class="mb-6">Ми розуміємо, що перший візит до нової церкви може викликати питання. Ось відповіді на найпоширеніші з них.</p><div class="accordion">
+<details class="group accordion-item border-b border-gray-200" name="faq" open=""><summary class="accordion-header w-full cursor-pointer list-none text-left p-4 flex justify-between items-center gap-4 font-bold [&amp;::-webkit-details-marker]:hidden">Який дрес-код у церкві?<span class="shrink-0 transition-transform group-open:rotate-180">⌄</span></summary><div class="accordion-body">
+<p class="mb-0 text-gray-600">У нас немає суворого дрес-коду. Одягайтеся так, як вам комфортно. Більшість людей приходять у повсякденному одязі.</p></div></details>
+<details class="group accordion-item border-b border-gray-200" name="faq"><summary class="accordion-header w-full cursor-pointer list-none text-left p-4 flex justify-between items-center gap-4 font-bold [&amp;::-webkit-details-marker]:hidden">Де залишити дітей під час богослужіння?<span class="shrink-0 transition-transform group-open:rotate-180">⌄</span></summary><div class="accordion-body">
+<p class="mb-0 text-gray-600">У нас є дитяче служіння для різних вікових груп, яке проходить одночасно з дорослим богослужінням. Волонтери зустрінуть вас біля входу.</p></div></details>
+<details class="group accordion-item border-b border-gray-200" name="faq"><summary class="accordion-header w-full cursor-pointer list-none text-left p-4 flex justify-between items-center gap-4 font-bold [&amp;::-webkit-details-marker]:hidden">Чи є парковка біля церкви?<span class="shrink-0 transition-transform group-open:rotate-180">⌄</span></summary><div class="accordion-body">
+<p class="mb-0 text-gray-600">Так, у нас є безкоштовна парковка біля будівлі церкви. Волонтери допоможуть вам знайти місце для паркування.</p></div></details>
+<details class="group accordion-item border-b border-gray-200" name="faq"><summary class="accordion-header w-full cursor-pointer list-none text-left p-4 flex justify-between items-center gap-4 font-bold [&amp;::-webkit-details-marker]:hidden">Скільки триває богослужіння?<span class="shrink-0 transition-transform group-open:rotate-180">⌄</span></summary><div class="accordion-body">
+<p class="mb-0 text-gray-600">Недільне богослужіння зазвичай триває близько 1,5 години і включає час прославлення, проповідь та спільну молитву.</p></div></details>
+<details class="group accordion-item border-b border-gray-200" name="faq"><summary class="accordion-header w-full cursor-pointer list-none text-left p-4 flex justify-between items-center gap-4 font-bold [&amp;::-webkit-details-marker]:hidden">Чи потрібно бути членом церкви?<span class="shrink-0 transition-transform group-open:rotate-180">⌄</span></summary><div class="accordion-body">
+<p class="mb-0 text-gray-600">Ні, членство не є обов'язковим для відвідування. Ми раді всім гостям!</p></div></details></div></div><div class="w-full lg:w-1/3 px-4"><div class="bg-grad-readable rounded p-6 lg:p-8 all-text-white">
+<h3 class="text-h4">Залишились питання?</h3><p>Не знайшли відповідь? Зв'яжіться з нами, і ми з радістю допоможемо!</p><a class="btn btn-white" href="https://newlife2.vercel.app/contact">Зв'язатися</a></div></div></div></div></section>
+</main>
+</template>
+<script src="home-preview/preview.js"></script>
+</body>
+</html>

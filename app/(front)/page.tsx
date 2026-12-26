@@ -1,9 +1,5 @@
 import type { Metadata } from 'next'
-import {
-  HeroGradientImage,
-  NewsSlider,
-  LiveBanner,
-} from '@/components'
+import { LiveBanner } from '@/components'
 import dynamic from 'next/dynamic'
 const TestimonialsGrid = dynamic(() => import('./components/TestimonialsGrid').then(m => m.TestimonialsGrid))
 const FAQSplit = dynamic(() => import('./components/FAQSplit').then(m => m.FAQSplit))
@@ -15,11 +11,12 @@ import { CommunityLife } from './components/CommunityLife'
 import { EventsSlider } from './components/EventsSlider'
 import { FeaturedSermon } from './components/FeaturedSermon'
 import { client } from '@/sanity/lib/client'
-import { scheduleSummary } from '@/lib/service-schedule'
+import { ServicePoster, NewsMagazine } from './components/HomeUpdates'
 import { NEWS_QUERY } from '@/sanity/lib/queries'
 import { EVENTS_QUERY } from './queries'
 import { LATEST_SERMON_QUERY } from './media/queries'
-import type { SanityNews, SanityEvent } from '@/sanity/lib/types'
+import type { SanityEvent } from '@/sanity/lib/types'
+import type { NEWS_QUERYResult } from '@/sanity/lib/sanity.types'
 import { toMediaCard, type RawMediaItem } from '@/lib/media'
 import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import { pageUrls, SITE_URL } from '@/lib/site'
@@ -32,7 +29,7 @@ import { getLiveVideoId } from '@/lib/live-stream'
 // Using actual Larexa components
 // ============================================
 
-import { formatDate, formatEventDate, jsonLdHtml, startOfKyivDay } from '@/lib/utils'
+import { formatEventDate, jsonLdHtml, startOfKyivDay } from '@/lib/utils'
 
 export const metadata: Metadata = {
   ...pageUrls('/'),
@@ -50,7 +47,7 @@ export default async function HomePage() {
     today: startOfKyivDay(_now),
   }
   const [newsRaw, eventsRaw, settings, homepage, latestSermonRaw] = await Promise.all([
-    client.fetch<SanityNews[]>(NEWS_QUERY),
+    client.fetch<NEWS_QUERYResult>(NEWS_QUERY),
     client.fetch<SanityEvent[]>(EVENTS_QUERY, eventParams),
     getSiteSettings(),
     getHomepage(),
@@ -68,18 +65,6 @@ export default async function HomePage() {
   const liveVideoId = settings.liveStream
     ? await getLiveVideoId(settings.liveStream.channelId)
     : null
-
-  // Transform Sanity data for components
-  const newsData = newsRaw.map((n) => ({
-    _id: n._id,
-    title: n.title,
-    slug: n.slug,
-    date: formatDate(n.publishedAt),
-    mainCategory: n.mainCategory,
-    ministry: n.ministry ?? null,
-    text: n.text,
-    image: hasImageAsset(n.image) ? urlFor(n.image).width(600).height(400).url() : null,
-  }))
 
   const eventsData = eventsRaw.map((e) => ({
     _id: e._id,
@@ -165,31 +150,15 @@ export default async function HomePage() {
 
       <PastorGreeting letter={homepage.pastorGreeting} profile={homepage.greetingProfile} />
 
-      {/* SERVICE SCHEDULE - розклад богослужінь рано (коли/де — ключове для гостя) */}
-      <HeroGradientImage
-        preTitle="Приєднуйтесь до нас"
-        title="Розклад богослужінь"
-        subtitle={scheduleSummary(settings.services)}
-        primaryButtonText={settings.services.length ? 'Запланувати візит' : 'Контакти'}
-        primaryButtonHref="/contact"
-        secondaryButtonText="Як нас знайти"
-        secondaryButtonHref="/contact#map"
-        showWaveDivider={true}
-        className="py-12"
+      <ServicePoster
+        copy={homepage.servicePoster}
+        services={settings.services}
+        address={settings.address}
       />
 
       <CommunityLife blocks={homepage.communityLife} />
 
-      {/* NEWS - NewsSlider (після розкладу богослужінь) */}
-      {newsData.length > 0 && (
-        <NewsSlider
-          preTitle="Останні новини"
-          title="Що нового в церкві"
-          description="Новини та оновлення з життя нашої спільноти"
-          news={newsData}
-          className="bg-gray-50"
-        />
-      )}
+      <NewsMagazine copy={homepage.newsMagazine} news={newsRaw} />
 
       {/* TESTIMONIALS - TestimonialsGrid з Larexa */}
       {homepage.testimonials.length > 0 && (

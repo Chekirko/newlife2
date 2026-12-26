@@ -5,17 +5,15 @@ import { defineQuery } from 'next-sanity'
 // Used on multiple pages — keep centralized
 // ============================================
 
-/** All news ordered by publish date (newest first)
- *  Used on: Homepage (NewsSlider) + Ministry Detail (NewsSlider)
- */
+/** Five latest linked articles for the homepage and its Studio preview. */
 export const NEWS_QUERY = defineQuery(`
-  *[_type == "news"] | order(publishedAt desc) {
+  *[_type == "news" && slug.current != "" && defined(slug.current) && defined(title) && defined(publishedAt)]
+    | order(publishedAt desc, _id asc)[0...5] {
     _id,
     title,
     "slug": slug.current,
     publishedAt,
     mainCategory,
-    categories,
     "ministry": ministries[0]->title,
     text,
     "image": select(defined(image.asset->url) => image)
@@ -66,6 +64,8 @@ export const PAGE_HEROES_QUERY = defineQuery(`
 /** Editable homepage singleton. */
 export const HOMEPAGE_QUERY = defineQuery(`
   *[_type == "homepage"][0]{
+    servicePoster{ preTitle, title, visitLabel, mapLabel, emptyMessage, contactLabel },
+    newsMagazine{ preTitle, title, archiveLabel },
     ourVision{
       ...,
       "mainPhoto": select(defined(mainPhoto.asset->_id) => mainPhoto),

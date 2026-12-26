@@ -66,6 +66,8 @@
 .letter-lead > :first-child { margin-top: 0; }
 
 .letter-layout .letter-label,
+.news-magazine .letter-label,
+.service-poster .letter-label,
 .our-vision .letter-label {
   display: flex;
   align-items: center;
