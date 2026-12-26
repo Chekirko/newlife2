@@ -1,5 +1,7 @@
 import { defineType, defineField, defineArrayMember } from 'sanity'
 import { CommunityLifeInput } from '../components/CommunityLifeInput'
+import { PosterInput, MagazineInput } from '../components/HomeUpdatesInput'
+import { posterDefaults, magazineDefaults } from '../../lib/home-updates'
 import { pastorGreeting } from './objects/pastorGreeting'
 import { ourVision } from './objects/ourVision'
 
@@ -17,14 +19,39 @@ export const homepageType = defineType({
     { name: 'hero', title: 'Перший екран', default: true },
     { name: 'ourVision', title: 'Хто ми' },
     { name: 'pastorGreeting', title: 'Вітання пастора' },
+    { name: 'servicePoster', title: 'Афіша' },
+    { name: 'whatYouFind', title: 'Що ви знайдете' },
+    { name: 'newsMagazine', title: 'Журнал' },
     { name: 'featured', title: 'Актуальне слово' },
     { name: 'testimonials', title: 'Свідчення' },
     { name: 'faq', title: 'Часті запитання' },
-    { name: 'whatYouFind', title: 'Що ви знайдете' },
   ],
   fields: [
     ourVision,
     pastorGreeting,
+    defineField({
+      name: 'servicePoster', title: 'Афіша богослужінь', group: 'servicePoster', type: 'object',
+      description: 'Дні, час і назви зустрічей редагуйте в «Налаштування сайту» → «Розклад», адресу — у «Контактах». Порожні поля нижче використовують текст підказки.',
+      components: { input: PosterInput },
+      fields: [
+        defineField({ name: 'preTitle', title: 'Надзаголовок', type: 'string', placeholder: posterDefaults.preTitle }),
+        defineField({ name: 'title', title: 'Заголовок', type: 'string', placeholder: posterDefaults.title }),
+        defineField({ name: 'visitLabel', title: 'Кнопка візиту', type: 'string', placeholder: posterDefaults.visitLabel }),
+        defineField({ name: 'mapLabel', title: 'Посилання на карту', type: 'string', placeholder: posterDefaults.mapLabel }),
+        defineField({ name: 'emptyMessage', title: 'Повідомлення без розкладу', type: 'string', placeholder: posterDefaults.emptyMessage }),
+        defineField({ name: 'contactLabel', title: 'Кнопка без розкладу', type: 'string', placeholder: posterDefaults.contactLabel }),
+      ],
+    }),
+    defineField({
+      name: 'newsMagazine', title: 'Журнал новин', group: 'newsMagazine', type: 'object',
+      description: 'П’ять останніх публікацій надходять із розділу «Новини». Там змінюйте дату, заголовок, фото й короткий опис. Порожні поля нижче використовують текст підказки.',
+      components: { input: MagazineInput },
+      fields: [
+        defineField({ name: 'preTitle', title: 'Надзаголовок', type: 'string', placeholder: magazineDefaults.preTitle }),
+        defineField({ name: 'title', title: 'Заголовок', type: 'string', placeholder: magazineDefaults.title }),
+        defineField({ name: 'archiveLabel', title: 'Посилання на всі новини', type: 'string', placeholder: magazineDefaults.archiveLabel }),
+      ],
+    }),
     defineField({
       name: 'featuredSermon',
       title: 'Актуальне слово (проповідь)',

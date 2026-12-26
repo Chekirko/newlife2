@@ -1,0 +1,184 @@
+html{overflow:hidden}
+main{display:flow-root}
+[hidden]{display:none!important}
+.caption{padding:14px 16px;background:var(--color-gray-800);color:white;text-align:center;font:500 15px/1.5 var(--font-base)}
+#slider{overflow:clip}
+#slider [aria-pressed]{background:var(--color-gray-300);position:relative}
+#slider [aria-pressed=true]{background:var(--color-primary-text)}
+#slider [aria-pressed]::before{content:"";position:absolute;inset:-6px -4px}
+#slider button,summary{cursor:pointer}
+#slider time::before{content:"";width:12px;height:12px;border:1px solid var(--color-primary-text);border-top-width:3px;border-radius:2px}
+.plan,.edition{
+  --green:var(--color-primary-text);
+  --line:var(--color-gray-300);
+  color:var(--color-gray-800);
+  background:white;
+  padding-block:clamp(48px,5.8vw,92px);
+  font:400 clamp(16px,1.28vw,19px)/1.55 var(--font-base);
+  overflow-wrap:anywhere;
+}
+.plan :is(h2,p,ul,figure),.edition :is(h2,h3,p){margin:0}
+.plan h2,.edition h2{
+  font:700 clamp(30px,4.05vw,55px)/1.13 var(--font-heading);
+  letter-spacing:-.025em;
+  text-wrap:balance;
+  color:inherit;
+}
+.plan .container-larexa{display:grid;align-items:center;gap:0 7%}
+.plan ul{list-style:none;padding:0}
+.plan .eyebrow{
+  display:flex;align-items:center;gap:14px;margin-bottom:12px;
+  font:700 12px/1.5 var(--font-base);text-transform:uppercase;letter-spacing:.17em;color:var(--green)
+}
+.eyebrow::before{content:"";width:44px;border-top:1px solid}
+.visit,.where,.masthead{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px}
+.visit .btn{margin-bottom:0;min-height:44px;display:inline-flex;align-items:center;font-size:14px}
+.jump{
+  display:inline-flex;align-items:center;gap:10px;color:var(--green);min-height:44px;
+  font:500 16px/1.35 var(--font-base);text-decoration:none
+}
+.jump::after{content:"→" / "";font:22px Arial}
+.jump:hover,.edition article a:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.plan li{display:grid;align-items:center;gap:0 16px;grid-template-columns:1fr auto;padding:18px 0;border-top:1px solid var(--line)}
+.plan li strong{font:700 clamp(20px,1.8vw,28px)/1.3 var(--font-heading)}
+.plan li time{grid-area:1/2/3/3;font:500 clamp(26px,2.4vw,36px)/1.25 var(--font-heading);color:var(--green);font-variant-numeric:tabular-nums}
+.plan li span,.where p,.plan figcaption{color:var(--color-gray-700)}
+/* 1. Недільний час і запрошення */
+.invite .container-larexa{grid-template-columns:1fr 1fr}
+.invite .sunday{margin-top:30px;font:italic 600 clamp(22px,2vw,32px)/1.3 var(--font-alt)}
+.hour{display:block;font:600 clamp(80px,8.2vw,124px)/1.12 var(--font-heading);color:var(--green);letter-spacing:-.05em}
+.invite .where,.poster .where{grid-column:1/-1;justify-content:space-between;border-top:1px solid var(--line);padding-top:26px;margin-top:32px}
+.invite li:first-child{border:0}
+/* 2. Спільна афіша тижня */
+.poster{--green:white;--line:rgb(255 255 255 / 38%);background:var(--color-primary-text);color:white}
+.poster .eyebrow,.poster h2{justify-content:center;text-align:center}
+.poster .eyebrow::after{content:"";width:44px;border-top:1px solid}
+.poster ul{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px}
+.poster li{display:flex;flex-direction:column;padding:0 12px;text-align:center;border:0}
+.poster li+li{border-left:1px solid var(--line)}
+.poster li time{order:1;font:600 clamp(42px,4.2vw,66px)/1.3 var(--font-heading);letter-spacing:-.035em;margin:6px 0}
+.poster li span{order:2}
+.poster li strong{font:italic 600 clamp(24px,2vw,32px)/1.35 var(--font-alt)}
+.poster li span,.poster p{color:inherit}
+.poster .where{margin-top:46px}
+.poster a:focus-visible{outline-color:white}
+/* 3. Фасад і адреса */
+.facade .container-larexa{grid-template-columns:1.05fr 1fr;row-gap:24px;grid-template-rows:auto auto auto}
+.facade .container-larexa>div:first-child{grid-column:2;align-self:end}
+.facade figure{grid-area:1/1/4/2}
+.facade figure img{width:100%;aspect-ratio:1.2;object-fit:cover;object-position:56% center;border-radius:12px}
+.facade figcaption{margin-top:14px}
+.facade li{padding:15px 0}
+.facade li:last-child{border-bottom:1px solid var(--line)}
+.facade .visit{align-self:start}
+@media(max-width:1099px){
+  .facade .container-larexa{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:24px 5%}
+  .facade .container-larexa>div:first-child{grid-column:1/-1}
+  .facade figure{grid-area:2/1/4/2}
+  .facade figure img{aspect-ratio:1}
+  .facade li{padding:10px 0}
+  .invite .container-larexa{column-gap:5%}
+  .poster ul{grid-template-columns:1fr 1fr;gap:32px 0;margin-top:32px}
+  .poster li:nth-child(3){border:0}
+}
+@media(max-width:759px){
+  .plan .container-larexa{display:flex;flex-direction:column;align-items:stretch;gap:22px}
+  .plan li{padding:12px 0}
+  .plan h2,.invite{text-align:center}
+  .plan .eyebrow{justify-content:center}
+  .plan .eyebrow::after{content:"";width:44px;border-top:1px solid}
+  .plan .where{margin:0;padding-top:20px;justify-content:center;text-align:center}
+  .visit{justify-content:center;gap:8px 18px}
+  .invite .sunday{margin-top:22px}
+  .invite ul{text-align:left}
+  .invite li:first-child{border-top:1px solid var(--line)}
+  .poster ul{margin:0;gap:0}
+  .poster li{padding:18px 4px}
+  .poster li:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .poster li span{text-wrap:balance}
+  .poster li strong{font-size:22px}
+  .poster li time{font-size:36px}
+  .facade .container-larexa>div:first-child{align-self:stretch}
+  .facade figure img{aspect-ratio:2.22;border-radius:8px}
+  .facade figcaption{text-align:center}
+  .facade li{padding:10px 0}
+}
+@media(max-width:379px){
+  .poster ul{display:block}
+  .poster ul li{display:grid;grid-template-columns:1fr auto;text-align:left;border:0;border-top:1px solid var(--line);padding:12px 0}
+  .poster li time{font-size:28px}
+}
+/* Новини */
+.community-life:has(~ #slider[hidden]){background:white}
+.edition{background:var(--color-gray-100);container-type:inline-size}
+.masthead .letter-label+h2{margin-top:12px}
+.masthead{justify-content:space-between;gap:6px 22px;margin-bottom:clamp(24px,3vw,48px)}
+.edition article a{display:grid;align-content:start;color:inherit;text-decoration:none;gap:10px}
+.edition img{width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:8px}
+.byline{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--green);font:500 14px/1.45 var(--font-base)}
+.byline time{color:var(--color-gray-700);font-weight:400}
+.byline span+span{border-left:1px solid var(--color-gray-400);padding-left:12px}
+.edition h3{font:700 clamp(20px,1.65vw,26px)/1.26 var(--font-heading);text-wrap:pretty}
+.edition article p{display:none;color:var(--color-gray-700)}
+.edition article a:hover h3{color:var(--green)}
+.stories{display:grid;gap:24px 5%}
+/* 1. Найновіша публікація та чотири попередні */
+.magazine .stories{grid-template-columns:1.15fr 1fr;row-gap:18px}
+.magazine .stories article:first-child{grid-row:span 4}
+.magazine .stories article:first-child a{gap:16px}
+.magazine .stories article:first-child h3{font:600 clamp(28px,2.65vw,40px)/1.2 var(--font-alt)}
+.magazine .stories article:first-child p{display:block}
+.magazine .stories article:nth-child(n+3){padding-top:18px;border-top:1px solid var(--line)}
+.magazine article:not(:first-child) a{grid-template-columns:32% 1fr;gap:8px 20px;grid-template-rows:auto 1fr}
+.magazine article:not(:first-child) img{grid-row:1/3;aspect-ratio:1.35}
+/* 2. Хронологічні рядки */
+.paper .masthead{justify-content:center;flex-direction:column;gap:10px;margin-bottom:18px;text-align:center}
+.paper .letter-label{justify-content:center}
+.paper .letter-label::after{content:"";border-top:1px solid;flex:0 0 44px}
+.paper h2{font:600 clamp(34px,4.05vw,55px)/1.13 var(--font-alt)}
+.paper .stories{gap:0;border-top:3px double var(--color-gray-700)}
+.paper .stories a{padding:16px 0;border-bottom:1px solid var(--line);grid-template-columns:21% 1fr 12%;align-items:center;gap:4%}
+.paper .stories img{grid-column:3;grid-row:1;border-radius:3px}
+.paper .stories .byline{grid-area:1/1;display:grid;gap:2px}
+.paper .stories .byline span+span{padding:0;border:0}
+.paper .stories time{font:600 20px/1.35 var(--font-alt);margin-bottom:5px}
+.paper .stories h3{grid-area:1/2;font-size:clamp(22px,2.05vw,32px)}
+/* 3. Два великі кадри, під ними ще три */
+.report .stories{grid-template-columns:repeat(12,1fr);gap:42px 3%}
+.report .stories article{grid-column:span 4}
+.report .stories article:first-child{grid-column:span 7}
+.report .stories article:nth-child(2){grid-column:span 5}
+.report .stories img{margin-bottom:6px}
+.report .stories article:first-child img{aspect-ratio:2}
+.report .stories article:nth-child(2) img{aspect-ratio:1.4}
+@media(min-width:700px) and (max-width:1099px){
+  .magazine .stories{grid-template-columns:1fr 1fr;gap:22px 4%}
+  .magazine .stories article:first-child{grid-area:1/1/2/-1}
+  .magazine .stories article:first-child a{grid-template-columns:45% 1fr;align-content:center;gap:12px 5%}
+  .magazine .stories article:first-child img{grid-row:1/4;align-self:center}
+  .magazine .stories article:nth-child(3){padding:0;border:0}
+  .magazine .stories article:not(:first-child) a{gap:6px 14px}
+  .magazine .stories article:not(:first-child) img{aspect-ratio:1}
+  .paper .stories a{grid-template-columns:24% 1fr 16%}
+  .paper .stories time{font-size:18px}
+  .report .stories{gap:30px 4%}
+}
+@media(max-width:639px){
+  .masthead{display:block;text-align:center;margin-bottom:18px}
+}
+@media(max-width:699px){
+  .magazine .stories,.report .stories{display:flex;flex-direction:column;gap:20px}
+  .magazine .stories article:first-child a{gap:12px}
+  .magazine .stories article:nth-child(n+3){padding-top:20px}
+  .magazine .stories article:not(:first-child) a{grid-template-columns:28% 1fr;gap:6px 14px}
+  .magazine .stories article:not(:first-child) img{aspect-ratio:1}
+  .paper .stories a{grid-template-columns:1fr 27%;gap:8px 12px;padding-block:18px}
+  .paper .stories .byline{display:flex;gap:2px 10px}
+  .paper .stories .byline time{font:400 14px/1.45 var(--font-base);margin:0}
+  .paper .stories img{grid-area:1/2/3/3;aspect-ratio:1}
+  .paper .stories h3{grid-area:2/1;font-size:20px}
+  .report .stories{gap:28px}
+  .report .stories article:nth-child(n) img{aspect-ratio:1.65}
+  .report .stories article:nth-child(2),.report .stories article:nth-child(3){width:88%}
+  .report .stories article:nth-child(2){align-self:end}
+}

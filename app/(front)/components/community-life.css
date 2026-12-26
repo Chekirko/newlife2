@@ -1,7 +1,7 @@
 .community-life {
   container-type: inline-size;
   padding: 0;
-  background: var(--color-gray-100);
+  background: white;
   color: var(--color-gray-600);
   font: 400 var(--text-base)/1.6 var(--font-base);
   overflow-wrap: anywhere;

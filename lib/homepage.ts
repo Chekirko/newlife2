@@ -23,6 +23,8 @@ export async function getHomepage(): Promise<{
   ourVision: Vision
   pastorGreeting: PastorLetter
   greetingProfile: LetterProfile
+  servicePoster: NonNullable<HOMEPAGE_QUERYResult>['servicePoster']
+  newsMagazine: NonNullable<HOMEPAGE_QUERYResult>['newsMagazine']
   testimonials: TestimonialData[]
   faq: FAQItem[]
   communityLife: NonNullable<NonNullable<HOMEPAGE_QUERYResult>['communityLife']>
@@ -58,6 +60,8 @@ export async function getHomepage(): Promise<{
     }))
 
   return {
+    servicePoster: data?.servicePoster ?? null,
+    newsMagazine: data?.newsMagazine ?? null,
     pastorGreeting: data?.pastorGreeting ?? initialLetter,
     ourVision: data?.ourVision ?? initialVision,
     greetingProfile: data?.greetingProfile ?? null,
