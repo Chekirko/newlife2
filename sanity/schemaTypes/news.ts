@@ -39,7 +39,7 @@ export const newsType = defineType({
       type: 'string',
       options: { list: NEWS_CATEGORIES },
       components: { input: CategoryInput },
-      description: 'Оберіть зі списку або почніть вводити власну',
+      description: 'Виберіть рубрику каталогу або введіть власну. Після публікації вона з’явиться у фільтрі новин.',
     }),
     defineField({
       name: 'categories',
@@ -52,7 +52,7 @@ export const newsType = defineType({
         }),
       ],
       components: { input: MultiCategoryInput },
-      description: 'Оберіть кілька зі списку або додайте власні',
+      description: 'Додаткові позначки для статті. На фільтр у каталозі впливає лише основна категорія.',
     }),
     defineField({
       name: 'ministries',

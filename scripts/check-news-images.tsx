@@ -4,6 +4,7 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import HomePage from '@/app/(front)/page'
 import NewsPage from '@/app/(front)/news/page'
+import { categoryList, visibleCategories } from '@/app/(front)/news/category-list'
 import NewsDetailPage from '@/app/(front)/news/[slug]/page'
 import { NEWS_CATEGORIES_QUERY, NEWS_COUNT_QUERY, NEWS_PAGINATED_QUERY, NEWS_RECENT_QUERY } from '@/app/(front)/news/queries'
 import { NewsMagazine, ServicePoster } from '@/app/(front)/components/HomeUpdates'
@@ -15,6 +16,19 @@ Object.assign(globalThis, { React })
 Object.assign(process.env, { NODE_ENV: 'test' })
 
 async function check() {
+  assert.deepEqual(categoryList({
+    categories: ['Свята', 'Молодь', 'Свята', null, 'Богослужіння'],
+    priority: ['Немає', 'Свята', 'Свята'],
+  }), [
+    { name: '', count: 5 }, { name: 'Свята', count: 2 },
+    { name: 'Богослужіння', count: 1 }, { name: 'Молодь', count: 1 },
+  ])
+  const widths = [80, 110, 65, 150]
+  assert.deepEqual(visibleCategories(widths, 465, 20, 50, 3), [true, true, true, true])
+  assert.deepEqual(visibleCategories(widths, 350, 20, 50, 3), [true, false, false, true])
+  assert.deepEqual(visibleCategories(widths, 350, 20, 50, 0), [true, true, false, false])
+  assert.match(NEWS_PAGINATED_QUERY, /order\(publishedAt desc, _id asc\)/)
+  assert.match(NEWS_RECENT_QUERY, /order\(publishedAt desc, _id asc\)/)
   const dimensions = { width: 800, height: 600 }
   const photo = { asset: { _ref: 'image-0123456789abcdef0123456789abcdef01234567-800x600-jpg' }, dimensions }
   const broken = { asset: { _ref: 'broken' }, dimensions }
@@ -25,7 +39,7 @@ async function check() {
   mock.method(client, 'fetch', async (query: string, params?: { slug?: string }) => {
     if (params?.slug === news.slug) return news
     if (query === NEWS_COUNT_QUERY) return 1
-    if (query === NEWS_CATEGORIES_QUERY) return ['Свята']
+    if (query === NEWS_CATEGORIES_QUERY) return { categories: ['Свята', 'Соціальне служіння'] }
     if (query === NEWS_QUERY || query === NEWS_PAGINATED_QUERY) return [news]
     if (query === NEWS_RECENT_QUERY) return [news, { ...news, _id: '2', slug: 'other' }]
     return []
@@ -37,10 +51,14 @@ async function check() {
     assert.deepEqual(list.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2', '<h2', '<h2'])
     assert.doesNotMatch(list, /placeholder\.jpg/)
     assert.match(list, /href="\/news\/meeting"/)
+    assert.match(list, /class="feature-title"/)
+    assert.ok(list.includes(`/news?category=${encodeURIComponent('Соціальне служіння')}`))
+    assert.ok(list.indexOf('news-categories') < list.indexOf('<article'))
+    assert.ok(list.indexOf('news-recent') < list.indexOf('news-invite'))
     const aside = list.split('<aside')[1]
     assert.doesNotMatch(aside, /href="\/news\/meeting"/)
     assert.match(aside, /href="\/news\/other"/)
-    for (const width of [140, 1200]) assert.equal(list.includes(`w%3D${width}`), image === photo)
+    for (const width of [280, 1200]) assert.equal(list.includes(`w%3D${width}`), image === photo)
     const home = await HomePage()
     const magazine = React.Children.toArray(home.props.children).find(
       (child) => React.isValidElement(child) && child.type === NewsMagazine,

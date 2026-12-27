@@ -43,6 +43,7 @@ export function NewsPagination({ currentPage, totalPages, category }: NewsPagina
           {currentPage > 1 ? (
             <Link
               href={buildHref(currentPage - 1)}
+              aria-label="Попередня сторінка"
               className="inline-flex items-center justify-center min-w-[42px] h-[42px] px-3 rounded-lg text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 hover:border-primary hover:text-primary-text transition-all duration-200"
             >
               <i className="fas fa-chevron-left text-xs" />
@@ -58,7 +59,7 @@ export function NewsPagination({ currentPage, totalPages, category }: NewsPagina
         {getPageNumbers().map((page) => (
           <li key={page}>
             {page === currentPage ? (
-              <span className="inline-flex items-center justify-center min-w-[42px] h-[42px] px-3 rounded-lg text-sm font-semibold text-white bg-grad-readable">
+              <span aria-current="page" className="inline-flex items-center justify-center min-w-[42px] h-[42px] px-3 rounded-lg text-sm font-semibold text-white bg-grad-readable">
                 {page}
               </span>
             ) : (
@@ -77,6 +78,7 @@ export function NewsPagination({ currentPage, totalPages, category }: NewsPagina
           {currentPage < totalPages ? (
             <Link
               href={buildHref(currentPage + 1)}
+              aria-label="Наступна сторінка"
               className="inline-flex items-center justify-center min-w-[42px] h-[42px] px-3 rounded-lg text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 hover:border-primary hover:text-primary-text transition-all duration-200"
             >
               <i className="fas fa-chevron-right text-xs" />
