@@ -1,77 +1,39 @@
-import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import Link from 'next/link'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
+import { formatDate } from '@/lib/utils'
 
 interface NewsCardProps {
   title: string
   slug: string
-  date: string
-  mainCategory: string
-  text: string
+  publishedAt: string
+  mainCategory?: string | null
+  text?: string | null
   imageUrl: string | null
+  lead: boolean
+  withSidebar: boolean
 }
 
-export function NewsCard({ title, slug, date, mainCategory, text, imageUrl }: NewsCardProps) {
+export function NewsCard({ title, slug, publishedAt, mainCategory, text, imageUrl, lead, withSidebar }: NewsCardProps) {
+  const sizes = lead && withSidebar
+    ? '(max-width: 699px) 100vw, (max-width: 959px) 48vw, (max-width: 1279px) 62vw, 780px'
+    : `(max-width: 699px) 100vw, ${lead ? '48vw' : '30vw'}`
+
   return (
-    <article className="h-full rounded-xl overflow-hidden bg-white shadow-card transition-shadow duration-300 hover:shadow-hover-lg">
-      {/* Image */}
-      <div className="relative overflow-hidden" style={{ aspectRatio: '16 / 9' }}>
-        <Link href={`/news/${slug}`} aria-label={title}>
-          <ImageWithFallback
-            src={imageUrl}
-            alt={title}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 37vw"
-            className="object-cover transition-transform duration-500 hover:scale-105"
-          />
-        </Link>
-        {mainCategory && (
-          <span className="absolute top-4 left-4 bg-grad-readable text-white text-xs font-semibold px-3 py-1.5 rounded">
-            {mainCategory}
-          </span>
-        )}
-      </div>
-
-      {/* Content */}
-      <div className="p-4 sm:p-6">
-        {/* Meta */}
-        <div className="flex items-center gap-3 text-xs text-gray-500 mb-3">
-          <span className="flex items-center gap-1.5">
-            <i className="far fa-calendar-alt" />
-            {date}
-          </span>
+    <article>
+      <Link href={`/news/${slug}`} className="news-story">
+        <div className="news-photo">
+          <ImageWithFallback src={imageUrl} alt="" fill sizes={sizes} className="object-cover" />
         </div>
-
-        {/* Title */}
-        <h2 className="card-title mb-3">
-          <Link
-            href={`/news/${slug}`}
-            className="text-gray-800 hover:text-primary-text transition-colors"
-          >
-            {title}
-          </Link>
-        </h2>
-
-        {/* Excerpt */}
-        <p className="text-gray-600 text-sm leading-relaxed mb-4 line-clamp-3">
-          {text}
-        </p>
-
-        {/* Read more */}
-        <Link
-          href={`/news/${slug}`}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-primary-text hover:text-primary-text transition-colors group"
-        >
-          Читати далі
-          <svg
-            className="w-4 h-4 transition-transform group-hover:translate-x-1"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </Link>
-      </div>
+        <div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm mb-2.5">
+            {mainCategory && <span className="news-label">{mainCategory}</span>}
+            <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
+          </div>
+          <h2 className={lead ? 'feature-title' : 'subheading'}>{title}</h2>
+          {text && <p className="mt-3.5 text-gray-700">{text}</p>}
+          <span className="news-action">Читати далі <span aria-hidden="true">→</span></span>
+        </div>
+      </Link>
     </article>
   )
 }

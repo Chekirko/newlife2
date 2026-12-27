@@ -1,5 +1,6 @@
-import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import Link from 'next/link'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
+import { formatDate } from '@/lib/utils'
 
 interface RecentPost {
   _id: string
@@ -9,48 +10,27 @@ interface RecentPost {
   imageUrl: string | null
 }
 
-interface SidebarRecentPostsProps {
-  posts: RecentPost[]
-}
-
-import { formatDate } from '@/lib/utils'
-
-export function SidebarRecentPosts({ posts }: SidebarRecentPostsProps) {
-  if (posts.length === 0) return null
+export function SidebarRecentPosts({ posts }: { posts: RecentPost[] }) {
+  if (!posts.length) return null
 
   return (
-    <div className="mb-8">
-      <h2 className="card-title sidebar-title mb-4">
-        Останні новини
-      </h2>
-      <div className="space-y-4">
-        {posts.map((post) => (
-          <div key={post._id} className="flex gap-3 group">
-            {/* Thumbnail */}
-            <div className="relative w-[70px] h-[70px] flex-shrink-0 rounded-lg overflow-hidden">
-              <ImageWithFallback
-                src={post.imageUrl}
-                alt={post.title}
-                fill
-                sizes="70px"
-                className="object-cover transition-transform duration-300 group-hover:scale-110"
-              />
+    <aside className="news-recent" aria-labelledby="news-recent-title">
+      <h2 id="news-recent-title" className="card-title sidebar-title mb-4">Останні новини</h2>
+      <div className="news-thumbnails">
+        {posts.map(post => (
+          <Link key={post._id} href={`/news/${post.slug}`}>
+            <div className="news-photo">
+              <ImageWithFallback src={post.imageUrl} alt="" fill sizes="(max-width: 699px) 30vw, 110px" className="object-cover" />
             </div>
-            {/* Details */}
-            <div className="flex-1 min-w-0">
-              <Link
-                href={`/news/${post.slug}`}
-                className="text-sm font-medium text-gray-800 hover:text-primary-text transition-colors leading-snug line-clamp-2 block"
-              >
-                {post.title}
-              </Link>
-              <p className="text-xs text-gray-500 mt-1">
+            <div>
+              <strong className="block font-medium leading-snug">{post.title}</strong>
+              <time className="block text-sm text-gray-600 mt-1.5" dateTime={post.publishedAt}>
                 {formatDate(post.publishedAt)}
-              </p>
+              </time>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
-    </div>
+    </aside>
   )
 }

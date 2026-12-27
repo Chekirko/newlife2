@@ -16,8 +16,10 @@ import type { SanityNews } from '@/sanity/lib/types'
 import { NewsCard } from './components/NewsCard'
 import { NewsPagination } from './components/NewsPagination'
 import { SidebarRecentPosts } from './components/SidebarRecentPosts'
-import { SidebarCategories } from './components/SidebarCategories'
+import { NewsCategories } from './components/NewsCategories'
 import Link from 'next/link'
+
+import { categoryList } from './category-list'
 
 export const revalidate = 60 // Revalidate page every 60 seconds
 
@@ -32,163 +34,71 @@ export async function generateMetadata({ searchParams }: ListPageProps): Promise
 
 const ITEMS_PER_PAGE = 6
 
-
-
-import { formatDate } from '@/lib/utils'
-
-// Sidebar recent post shape (after urlFor transform)
-interface RecentPostTransformed {
-  _id: string
-  title: string
-  slug: string
-  publishedAt: string
-  imageUrl: string | null
-}
-
 export default async function NewsPage({ searchParams }: ListPageProps) {
   const { currentPage, category, firstPage } = listPagination('/news', await searchParams)
   const start = (currentPage - 1) * ITEMS_PER_PAGE
-  const end = start + ITEMS_PER_PAGE
-  const count = client.fetch<number>(NEWS_COUNT_QUERY, { category: category || '' })
+  const filter = { category: category || '' }
+  const count = client.fetch<number>(NEWS_COUNT_QUERY, filter)
   if (currentPage > 1 && start >= await count) redirect(firstPage)
 
-  // Parallel fetches
-  const [newsRaw, totalCount, recentRaw, categories, heroes] = await Promise.all([
-    client.fetch<SanityNews[]>(NEWS_PAGINATED_QUERY, {
-      start,
-      end,
-      category: category || '',
-    }),
+  const [news, totalCount, recent, archive, heroes] = await Promise.all([
+    client.fetch<SanityNews[]>(NEWS_PAGINATED_QUERY, { ...filter, start, end: start + ITEMS_PER_PAGE }),
     count,
-    client.fetch<Array<{
-      _id: string
-      title: string
-      slug: string
-      publishedAt: string
-      image: SanityNews['image'] | null
-    }>>(NEWS_RECENT_QUERY),
-    client.fetch<string[]>(NEWS_CATEGORIES_QUERY),
+    client.fetch<Pick<SanityNews, '_id' | 'title' | 'slug' | 'publishedAt' | 'image'>[]>(NEWS_RECENT_QUERY),
+    client.fetch(NEWS_CATEGORIES_QUERY),
     getPageHeroes(),
   ])
+  if (currentPage > 1 && !news.length) redirect(firstPage)
 
-  if (currentPage > 1 && !newsRaw.length) redirect(firstPage)
-  const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE)
-
-  // Transform recent posts for sidebar
-  const otherPosts = recentRaw.filter(p => !newsRaw.some(item => item._id === p._id))
-  const recentPosts: RecentPostTransformed[] = otherPosts.map((p) => ({
-    _id: p._id,
-    title: p.title,
-    slug: p.slug,
-    publishedAt: p.publishedAt,
-    imageUrl: hasImageAsset(p.image)
-      ? urlFor(p.image).width(140).height(140).url()
-      : null,
-  }))
+  const recentPosts = recent
+    .filter(post => !news.some(item => item._id === post._id))
+    .slice(0, 4)
+    .map(post => ({
+      ...post,
+      imageUrl: hasImageAsset(post.image) ? urlFor(post.image).width(280).height(246).url() : null,
+    }))
 
   return (
     <>
-      {/* Hero */}
       <PageHero
         title="Новини"
         backgroundImage={heroes.newsHero}
-        breadcrumbs={[
-          { label: 'Головна', href: '/' },
-          { label: 'Новини' },
-        ]}
+        breadcrumbs={[{ label: 'Головна', href: '/' }, { label: 'Новини' }]}
       />
-
-      {/* Content + Sidebar */}
-      <section className="pb-0">
+      <section className="news-archive">
         <div className="container-larexa">
-          <div className="flex flex-wrap -mx-4">
-            {/* -------- MAIN CONTENT (9 col) -------- */}
-            <div className="w-full md:w-3/4 px-4">
-              {/* Active category badge */}
-              {category && (
-                <div className="mb-6 flex items-center gap-3">
-                  <span className="text-sm text-gray-500">Фільтр:</span>
-                  <span className="bg-grad-readable text-white text-sm font-semibold px-4 py-1.5 rounded-full">
-                    {category}
-                  </span>
-                  <Link
-                    href="/news"
-                    className="text-sm text-gray-500 hover:text-red-500 transition-colors"
-                    title="Скинути фільтр"
-                  >
-                    <i className="fas fa-times" /> Скинути
-                  </Link>
+          <NewsCategories categories={categoryList(archive)} activeCategory={category || ''} />
+          <div className={`news-edition${recentPosts.length ? ' has-recent' : ''}`}>
+            <div className="news-list">
+              {news.length ? news.map((item, index) => (
+                <NewsCard
+                  key={item._id}
+                  title={item.title}
+                  slug={item.slug}
+                  publishedAt={item.publishedAt}
+                  mainCategory={item.mainCategory}
+                  text={item.text}
+                  lead={index === 0}
+                  withSidebar={recentPosts.length > 0}
+                  imageUrl={hasImageAsset(item.image) ? urlFor(item.image).width(1200).height(675).url() : null}
+                />
+              )) : (
+                <div className="text-center py-12">
+                  <h2 className="card-title mb-2">Новин не знайдено</h2>
+                  <p>{category ? `Немає новин у категорії «${category}».` : 'Скоро тут з’являться нові публікації.'}</p>
+                  {category && <Link className="news-action" href="/news">Скинути фільтр</Link>}
                 </div>
               )}
-
-              {/* News grid */}
-              {newsRaw.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-                {newsRaw.map((n) => (
-                  <NewsCard
-                    key={n._id}
-                    title={n.title}
-                    slug={n.slug}
-                    date={formatDate(n.publishedAt)}
-                    mainCategory={n.mainCategory}
-                    text={n.text}
-                    imageUrl={
-                      hasImageAsset(n.image)
-                        ? urlFor(n.image).width(1200).height(675).url()
-                        : null
-                    }
-                  />
-                ))}
-                </div>
-              ) : (
-                <div className="text-center py-20">
-                  <i className="far fa-newspaper text-5xl text-gray-300 mb-4 block" />
-                  <h2 className="card-title mb-2">
-                    Новин не знайдено
-                  </h2>
-                  <p className="text-gray-500">
-                    {category
-                      ? `Немає новин у категорії «${category}».`
-                      : 'Скоро тут з\'являться нові публікації.'}
-                  </p>
-                </div>
-              )}
-
-              {/* Pagination */}
-              <NewsPagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                category={category}
-              />
+              <NewsPagination currentPage={currentPage} totalPages={Math.ceil(totalCount / ITEMS_PER_PAGE)} category={category} />
             </div>
-
-            {/* -------- SIDEBAR (3 col) -------- */}
-            <aside className="w-full md:w-1/4 px-4 mb-8 md:mb-0">
-              {/* Categories */}
-              <SidebarCategories
-                categories={categories}
-                activeCategory={category}
-              />
-
-              {/* Recent posts */}
-              <SidebarRecentPosts posts={recentPosts} />
-
-              {/* CTA box */}
-              <div
-                className="bg-grad-readable rounded-xl p-6 text-white text-center"
-              >
-                <h2 className="card-title text-white mb-2">Маєте новину?</h2>
-                <p className="text-white text-sm mb-4">
-                  Якщо у вас є цікава новина або свідчення — напишіть нам!
-                </p>
-                <Link
-                  href="/contact"
-                  className="inline-block bg-white text-gray-800 font-semibold text-sm px-5 py-2.5 rounded-lg hover:bg-gray-100 transition-colors"
-                >
-                  Написати нам
-                </Link>
-              </div>
-            </aside>
+            <SidebarRecentPosts posts={recentPosts} />
+          </div>
+          <div className="news-invite">
+            <div>
+              <h2 className="card-title mb-1.5">Маєте новину?</h2>
+              <p className="text-gray-700">Якщо у вас є цікава новина або свідчення — напишіть нам!</p>
+            </div>
+            <Link href="/contact" className="news-action">Написати нам <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>

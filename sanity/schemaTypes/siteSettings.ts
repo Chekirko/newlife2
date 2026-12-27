@@ -22,6 +22,7 @@ export const siteSettingsType = defineType({
     { name: 'contacts', title: 'Контакти' },
     { name: 'schedule', title: 'Розклад' },
     { name: 'live', title: 'Трансляція' },
+    { name: 'news', title: 'Новини' },
     { name: 'social', title: 'Соцмережі' },
     { name: 'seo', title: 'SEO / OG' },
   ],
@@ -47,6 +48,15 @@ export const siteSettingsType = defineType({
       group: 'general',
     }),
 
+    defineField({
+      name: 'newsCategoryOrder',
+      group: 'news',
+      title: 'Перші рубрики в каталозі новин',
+      type: 'array',
+      of: [{ type: 'string' }],
+      description: 'Введіть точні назви основних категорій і перетягніть їх у потрібному порядку. Решта з’являться за абеткою. Рубрики без опублікованих новин не показуються.',
+      validation: (rule) => rule.unique(),
+    }),
     defineField({
       name: 'email',
       title: 'Email',
