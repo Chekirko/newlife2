@@ -55,8 +55,8 @@ export function PastorGreeting({ letter, profile, preview }: Props) {
             </figure>
           )}
           <div className="letter-lead">
-            {letter.preTitle?.trim() && <p className="letter-label">{letter.preTitle.trim()}</p>}
-            {heading && <h2>{inline(heading)}</h2>}
+            {letter.preTitle?.trim() && <span className="section-label">{letter.preTitle.trim()}</span>}
+            {heading && <h2 className="section-title mb-0">{inline(heading)}</h2>}
             {intro.map(block => <p key={block._key}>{inline(block)}</p>)}
           </div>
           <div className="letter-end">

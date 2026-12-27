@@ -24,7 +24,7 @@ async function check() {
   mock.method(client, 'fetch', async () => data)
   const home = await getHomepage()
   const html = render(home.pastorGreeting, home.greetingProfile)
-  assert.match(html, /<h2>Ласкаво просимо до нашої <em>церковної родини<\/em><\/h2>/)
+  assert.match(html, /<h2 class="section-title\b[^"]*">Ласкаво просимо до нашої <em>церковної родини<\/em><\/h2>/)
   assert.match(html, /<em>Дорогі друзі!<\/em> Я вірю/)
   assert.match(html, /href="\/team\/mikhailo-dren"/)
   assert.match(html, /Михайло Дрен<\/strong><small>Старший пастор/)

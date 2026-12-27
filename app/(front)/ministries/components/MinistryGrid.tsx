@@ -31,11 +31,9 @@ export const MinistryGridSection = ({
       <div className="container-larexa">
         {(preTitle || title || description) && (
           <div className="max-w-3xl mx-auto text-center mb-10">
-            <div className="title">
-              {preTitle && <span className="pre-title">{preTitle}</span>}
-              {title && <h2>{title}</h2>}
-              {description && <p className="mb-0">{description}</p>}
-            </div>
+            {preTitle && <span className="section-label section-label-center">{preTitle}</span>}
+            {title && <h2 className="section-title mb-4">{title}</h2>}
+            {description && <p className="section-intro mb-0">{description}</p>}
           </div>
         )}
 

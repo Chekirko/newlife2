@@ -157,10 +157,9 @@ export const aboutPageType = defineType({
             }),
             defineField({
               name: 'featured',
-              title: 'Виділити (градієнт)',
+              title: 'Попереднє виділення картки',
               type: 'boolean',
-              description: 'Одна картка підсвічується бренд-градієнтом.',
-              initialValue: false,
+              hidden: true, // Keep stored values readable. All cards now use the gradient.
             }),
           ],
           preview: {

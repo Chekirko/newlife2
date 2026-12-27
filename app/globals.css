@@ -5,6 +5,7 @@
 @import "./(front)/components/our-vision.css";
 @import "./(front)/components/community-life.css";
 @import "./(front)/components/home-updates.css";
+@import "./headings.css";
 
 /* =========================================
    TAILWIND v4 THEME CONFIGURATION
@@ -52,8 +53,9 @@
 
   /* ===== FONTS ===== */
   --font-base: 'Roboto', sans-serif;
-  --font-heading: 'Poppins', sans-serif;
-  --font-alt: 'Playfair Display', serif;
+  --font-numeric: 'Poppins', sans-serif;
+  --font-heading: 'Playfair Display', serif;
+  --font-alt: var(--font-heading);
 
   /* ===== FONT SIZES ===== */
   --text-xs: 0.8125rem;
@@ -201,7 +203,7 @@
   h5,
   h6 {
     font-family: var(--font-heading);
-    font-weight: 500;
+    font-weight: 600;
     line-height: var(--leading-heading);
     color: var(--color-gray-800);
     margin-bottom: 0.5rem;
@@ -418,28 +420,6 @@
   .container-larexa {
     @apply mx-auto px-4;
     @apply sm:max-w-[96%] md:max-w-[94%] lg:max-w-[94%] xl:max-w-[1140px] 2xl:max-w-[1200px];
-  }
-
-  /* Title Section */
-  .title {
-    @apply pb-8;
-  }
-
-  .title h2 {
-    @apply text-4xl font-bold mb-2;
-  }
-
-  .title .pre-title {
-    font-family: var(--font-alt);
-    @apply text-2xl italic mb-2 block;
-  }
-
-  .title.text-center p {
-    @apply px-0 lg:px-20;
-  }
-
-  .title.title-light * {
-    @apply text-white opacity-90;
   }
 
   /* Divider */
@@ -1678,10 +1658,6 @@
     @apply py-16;
     background-color: var(--color-gray-800);
     color: var(--color-gray-400);
-  }
-
-  .footer-title {
-    @apply text-white font-bold text-lg mb-6;
   }
 
   .footer-links {

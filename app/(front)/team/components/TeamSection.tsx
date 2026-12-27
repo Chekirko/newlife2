@@ -17,10 +17,10 @@ export function TeamSection({ preTitle, title, members, subtitleField, bgClass =
       <div className="container-larexa">
         {/* Section heading */}
         <div className="text-center mb-12">
-          <span className="gradient-text text-sm font-semibold uppercase tracking-wider">
+          <span className="section-label section-label-center">
             {preTitle}
           </span>
-          <h2 className="text-2xl lg:text-3xl font-bold text-gray-800 font-heading mt-2">
+          <h2 className="section-title">
             {title}
           </h2>
         </div>

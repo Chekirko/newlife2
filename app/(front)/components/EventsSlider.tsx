@@ -99,17 +99,17 @@ export const EventsSlider = ({
           {(preTitle || title || description) && (
             <div className="max-w-3xl mx-auto text-center mb-12">
               {preTitle && (
-                <span className="text-primary-text font-semibold tracking-wide uppercase text-sm block mb-3">
+                <span className="section-label section-label-center">
                   {preTitle}
                 </span>
               )}
               {title && (
-                <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">
+                <h2 className="section-title mb-4">
                   {title}
                 </h2>
               )}
               {description && (
-                <p className="text-gray-600 text-lg mb-0">{description}</p>
+                <p className="section-intro mb-0">{description}</p>
               )}
             </div>
           )}
@@ -135,7 +135,7 @@ export const EventsSlider = ({
               {/* Content */}
               <div className="p-8 lg:p-12 flex flex-col justify-center">
                 <span className="text-primary-text font-medium mb-2">{event.date}</span>
-                <h3 className="text-2xl lg:text-3xl font-bold text-gray-800 mb-4">
+                <h3 className="feature-title mb-4">
                   {event.title}
                 </h3>
                 <p className="text-gray-600 mb-6 text-lg">{event.description}</p>
@@ -164,17 +164,17 @@ export const EventsSlider = ({
         {(preTitle || title || description) && (
           <div className="max-w-3xl mx-auto text-center mb-12">
             {preTitle && (
-              <span className="text-primary-text font-semibold tracking-wide uppercase text-sm block mb-3">
+              <span className="section-label section-label-center">
                 {preTitle}
               </span>
             )}
             {title && (
-              <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">
+              <h2 className="section-title mb-4">
                 {title}
               </h2>
             )}
             {description && (
-              <p className="text-gray-600 text-lg mb-0">{description}</p>
+              <p className="section-intro mb-0">{description}</p>
             )}
           </div>
         )}
@@ -226,7 +226,7 @@ export const EventsSlider = ({
                       <span className="text-primary-text text-sm font-medium mb-2 block">
                         {event.date}
                       </span>
-                      <h3 className="text-xl font-bold text-gray-800 mb-3">
+                      <h3 className="card-title mb-3">
                         {event.title}
                       </h3>
                       <p className="text-gray-600 text-sm mb-4 line-clamp-2">

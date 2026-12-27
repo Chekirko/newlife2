@@ -38,7 +38,7 @@ export interface AboutValue {
   iconKey: AboutValueIcon
   title: string
   text: string
-  featured?: boolean // one card is highlighted with the brand gradient
+  featured?: boolean // Legacy Studio flag retained for existing documents.
 }
 
 export interface AboutContent {

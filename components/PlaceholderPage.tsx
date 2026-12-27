@@ -35,7 +35,7 @@ export function PlaceholderPage({
             <span className="bg-grad-readable inline-flex w-16 h-16 rounded-full items-center justify-center mb-6">
               <i className="fas fa-screwdriver-wrench text-white text-2xl" aria-hidden="true" />
             </span>
-            <h2 className="font-heading font-bold text-2xl lg:text-3xl text-gray-800 mb-3">
+            <h2 className="section-title mb-3">
               Сторінка у розробці
             </h2>
             <p className="text-gray-700 leading-relaxed mb-8">{description}</p>

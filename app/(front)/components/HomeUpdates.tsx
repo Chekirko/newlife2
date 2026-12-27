@@ -20,8 +20,8 @@ export function ServicePoster({ services, address, copy }: {
   return (
     <section className="service-poster">
       <div className="updates-body">
-        <span className="letter-label">{copy?.preTitle?.trim() || posterDefaults.preTitle}</span>
-        <h2>{copy?.title?.trim() || posterDefaults.title}</h2>
+        <span className="section-label section-label-center text-white">{copy?.preTitle?.trim() || posterDefaults.preTitle}</span>
+        <h2 className="section-title mb-0 text-white">{copy?.title?.trim() || posterDefaults.title}</h2>
         {services.length ? (
           <ul>
             {services.map(({ day, time, endTime, endsNextDay, label }, i) => (
@@ -58,8 +58,8 @@ export function NewsMagazine({ news, copy }: {
       <div className="updates-body">
         <div className="magazine-heading">
           <div>
-            <span className="letter-label">{copy?.preTitle?.trim() || magazineDefaults.preTitle}</span>
-            <h2>{copy?.title?.trim() || magazineDefaults.title}</h2>
+            <span className="section-label">{copy?.preTitle?.trim() || magazineDefaults.preTitle}</span>
+            <h2 className="section-title mb-0">{copy?.title?.trim() || magazineDefaults.title}</h2>
           </div>
           <Link className="updates-link" href="/news">{copy?.archiveLabel?.trim() || magazineDefaults.archiveLabel}</Link>
         </div>
@@ -81,7 +81,7 @@ export function NewsMagazine({ news, copy }: {
                     {mainCategory && <span>{mainCategory}</span>}
                     {ministry && <span>{ministry}</span>}
                   </div>
-                  <h3>{title}</h3>
+                  <h3 className={lead ? 'feature-title' : 'card-title'}>{title}</h3>
                   {lead && text && <p>{text}</p>}
                 </Link>
               </article>

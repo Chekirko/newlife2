@@ -45,9 +45,9 @@ export function CommunityLife({ blocks, previewWidth }: {
     <section className="community-life">
       <div className="community-body">
         <div className="community-heading">
-          <span>Що ви знайдете</span>
-          <h2>Більше, ніж просто церква</h2>
-          <p>Церква — це місце, де кожен може знайти спільноту, підтримку та духовне зростання.</p>
+          <span className="section-label section-label-center">Що ви знайдете</span>
+          <h2 className="section-title mb-4">Більше, ніж просто церква</h2>
+          <p className="section-intro">Церква — це місце, де кожен може знайти спільноту, підтримку та духовне зростання.</p>
         </div>
         <div>
           {rows.map(row => (
@@ -56,7 +56,7 @@ export function CommunityLife({ blocks, previewWidth }: {
               <div>
                 {row.topics.map((topic, index) => (
                   <div className="community-topic" key={index}>
-                    <h3>{topic.title}</h3>
+                    <h3 className="subheading">{topic.title}</h3>
                     <p>{topic.description}</p>
                   </div>
                 ))}

@@ -5,17 +5,17 @@ import { ChurchIllustration } from './ChurchIllustration'
 
 export function Beliefs({ beliefs }: { beliefs: AboutContent['beliefs'] }) {
   return (
-    <section aria-labelledby="beliefs-title" className="py-12 lg:py-18">
+    <section aria-labelledby="beliefs-title" className="@container py-12 lg:py-18">
       <div className="container-larexa grid items-start gap-x-[7%] [overflow-wrap:anywhere] min-[901px]:grid-cols-[28%_1fr]">
-        <div className="text-center min-[701px]:text-left min-[701px]:max-[901px]:grid min-[701px]:max-[901px]:grid-cols-[1fr_36%] min-[701px]:max-[901px]:items-center min-[701px]:max-[901px]:gap-x-[5%] min-[901px]:sticky min-[901px]:top-44">
+        <div className="text-center min-[640px]:text-left min-[701px]:max-[901px]:grid min-[701px]:max-[901px]:grid-cols-[1fr_36%] min-[701px]:max-[901px]:items-center min-[701px]:max-[901px]:gap-x-[5%] min-[901px]:sticky min-[901px]:top-44">
           <div>
-            <span className="block text-[14px] font-semibold tracking-wide uppercase text-primary-text">
+            <span className="section-label">
               {beliefs.preTitle}
             </span>
-            <h2 id="beliefs-title" className="font-alt text-balance text-[33px] min-[701px]:text-[clamp(42px,4vw,60px)] font-semibold leading-[1.08] my-3 min-[901px]:mb-6">
+            <h2 id="beliefs-title" className="section-title mb-4">
               {beliefs.title}
             </h2>
-            <p className="m-0 text-[16px] leading-[1.55] text-pretty text-gray-700">
+            <p className="section-intro m-0">
               Ключові істини нашого сповідання. Повне віровчення братства —{' '}
               <a
                 href="https://www.chve.org.ua/doctrine/"
@@ -35,7 +35,7 @@ export function Beliefs({ beliefs }: { beliefs: AboutContent['beliefs'] }) {
         <ul role="list" className="grid min-[701px]:grid-cols-2 gap-x-[7%]">
           {beliefs.items.map((belief) => (
             <li key={belief._key} className="border-b border-primary-text/20 py-[25px] min-[901px]:nth-[-n+2]:pt-1">
-              <h3 className="flex items-center gap-4 mb-3 text-[21px] font-bold leading-[1.2]">
+              <h3 className="flex items-center gap-4 mb-3 card-title">
                 <span className="shrink-0 text-primary-text">
                   <BeliefSymbol path={getBeliefSymbol(belief._key, belief.iconKey).path} />
                 </span>

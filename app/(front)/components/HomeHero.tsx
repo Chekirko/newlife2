@@ -37,13 +37,13 @@ export function HomeHero({ hero }: { hero: HomeHeroData }) {
       <div className="container-larexa relative text-center">
         <div className="mx-auto max-w-3xl [overflow-wrap:anywhere]">
           {hero.preTitle && (
-            <p className="mb-2 text-balance font-alt text-xl italic text-white lg:text-2xl">{hero.preTitle}</p>
+            <p className="section-label section-label-center text-white">{hero.preTitle}</p>
           )}
-          <h1 className="mb-4 text-balance text-3xl font-bold text-white lg:text-5xl xl:text-6xl">
+          <h1 className="page-title mb-4 text-white">
             {hero.title}
           </h1>
           {hero.subtitle && (
-            <p className="mx-auto mb-6 max-w-xl text-pretty text-lg text-white lg:text-xl">{hero.subtitle}</p>
+            <p className="section-intro mx-auto mb-6 max-w-xl text-white">{hero.subtitle}</p>
           )}
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a href="/contact#map" className="btn btn-grad max-w-full whitespace-normal">{hero.buttonText}</a>

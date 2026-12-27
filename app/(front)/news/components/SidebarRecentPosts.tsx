@@ -20,7 +20,7 @@ export function SidebarRecentPosts({ posts }: SidebarRecentPostsProps) {
 
   return (
     <div className="mb-8">
-      <h2 className="text-lg font-bold text-gray-800 mb-4 pb-3 border-b-2 border-primary">
+      <h2 className="card-title sidebar-title mb-4">
         Останні новини
       </h2>
       <div className="space-y-4">

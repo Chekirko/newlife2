@@ -50,7 +50,7 @@ export function ContactForm({ email }: { email: string }) {
 
   return (
     <div>
-      <h3 className="text-2xl font-heading font-bold text-gray-800 mb-2">
+      <h3 className="subheading mb-2">
         {'Зв\'язатися з нами'}
       </h3>
       <noscript>

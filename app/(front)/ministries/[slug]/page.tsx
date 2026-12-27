@@ -132,7 +132,7 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
             <aside className="w-full md:w-1/4 px-4 order-last md:order-first">
               {/* All Ministries List */}
               <div className="mb-8">
-                <h2 className="text-lg font-bold text-gray-800 mb-4 pb-3 border-b-2 border-primary">
+                <h2 className="card-title sidebar-title mb-4">
                   Інші служіння
                 </h2>
                 <ul className="space-y-1">
@@ -154,7 +154,7 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
 
               {/* Quick Contact CTA */}
               <div className="bg-grad-readable rounded-xl p-6 text-white text-center">
-                <h2 className="text-white font-bold text-lg mb-2">Хочете долучитися?</h2>
+                <h2 className="card-title text-white mb-2">Хочете долучитися?</h2>
                 <p className="text-white text-sm mb-4">
                   Зв&apos;яжіться з нами, щоб дізнатися, як приєднатися до цього служіння.
                 </p>
@@ -190,7 +190,7 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
 
               {/* Full Description */}
               <div className="max-w-none mb-8">
-                <h2 className="text-2xl lg:text-3xl font-bold text-gray-800 mb-4">
+                <h2 className="section-title mb-4">
                   {ministry.title}
                 </h2>
                 <PortableTextBody value={ministry.fullDescription} blockquote={MinistryTextQuote} />
@@ -216,7 +216,7 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
                   </div>
                   <div>
                     <p className="text-sm text-gray-500 mb-1">Відповідальний за служіння</p>
-                    <h3 className="text-lg font-bold text-gray-800 m-0 group-hover:text-primary-text transition-colors">
+                    <h3 className="card-title m-0 group-hover:text-primary-text transition-colors">
                       {leaders[0].name}
                     </h3>
                   </div>
@@ -225,7 +225,7 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
 
               {leaders.length > 1 && (
                 <div className="bg-gray-50 rounded-xl p-6 mt-8">
-                  <h3 className="font-base text-lg lg:text-xl font-bold text-gray-800 mb-5">Відповідальні за служіння</h3>
+                  <h3 className="subheading mb-5">Відповідальні за служіння</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {leaders.map((leader) => (
                       <Link
@@ -242,7 +242,7 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
                             className="object-cover"
                           />
                         </div>
-                        <h4 className="text-base font-bold text-gray-800 m-0 group-hover:text-primary-text transition-colors">
+                        <h4 className="card-title m-0 group-hover:text-primary-text transition-colors">
                           {leader.name}
                         </h4>
                       </Link>

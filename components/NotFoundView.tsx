@@ -20,12 +20,12 @@ export function NotFoundView() {
       <div className="container-larexa">
         <div className="max-w-xl mx-auto text-center">
           <p
-            className="bg-grad bg-clip-text text-transparent font-heading font-bold text-7xl lg:text-8xl leading-none"
+            className="bg-grad bg-clip-text text-transparent font-numeric font-bold text-7xl lg:text-8xl leading-none"
             aria-hidden="true"
           >
             404
           </p>
-          <h1 className="font-heading font-bold text-2xl lg:text-3xl text-gray-800 mt-4 mb-3">
+          <h1 className="page-title mt-4 mb-3">
             Сторінку не знайдено
           </h1>
           <p className="text-gray-700 leading-relaxed mb-8">

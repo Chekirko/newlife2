@@ -74,7 +74,7 @@ export function Chronicle({ events }: { events: HistoryEvent[] }) {
             <li key={event._key}>
               <div className="entry">
                 <HistoryBranch index={index} />
-                <h3 className="m-0">
+                <h3 className="card-title m-0">
                   <button
                     type="button"
                     className="toggle"

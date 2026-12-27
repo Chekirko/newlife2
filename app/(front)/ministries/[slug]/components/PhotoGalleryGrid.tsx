@@ -64,7 +64,7 @@ export function PhotoGalleryGrid({ photos, viewerPhotos = photos, title, classNa
   return (
     <div className={className}>
       {title && (
-        <h3 className="mb-6 min-[701px]:mb-8 flex flex-wrap items-center justify-center gap-3 min-[701px]:gap-[18px] font-alt text-[29px] min-[701px]:text-[39px] font-semibold italic leading-tight">
+        <h3 className="mb-6 min-[701px]:mb-8 flex flex-wrap items-center justify-center gap-3 min-[701px]:gap-[18px] feature-title">
           <span aria-hidden="true" className="flex items-center h-[55px] max-[701px]:scale-[0.82] empty:hidden">
             {prints.map(src => <AlbumPrint key={src} src={src} />)}
           </span>

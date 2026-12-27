@@ -33,7 +33,7 @@ export default async function HistoryPage() {
 
       {events.length > 0 && (
         <section aria-labelledby="chronicle-title" className="container-larexa pt-12 lg:pt-16">
-          <h2 id="chronicle-title" className="font-alt mb-9 text-center text-[clamp(32px,3.6vw,48px)] font-semibold leading-tight">
+          <h2 id="chronicle-title" className="section-title mb-9 text-center">
             Роки <em className="text-primary-text">і люди</em>
           </h2>
           <Chronicle events={events} />
@@ -44,7 +44,7 @@ export default async function HistoryPage() {
       {/* Call to action */}
       <section className="py-12 bg-white">
         <div className="container-larexa text-center max-w-3xl mx-auto">
-          <h2 className="text-2xl font-bold mb-6">Додайте свою історію до нашого шляху!</h2>
+          <h2 className="section-title mb-6">Додайте свою історію до нашого шляху!</h2>
           <Link href="/contact" className="btn btn-grad px-8 py-3 rounded hover:shadow-lg transition-shadow">
             Давайте познайомимось
           </Link>

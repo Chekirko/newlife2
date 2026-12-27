@@ -63,10 +63,10 @@ export default async function ContactPage() {
         <div className="container-larexa">
           {/* Section Title */}
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-gray-800 mb-4">
+            <h2 className="section-title mb-4">
               Як ми можемо допомогти?
             </h2>
-            <p className="text-gray-500 text-base">
+            <p className="section-intro">
               Ми завжди раді вітати нових людей. Зв&apos;яжіться з нами будь-яким зручним способом
               або завітайте на богослужіння.
             </p>
@@ -145,7 +145,7 @@ export default async function ContactPage() {
         <div className="container-larexa">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto text-center">
             <div>
-              <h2 className="font-heading font-semibold text-h5 text-gray-800 mb-2">Молитовна підтримка</h2>
+              <h2 className="card-title mb-2">Молитовна підтримка</h2>
               <p className="text-gray-500 text-sm">
                 Якщо вам потрібна молитва, напишіть на{' '}
                 <a href={`mailto:${email}`} className="text-primary-text hover:underline">
@@ -154,7 +154,7 @@ export default async function ContactPage() {
               </p>
             </div>
             <div>
-              <h2 className="font-heading font-semibold text-h5 text-gray-800 mb-2">Загальні питання</h2>
+              <h2 className="card-title mb-2">Загальні питання</h2>
               <p className="text-gray-500 text-sm">
                 Для загальних запитань або пропозицій{' '}
                 <a href={`mailto:${email}`} className="text-primary-text hover:underline">

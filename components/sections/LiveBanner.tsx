@@ -23,7 +23,7 @@ export function LiveBanner({ videoId, label }: LiveBannerProps) {
             </span>
             <span className="text-sm font-semibold uppercase tracking-wide text-red-600">Наживо</span>
           </span>
-          <h2 className="mt-1.5 text-xl font-bold text-gray-800 lg:text-2xl">{label}</h2>
+          <h2 className="subheading mt-1.5">{label}</h2>
         </div>
         <div className="mx-auto aspect-video w-full max-w-2xl overflow-hidden rounded-2xl bg-black shadow-card">
           <iframe
