@@ -6,11 +6,11 @@
 
 ## 27 грудня 2026 року
 
-**Випуск SITE-02 і ABOUT-04.** Власник погодив спільну [типографіку](ui-context.md#typography) й [зелені картки](ui-context.md#цінності-на-about) та доручив злити зміни у `master`. [Гілка випуску](https://github.com/Chekirko/newlife2/pulls?q=is%3Apr+head%3Acodex%2Fsite-headings-about-values). Міграція Sanity не потрібна.
+**Опубліковано [SITE-02](../docs/design/shared.md#site-02--заголовки-секцій-і-зелені-підкреслення) і [ABOUT-04](../docs/design/about.md#about-04--цінності-що-нас-формують).** [PR №18](https://github.com/Chekirko/newlife2/pull/18) злито в `master` на [3dde568](https://github.com/Chekirko/newlife2/commit/3dde568d1dd4281df42d7cbd34e675a7d44dc9e3). [Заголовки](ui-context.md#typography) використовують Playfair Display 600, рубрики з рискою — Roboto 700. Усі шість [карток цінностей](ui-context.md#цінності-на-about) мають зелений градієнт, білий текст, символи й номери. Поле виділення приховано в Studio. Дані Sanity збережено, міграція не потрібна.
 
-**[ABOUT-04 · Зелені картки](../docs/design/about.md#about-04--цінності-що-нас-формують).** За відгуком власника всі картки мають спільний градієнт та білий текст, символи й номери. Поле виділення приховано в Studio без зміни даних. Локальна збірка 43/43, ESLint змінених файлів і тест віровчення пройшли. У Chrome звірено кольори та сітку на 16 ширинах 320–1920 px. Без публікації.
-
-**[SITE-02](../docs/design/shared.md#site-02--заголовки-секцій-і-зелені-підкреслення) і [ABOUT-04](../docs/design/about.md#about-04--цінності-що-нас-формують) реалізовано локально.** [Спільні заголовки](ui-context.md#typography) у Playfair Display 600, рубрики Roboto з рискою. На /about збережено картки, символи у стилі віровчення, порядок Sanity та виділення. Збірка 43/43, 21 набір тестів і lint пройшли. У Chrome перевірено шрифти, один H1 та ширину заголовків у 276 поєднаннях адреси й ширини на 48 сторінках включно з 404. Наступний крок — відгук власника. Без публікації й записів у Sanity.
+- Локально пройшли збірка 43/43, ESLint і 21 набір тестів. У Chrome перевірено заголовки у 276 поєднаннях адреси й ширини на 48 сторінках включно з 404. Картки перевірено на 16 ширинах від 320 до 1920 px.
+- [Перевірки PR](https://github.com/Chekirko/newlife2/actions/runs/52129081562) і [Vercel Preview](https://vercel.com/chekirkos-projects/newlife2/8CRrWJTUT3XtYWPPx2Yyw57is8oT) пройшли. У браузері звірено шрифти на головній і «Про нас» та кольори карток.
+- [Перевірки master](https://github.com/Chekirko/newlife2/actions/runs/52129509269) і [Vercel Production](https://vercel.com/chekirkos-projects/newlife2/48Nt1UVoNCjneUP8LHmFF9mnr77D) пройшли. На публічному сайті 10 перевірених сторінок повернули HTTP 200 з одним заголовком сторінки. На [«Про нас»](https://newlife2.vercel.app/about) підтверджено стилі заголовків і розмітку шести зелених карток.
 
 ## 26 грудня 2026 року
 
