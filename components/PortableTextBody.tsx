@@ -19,17 +19,17 @@ const components = {
       <p className="text-gray-600 leading-relaxed text-base lg:text-lg mb-4">{children}</p>
     ),
     h2: ({ children }) => (
-      <h2 className="font-heading font-bold text-gray-800 text-2xl lg:text-3xl mt-10 mb-4">
+      <h2 className="feature-title mt-10 mb-4">
         {children}
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="font-heading font-bold text-gray-800 text-xl lg:text-2xl mt-8 mb-3">
+      <h3 className="subheading mt-8 mb-3">
         {children}
       </h3>
     ),
     h4: ({ children }) => (
-      <h4 className="font-heading font-semibold text-gray-800 text-lg lg:text-xl mt-6 mb-2">
+      <h4 className="card-title mt-6 mb-2">
         {children}
       </h4>
     ),

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { PageHero } from '@/components'
 import { Beliefs } from './Beliefs'
@@ -9,35 +8,17 @@ import { getSiteSettings } from '@/lib/site-settings'
 import { getAboutPage } from '@/lib/about'
 import { defaultOpenGraph, SITE_URL } from '@/lib/site'
 import { jsonLdHtml } from '@/lib/utils'
-import type { AboutValue } from '@/lib/about-data'
+import { BeliefSymbol } from '@/components/BeliefSymbol'
+import { getBeliefSymbol } from '@/lib/belief-symbols'
+import type { AboutValueIcon } from '@/lib/about-data'
 
-// Line (outline) icons for the values bento — currentColor follows the card text.
-const svgIcon = (children: ReactNode) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-9 h-9" aria-hidden="true">
-    {children}
-  </svg>
-)
-
-const VALUE_ICONS: Record<string, ReactNode> = {
-  heart: svgIcon(<path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />),
-  book: svgIcon(<path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />),
-  spirit: svgIcon(<path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" />),
-  community: svgIcon(<path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />),
-  mercy: svgIcon(<path strokeLinecap="round" strokeLinejoin="round" d="M10.05 4.575a1.575 1.575 0 1 0-3.15 0v3m3.15-3v-1.5a1.575 1.575 0 0 1 3.15 0v1.5m-3.15 0 .075 5.925m3.075.75V4.575m0 0a1.575 1.575 0 0 1 3.15 0V15M6.9 7.575a1.575 1.575 0 1 0-3.15 0v8.175a6.75 6.75 0 0 0 6.75 6.75h2.018a5.25 5.25 0 0 0 3.712-1.538l1.732-1.732a5.25 5.25 0 0 0 1.538-3.712l.003-2.024a.668.668 0 0 1 .198-.471 1.575 1.575 0 1 0-2.228-2.228 3.818 3.818 0 0 0-1.12 2.687M6.9 7.575V12m6.27 4.318A4.49 4.49 0 0 1 16.35 15m.39 3.954a3.286 3.286 0 0 1 .39-3.954" />),
-  mission: svgIcon(<path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />),
-}
-
-function ValueCard({ value }: { value: AboutValue }) {
-  const featured = value.featured
-  return (
-    <div className={`rounded-lg p-7 lg:p-8 ${featured ? 'bg-grad-readable text-white' : 'bg-white shadow-card'}`}>
-      <span className={`inline-block mb-5 ${featured ? 'text-white' : 'text-primary-text'}`}>
-        {VALUE_ICONS[value.iconKey]}
-      </span>
-      <h3 className={`text-lg font-bold mb-2 ${featured ? 'text-white' : 'text-gray-800'}`}>{value.title}</h3>
-      <p className={`text-sm leading-relaxed m-0 ${featured ? 'text-white' : 'text-gray-600'}`}>{value.text}</p>
-    </div>
-  )
+const valueSymbols: Record<AboutValueIcon, string> = {
+  heart: 'M32 57C21 49 5 39 5 25C5 11 22 6 32 21C42 6 59 11 59 25C59 39 43 49 32 57ZM11 26Q10 19 18 18M32 47V27M25 34H39M32 3V12M21 4L24 10M43 4L40 10',
+  book: getBeliefSymbol('', 'book').path,
+  spirit: getBeliefSymbol('', 'dove').path,
+  community: 'M32 9a8 8 0 1 1 0 16a8 8 0 1 1 0-16M14 19a6 6 0 1 1 0 12a6 6 0 1 1 0-12M50 19a6 6 0 1 1 0 12a6 6 0 1 1 0-12M17 51V45a15 15 0 0 1 30 0V51ZM19 36Q3 32 3 47H13M45 36Q61 32 61 47H51M24 51V43M40 51V43M22 56H42',
+  mercy: 'M5 38H16Q22 30 33 34L43 38Q46 43 40 44L28 42M45 40L55 34Q62 31 61 38L42 53Q38 56 32 55L15 51H5ZM15 38V51M34 30Q33 20 41 12M36 21Q34 7 52 6Q50 22 36 21ZM33 25Q18 25 17 11Q32 12 33 25ZM24 17L33 25',
+  mission: 'M32 8a24 24 0 1 1 0 48a24 24 0 1 1 0-48M32 8C17 19 17 45 32 56C47 45 47 19 32 8ZM8 32H56M13 18Q32 27 51 18M13 46Q32 37 51 46M32 8V56M32 2V5M32 59V62M2 32H5M59 32H62',
 }
 
 export const metadata: Metadata = {
@@ -61,11 +42,6 @@ export default async function AboutPage() {
     getSiteSettings(),
     getAboutPage(),
   ])
-
-  // Distribute values across 3 columns in order (handles any count); the middle
-  // column is offset down. `featured` styling is driven by the flag, not position.
-  const valueColumns: AboutValue[][] = [[], [], []]
-  about.values.items.forEach((v, i) => valueColumns[i % 3].push(v))
 
   const aboutJsonLd = {
     '@context': 'https://schema.org',
@@ -108,13 +84,13 @@ export default async function AboutPage() {
       <section className="py-16 lg:py-24">
         <div className="container-larexa max-w-4xl">
           <div className="text-center">
-            <span className="text-primary-text font-semibold tracking-wide uppercase text-sm mb-3 block">
+            <span className="section-label section-label-center">
               {about.whoWeAre.preTitle}
             </span>
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 mb-6 leading-tight">
+            <h2 className="section-title mb-4">
               {about.whoWeAre.heading}
             </h2>
-            <p className="text-lg text-gray-600 leading-relaxed mb-6">
+            <p className="section-intro mb-6">
               {about.whoWeAre.denomination}
             </p>
             <div className="bg-grad-readable rounded-2xl p-8 lg:p-10 text-white">
@@ -131,10 +107,10 @@ export default async function AboutPage() {
       <section className="py-16 lg:py-24 bg-gray-100">
         <div className="container-larexa max-w-4xl">
           <div className="text-center mb-10">
-            <span className="text-primary-text font-semibold tracking-wide uppercase text-sm mb-3 block">
+            <span className="section-label section-label-center">
               {about.history.preTitle}
             </span>
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 leading-tight">
+            <h2 className="section-title">
               {about.history.title}
             </h2>
           </div>
@@ -161,42 +137,28 @@ export default async function AboutPage() {
 
       <Beliefs beliefs={about.beliefs} />
 
-      {/* VALUES — staggered 3-column layout (intro integrated, gradient = featured) */}
-      <section className="py-16 lg:py-24 bg-gray-100">
+      <section className="py-16 lg:py-24 bg-gray-100" aria-labelledby="values-title">
         <div className="container-larexa">
-          <div className="flex flex-col lg:flex-row items-start gap-6 lg:gap-7">
-            {/* Column 1 — intro + cards */}
-            <div className="w-full lg:flex-1 flex flex-col gap-6">
-              <div>
-                <span className="text-primary-text font-semibold tracking-wide uppercase text-sm mb-3 block">
-                  {about.values.preTitle}
-                </span>
-                <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 leading-tight mb-4">
-                  {about.values.title}
-                </h2>
-                <p className="text-gray-600 leading-relaxed">
-                  {about.values.description}
-                </p>
-              </div>
-              {valueColumns[0].map((value, i) => (
-                <ValueCard key={`v0-${i}`} value={value} />
-              ))}
-            </div>
-
-            {/* Column 2 — offset down */}
-            <div className="w-full lg:flex-1 flex flex-col gap-6 lg:mt-16">
-              {valueColumns[1].map((value, i) => (
-                <ValueCard key={`v1-${i}`} value={value} />
-              ))}
-            </div>
-
-            {/* Column 3 */}
-            <div className="w-full lg:flex-1 flex flex-col gap-6">
-              {valueColumns[2].map((value, i) => (
-                <ValueCard key={`v2-${i}`} value={value} />
-              ))}
-            </div>
+          <div className="mx-auto max-w-3xl text-center mb-8 lg:mb-12">
+            <span className="section-label section-label-center">{about.values.preTitle}</span>
+            <h2 id="values-title" className="section-title mb-4">{about.values.title}</h2>
+            <p className="section-intro mb-0">{about.values.description}</p>
           </div>
+          <ul role="list" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {about.values.items.map(({ iconKey, title, text }, index) => (
+              <li key={index} className="bg-grad-readable all-text-white rounded-lg border border-transparent p-6 lg:p-8">
+                <div className="mb-5 flex items-center gap-5">
+                  <BeliefSymbol path={valueSymbols[iconKey]} />
+                  <span aria-hidden="true" className="flex-1 border-t border-current/25" />
+                  <span aria-hidden="true" className="font-alt text-xl italic tabular-nums">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <h3 className="subheading mb-3">{title}</h3>
+                <p className="m-0 text-[16px] leading-relaxed text-pretty wrap-anywhere">{text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -204,13 +166,13 @@ export default async function AboutPage() {
       <section className="py-16 lg:py-24">
         <div className="container-larexa">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-primary-text font-semibold tracking-wide uppercase text-sm mb-3 block">
+            <span className="section-label section-label-center">
               {about.whatToExpect.preTitle}
             </span>
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 mb-4 leading-tight">
+            <h2 className="section-title mb-4">
               {about.whatToExpect.title}
             </h2>
-            <p className="text-gray-600 text-lg">
+            <p className="section-intro">
               {about.whatToExpect.description}
             </p>
           </div>
@@ -221,7 +183,7 @@ export default async function AboutPage() {
                   <i className={`${item.icon} text-primary-text text-lg`} aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-1">{item.title}</h3>
+                  <h3 className="card-title mb-1">{item.title}</h3>
                   <p className="text-gray-600 text-base leading-relaxed m-0">{item.text}</p>
                 </div>
               </div>
@@ -238,13 +200,13 @@ export default async function AboutPage() {
       {/* LEADERSHIP */}
       <section className="py-16 lg:py-24 bg-gray-100">
         <div className="container-larexa max-w-3xl text-center">
-          <span className="text-primary-text font-semibold tracking-wide uppercase text-sm mb-3 block">
+          <span className="section-label section-label-center">
             {about.leadership.preTitle}
           </span>
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 mb-4 leading-tight">
+          <h2 className="section-title mb-4">
             {about.leadership.title}
           </h2>
-          <p className="text-gray-600 text-lg leading-relaxed mb-6">
+          <p className="section-intro mb-6">
             {about.leadership.intro}
           </p>
           <Link href="/team" className="btn btn-outline-grad">
@@ -259,7 +221,7 @@ export default async function AboutPage() {
         title={about.stats.title}
         description={about.stats.description}
         stats={about.stats.items}
-        className="py-16 lg:py-24"
+        className="@container py-16 lg:py-24"
       />
 
       {/* CTA */}
@@ -268,8 +230,8 @@ export default async function AboutPage() {
           <div
             className="bg-grad-readable rounded-2xl p-10 lg:p-14 text-center text-white"
           >
-            <h2 className="text-white text-3xl lg:text-4xl font-bold mb-3">{about.finalCta.title}</h2>
-            <p className="text-white text-lg mb-8 max-w-2xl mx-auto">
+            <h2 className="section-title text-white mb-4">{about.finalCta.title}</h2>
+            <p className="section-intro text-white mb-8 max-w-2xl mx-auto">
               {about.finalCta.text}
             </p>
             <div className="flex flex-wrap gap-4 justify-center">

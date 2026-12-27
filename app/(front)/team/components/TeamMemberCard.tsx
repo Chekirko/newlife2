@@ -24,9 +24,9 @@ export function TeamMemberCard({ slug, name, subtitle, photoUrl }: TeamMemberCar
         <div className="absolute inset-0 bg-gradient-to-t from-[var(--gradient-start)]/80 via-[var(--gradient-end)]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       </div>
       {/* Name + subtitle */}
-      <h3 className="text-lg font-bold text-gray-800 font-heading mb-1">{name}</h3>
+      <h3 className="card-title mb-1">{name}</h3>
       {subtitle && (
-        <span className="gradient-text text-sm font-semibold block">{subtitle}</span>
+        <span className="text-primary-text text-sm font-semibold block">{subtitle}</span>
       )}
     </Link>
   )

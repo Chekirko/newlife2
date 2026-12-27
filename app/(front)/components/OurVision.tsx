@@ -50,9 +50,9 @@ export function OurVision({ vision, previewWidth }: { vision: Vision; previewWid
     >
       <div className={photos.length ? 'vision-layout' : 'vision-layout no-photos'}>
         <div className="vision-lead">
-          {label && <p className="letter-label">{label}</p>}
-          {heading && <h2>{inline(heading)}</h2>}
-          {intro.map(block => <p className="vision-intro" key={block._key}>{inline(block)}</p>)}
+          {label && <span className="section-label">{label}</span>}
+          {heading && <h2 className="section-title mb-0">{inline(heading)}</h2>}
+          {intro.map(block => <p className="section-intro" key={block._key}>{inline(block)}</p>)}
         </div>
         {photos.length > 0 && (
           <div className="vision-photos">

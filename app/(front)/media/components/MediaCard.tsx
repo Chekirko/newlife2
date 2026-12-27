@@ -63,7 +63,7 @@ export function MediaCard({ item, onPlay }: MediaCardProps) {
             </span>
           )}
         </div>
-        <h2 id={titleId} className="mb-2 line-clamp-2 h-14 text-lg font-bold leading-snug text-gray-800 transition-colors group-hover:text-primary-text">
+        <h2 id={titleId} className="mb-2 line-clamp-2 min-h-[2.5em] card-title transition-colors group-hover:text-primary-text">
           {item.title}
         </h2>
         <p className="line-clamp-2 h-11 text-sm text-gray-600">{item.description}</p>

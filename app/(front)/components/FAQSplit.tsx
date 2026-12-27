@@ -59,8 +59,8 @@ export const FAQSplit = ({
         <div className="flex flex-wrap -mx-4">
           {/* FAQ side */}
           <div className="w-full lg:w-2/3 px-4 mb-8 lg:mb-0">
-            <h2 className="text-3xl mb-4">{title}</h2>
-            {description && <p className="mb-6">{description}</p>}
+            <h2 className="section-title mb-4">{title}</h2>
+            {description && <p className="section-intro mb-6">{description}</p>}
             
             <div className="accordion">
               {items.map((item, idx) => (
@@ -82,7 +82,7 @@ export const FAQSplit = ({
           {/* Contact side */}
           <div className="w-full lg:w-1/3 px-4">
             <div className="bg-grad-readable rounded p-6 lg:p-8 all-text-white">
-              {contactTitle && <h3 className="text-h4">{contactTitle}</h3>}
+              {contactTitle && <h3 className="card-title">{contactTitle}</h3>}
               {contactDescription && <p>{contactDescription}</p>}
               {contactButtonText && (
                 <Link href={contactButtonHref || '#'} className="btn btn-white">

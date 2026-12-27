@@ -48,8 +48,8 @@ export const ActionBoxFullWidth = ({
       } : undefined}
     >
       <div className="container-larexa text-center">
-        <h2 className="text-white">{title}</h2>
-        {subtitle && <p className="text-white/80 mb-6">{subtitle}</p>}
+        <h2 className="section-title text-white mb-4">{title}</h2>
+        {subtitle && <p className="section-intro text-white mb-6">{subtitle}</p>}
         <div className="flex justify-center gap-4 flex-wrap">
           {buttonText && (
             <a href={buttonHref || '#'} className="btn btn-white">

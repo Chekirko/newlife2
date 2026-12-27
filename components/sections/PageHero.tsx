@@ -42,7 +42,7 @@ export function PageHero({
 
       {/* Frosted glass card */}
       <div
-        className="relative z-10 text-center wrap-anywhere mx-6 sm:mx-0 w-full sm:w-auto sm:min-w-[360px] lg:min-w-[480px] px-6 py-4 lg:px-10 lg:py-6 rounded-2xl"
+        className="relative z-10 text-center wrap-anywhere mx-4 sm:mx-0 w-full min-w-0 max-w-5xl sm:w-auto sm:min-w-[360px] lg:min-w-[480px] px-4 sm:px-6 py-4 lg:px-10 lg:py-6 rounded-2xl"
         style={{
           background: 'linear-gradient(135deg, rgba(151,199,78,0.15) 0%, rgba(42,185,165,0.15) 100%)',
           backdropFilter: 'blur(16px)',
@@ -51,7 +51,7 @@ export function PageHero({
           boxShadow: '0 4px 24px rgba(0,0,0,0.3)',
         }}
       >
-        <h1 className="text-white font-bold text-xl sm:text-2xl lg:text-4xl mb-2 leading-tight">
+        <h1 className="page-title text-white mb-2">
           {title}
         </h1>
         {breadcrumbs.length > 0 && (

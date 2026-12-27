@@ -19,7 +19,7 @@ async function check() {
   mock.method(client, 'fetch', async () => data)
   const home = await getHomepage()
   const html = render(home.ourVision)
-  assert.match(html, /class="letter-label">Хто ми</)
+  assert.match(html, /class="section-label">Хто ми</)
   assert.match(html, /знаходять <em>Щастя<\/em> і дарують/)
   assert.match(html, /Наша місія —/)
   assert.match(html, /href="\/about"/)

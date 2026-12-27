@@ -19,7 +19,7 @@ export function NewsPhotoGallery({ photos, startIndex }: NewsPhotoGalleryProps) 
 
   return (
     <section aria-labelledby="news-gallery-title" className="mt-10">
-      <h2 id="news-gallery-title" className="text-2xl font-bold text-gray-800 mb-6">
+      <h2 id="news-gallery-title" className="feature-title mb-6">
         Фотогалерея
       </h2>
       <div className={`${columns} gap-4`}>

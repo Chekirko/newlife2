@@ -16,10 +16,10 @@ export function HonorarySection({ members, bgClass = 'bg-gray-50' }: HonorarySec
       <div className="container-larexa">
         {/* Section heading */}
         <div className="text-center mb-12">
-          <span className="gradient-text text-sm font-semibold uppercase tracking-wider">
+          <span className="section-label section-label-center">
             Шана та повага
           </span>
-          <h2 className="text-2xl lg:text-3xl font-bold text-gray-800 font-heading mt-2">
+          <h2 className="section-title">
             Почесні служителі церкви
           </h2>
         </div>
@@ -49,13 +49,13 @@ export function HonorarySection({ members, bgClass = 'bg-gray-50' }: HonorarySec
                 </div>
 
                 {/* Name */}
-                <h3 className="text-lg font-bold text-gray-800 font-heading mb-1 group-hover:text-primary-text transition-colors">
+                <h3 className="card-title mb-1 group-hover:text-primary-text transition-colors">
                   {member.name}
                 </h3>
 
                 {/* Title (Сан) */}
                 {member.title && (
-                  <span className="gradient-text text-sm font-semibold block">
+                  <span className="text-primary-text text-sm font-semibold block">
                     {member.title}
                   </span>
                 )}

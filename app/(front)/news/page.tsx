@@ -143,7 +143,7 @@ export default async function NewsPage({ searchParams }: ListPageProps) {
               ) : (
                 <div className="text-center py-20">
                   <i className="far fa-newspaper text-5xl text-gray-300 mb-4 block" />
-                  <h2 className="text-xl font-semibold text-gray-700 mb-2">
+                  <h2 className="card-title mb-2">
                     Новин не знайдено
                   </h2>
                   <p className="text-gray-500">
@@ -177,7 +177,7 @@ export default async function NewsPage({ searchParams }: ListPageProps) {
               <div
                 className="bg-grad-readable rounded-xl p-6 text-white text-center"
               >
-                <h2 className="text-white font-bold text-lg mb-2">Маєте новину?</h2>
+                <h2 className="card-title text-white mb-2">Маєте новину?</h2>
                 <p className="text-white text-sm mb-4">
                   Якщо у вас є цікава новина або свідчення — напишіть нам!
                 </p>

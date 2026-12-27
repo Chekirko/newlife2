@@ -1,0 +1,77 @@
+/* Sizes follow the page or the width of the embedded Studio preview. */
+@layer components {
+  .page-title,
+  .section-title,
+  .feature-title,
+  .subheading,
+  .card-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .page-title { font-size: clamp(1.875rem, 4.5cqw, 3.75rem); }
+  .section-title { font-size: clamp(1.875rem, 4.05cqw, 3.4375rem); }
+  .feature-title { font-size: clamp(1.75rem, 2.65cqw, 2.5rem); }
+  .subheading { font-size: clamp(1.375rem, 2cqw, 1.75rem); }
+  .card-title { font-size: 1.25rem; }
+
+  .subheading,
+  .card-title {
+    line-height: 1.25;
+    letter-spacing: normal;
+    text-wrap: pretty;
+  }
+
+  .section-intro {
+    font: 400 var(--text-lg)/1.625 var(--font-base);
+    color: var(--color-gray-700);
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    font: 700 .75rem/1.5 var(--font-base);
+    color: var(--color-primary-text);
+    letter-spacing: .17em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .section-label::before,
+  .section-label::after,
+  .sidebar-title::before {
+    flex: 0 0 min(44px, 14%);
+    border-top: 1px solid;
+  }
+
+  .section-label::before,
+  .section-label-center::after,
+  .sidebar-title::before { content: ''; }
+
+  .section-label-center { justify-content: center; text-align: center; }
+  .section-label + :is(.page-title, .section-title) { margin-top: .75rem; }
+
+  .sidebar-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .sidebar-title::before { color: var(--color-primary-text); }
+
+  @container (width < 640px) {
+    .section-label { justify-content: center; text-align: center; }
+    .section-label::after { content: ''; }
+    .section-label + .section-title { text-align: center; }
+  }
+}

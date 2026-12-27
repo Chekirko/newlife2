@@ -37,9 +37,9 @@ export const AboutWithStats = ({
       <div className="container-larexa">
         <div className="flex flex-wrap items-center">
           <div className="w-full lg:w-1/2 mb-8 lg:mb-0 lg:pr-12">
-            {preTitle && <span className="pre-title">{preTitle}</span>}
-            <h2 className="text-4xl mb-4">{title}</h2>
-            {description && <p className="text-lg leading-relaxed">{description}</p>}
+            {preTitle && <span className="section-label">{preTitle}</span>}
+            <h2 className="section-title mb-4">{title}</h2>
+            {description && <p className="section-intro">{description}</p>}
             {description2 && <p className="leading-relaxed">{description2}</p>}
             {buttonText && (
               <Link href={buttonHref || '#'} className="btn btn-grad mt-4">

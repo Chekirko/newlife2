@@ -37,6 +37,8 @@
 
 ## Styling
 
+- Для публічних сторінок використовуйте [спільні класи заголовків](../app/headings.css) за [ролями в UI](ui-context.md#typography). Вибирайте рівень H1–H4 за структурою документа. Для надзаголовка з рискою використовуйте `section-label`, для центрованого додайте `section-label-center`.
+
 - Use Tailwind CSS v4 utility classes as the primary styling method
 - Use CSS custom property tokens from `globals.css` — no hardcoded hex values
 - Brand gradient: `--gradient-start: #97c74e` → `--gradient-end: #2ab9a5`

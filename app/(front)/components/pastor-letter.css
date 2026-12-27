@@ -65,34 +65,6 @@
 .letter-layout p { margin: 1em 0 0; white-space: pre-line; }
 .letter-lead > :first-child { margin-top: 0; }
 
-.letter-layout .letter-label,
-.news-magazine .letter-label,
-.service-poster .letter-label,
-.our-vision .letter-label {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0;
-  font: 700 12px/1.5 var(--font-base);
-  text-transform: uppercase;
-  letter-spacing: .17em;
-  color: var(--color-primary-text);
-}
-
-.letter-label::before {
-  content: '';
-  flex: 0 0 44px;
-  border-top: 1px solid;
-}
-
-.letter-layout h2 {
-  margin: 15px 0 0;
-  font: 600 clamp(31px, 3.85cqw, 55px)/1.13 var(--font-alt);
-  letter-spacing: -.025em;
-  color: var(--letter-ink);
-  text-wrap: balance;
-}
-
 .letter-layout em {
   font: italic 600 1.18em/1.25 var(--font-alt);
   color: var(--color-primary-text);
@@ -140,7 +112,6 @@ a.letter-author:is(:hover, :focus-visible) strong {
   }
   .letter-layout figure { grid-row: 1; padding: 7px; }
   .letter-lead { align-self: center; }
-  .letter-layout h2 { font-size: clamp(30px, 4.55cqw, 43px); }
   .letter-end { grid-column: 1 / -1; }
   .letter-end p { max-width: 72ch; }
   .letter-layout:not(.no-photo) .letter-end p:first-child { margin-top: 0; }
@@ -151,9 +122,6 @@ a.letter-author:is(:hover, :focus-visible) strong {
   .letter-layout { display: block; max-width: 500px; }
   .letter-layout figure { width: min(58%, 224px); padding: 6px; margin: 0 auto 36px; }
   .letter-crop { aspect-ratio: 1.06; }
-  .letter-label { justify-content: center; text-align: center; }
-  .letter-label::after { content: ''; flex: 0 0 44px; border-top: 1px solid; }
-  .letter-layout h2 { text-align: center; font-size: clamp(27px, 7.6cqw, 38px); }
 }
 
 .letter-layout.no-photo { display: block; max-width: 690px; }

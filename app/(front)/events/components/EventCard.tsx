@@ -46,7 +46,7 @@ export function EventCard({ title, slug, date, archived, type, tag, description,
         </div>
 
         {/* Title */}
-        <h2 className="text-lg font-semibold mb-3 leading-snug">
+        <h2 className="card-title mb-3">
           <Link
             href={`/events/${slug}`}
             className="text-gray-800 hover:text-primary-text transition-colors"

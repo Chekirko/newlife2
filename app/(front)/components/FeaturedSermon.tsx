@@ -24,10 +24,10 @@ export function FeaturedSermon({ sermon }: FeaturedSermonProps) {
     <section className="py-16 lg:py-20">
       <div className="container-larexa">
         <div className="mb-10 text-center">
-          <span className="text-primary-text mb-2 block text-sm font-semibold uppercase tracking-wide">
+          <span className="section-label section-label-center">
             Слово Боже
           </span>
-          <h2 className="text-3xl font-bold text-gray-800 lg:text-4xl">Актуальне слово</h2>
+          <h2 className="section-title">Актуальне слово</h2>
         </div>
 
         <div className="mx-auto grid max-w-5xl items-center gap-8 overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-gray-100 lg:grid-cols-2">
@@ -72,7 +72,7 @@ export function FeaturedSermon({ sermon }: FeaturedSermonProps) {
               )}
             </div>
 
-            <h3 className="mb-3 text-2xl font-bold leading-snug text-gray-800">{sermon.title}</h3>
+            <h3 className="subheading mb-3">{sermon.title}</h3>
 
             {sermon.description && (
               <p className="mb-6 line-clamp-3 text-gray-600">{sermon.description}</p>
