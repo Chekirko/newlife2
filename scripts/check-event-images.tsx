@@ -8,7 +8,7 @@ import { EVENTS_QUERY } from '@/app/(front)/queries'
 import EventsPage from '@/app/(front)/events/page'
 import EventDetailPage, { generateMetadata } from '@/app/(front)/events/[slug]/page'
 import {
-  EVENT_BY_SLUG_QUERY, EVENTS_COUNT_QUERY, EVENTS_PAGINATED_QUERY, EVENTS_RECENT_QUERY,
+  EVENT_BY_SLUG_QUERY, EVENTS_SUMMARY_QUERY, EVENTS_PAGINATED_QUERY,
 } from '@/app/(front)/events/queries'
 import { client } from '@/sanity/lib/client'
 import { CHURCH } from '@/lib/church'
@@ -26,16 +26,17 @@ async function check() {
   let count = 1
   mock.method(client, 'fetch', async (query: string) => {
     if (query === EVENT_BY_SLUG_QUERY) return event
-    if (query === EVENTS_COUNT_QUERY) return 1
+    if (query === EVENTS_SUMMARY_QUERY) return {
+      total: 1, current: Number(event.current), featuredId: event.current ? event._id : null,
+    }
     if (query === EVENTS_PAGINATED_QUERY) return [event]
-    if (query === EVENTS_RECENT_QUERY) return [event, { ...event, _id: '2', slug: 'other' }]
     if (query === EVENTS_QUERY) return count === 1 ? [event] : [event, { ...event, _id: '2' }]
     return []
   })
   for (const image of [null, {}, { asset: { _ref: 'broken' } }, photo]) {
     event.image = image
     const list = renderToStaticMarkup(await EventsPage({ searchParams: Promise.resolve({}) }))
-    assert.deepEqual(list.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2', '<h2'])
+    assert.deepEqual(list.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2'])
     const detail = renderToStaticMarkup(await EventDetailPage({ params: Promise.resolve({ slug: event.slug }) }))
     const trail = detail.match(/<nav aria-label="Хлібні крихти">(.*?)<\/nav>/)?.[1]
     assert.ok(trail)
@@ -49,12 +50,13 @@ async function check() {
     assert.match(detail, /Запрошуємо/)
     assert.doesNotMatch(list, /placeholder\.jpg/)
     assert.match(list, /href="\/events\/meeting"/)
-    const aside = list.split('<aside')[1]
-    assert.doesNotMatch(aside, /href="\/events\/meeting"/)
-    assert.match(aside, /href="\/events\/other"/)
-    for (const width of [140, 900]) {
-      assert.equal(list.includes(`w%3D${width}`), image === photo, `Image width ${width}`)
-    }
+    assert.doesNotMatch(list, /<aside/)
+    assert.match(list, /Найближча подія/)
+    assert.ok(list.includes(CHURCH.name))
+    assert.equal(list.includes('w%3D900'), image === photo)
+    assert.equal(list.includes('aria-haspopup="dialog"'), image === photo)
+    assert.match(list, /<span>Детальніше<\/span> <span aria-hidden="true">→<\/span>/)
+    assert.match(list, /<span>Написати нам<\/span> <span aria-hidden="true">→<\/span>/)
     for (count of [1, 2]) {
       const home = await HomePage()
       const slider = React.Children.toArray(home.props.children).find(

@@ -2,7 +2,7 @@ import { defineQuery } from 'next-sanity'
 import { startOfKyivDay } from '@/lib/utils'
 
 // ============================================
-// EVENTS LIST PAGE QUERIES (pagination, sidebar, detail)
+// EVENTS LIST PAGE QUERIES (pagination, detail)
 // ============================================
 
 export function eventTimeParams(now = new Date()) {
@@ -15,11 +15,11 @@ const CURRENT = `select(
   dateTime(coalesce(activeUntil, startDate)) >= dateTime($now)
 )`
 
-/** Nearest first, then the archive newest first. Sort before slicing across pages. */
+/** Pin the next dated item before slicing. Older notices can remain active past their start. */
 export const EVENTS_PAGINATED_QUERY = defineQuery(`
   *[_type == "event" && defined(startDate)] {
-    _id, startDate, "current": ${CURRENT}, type, title, slug, tag, description, image
-  } | order(current desc, select(current => dateTime(startDate)) asc, dateTime(startDate) desc, _id asc) [$start...$end] {
+    _id, startDate, "current": ${CURRENT}, type, title, slug, tag, description, location, image
+  } | order((_id == $featuredId) desc, current desc, select(current => dateTime(startDate)) asc, dateTime(startDate) desc, _id asc) [$start...$end] {
     _id,
     current,
     type,
@@ -28,26 +28,18 @@ export const EVENTS_PAGINATED_QUERY = defineQuery(`
     startDate,
     tag,
     description,
+    location,
     "image": select(defined(image.asset->url) => image),
     "imageDimensions": image.asset->metadata.dimensions
   }
 `)
 
-/** Total count of events (incl. past) */
-export const EVENTS_COUNT_QUERY = defineQuery(`
-  count(*[_type == "event" && defined(startDate)])
-`)
-
-/** Current items only; the page removes duplicates already in the main list. */
-export const EVENTS_RECENT_QUERY = defineQuery(`
-  *[_type == "event" && defined(startDate) && ${CURRENT}] | order(dateTime(startDate) asc, _id asc) [0...10] {
-    _id,
-    title,
-    "slug": slug.current,
-    startDate,
-    "image": select(defined(image.asset->url) => image)
-  }
-`)
+export const EVENTS_SUMMARY_QUERY = defineQuery(`{
+  "total": count(*[_type == "event" && defined(startDate)]),
+  "current": count(*[_type == "event" && defined(startDate) && ${CURRENT}]),
+  "featuredId": (*[_type == "event" && dateTime(startDate) >= dateTime($today) && ${CURRENT}]
+    | order(dateTime(startDate) asc, _id asc))[0]._id
+}`)
 
 /** Single event by slug (detail page) */
 export const EVENT_BY_SLUG_QUERY = defineQuery(`
