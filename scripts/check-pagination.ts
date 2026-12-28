@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import NewsPage, { generateMetadata as newsMetadata } from '@/app/(front)/news/page'
 import EventsPage, { generateMetadata as eventsMetadata } from '@/app/(front)/events/page'
 import { NEWS_CATEGORIES_QUERY, NEWS_COUNT_QUERY, NEWS_PAGINATED_QUERY } from '@/app/(front)/news/queries'
-import { EVENTS_COUNT_QUERY, EVENTS_PAGINATED_QUERY } from '@/app/(front)/events/queries'
+import { EVENTS_SUMMARY_QUERY, EVENTS_PAGINATED_QUERY } from '@/app/(front)/events/queries'
 import { client } from '@/sanity/lib/client'
 
 Object.assign(globalThis, { React })
@@ -14,11 +14,20 @@ Object.assign(process.env, { NODE_ENV: 'test' })
 async function check() {
   let total = 0
   let reads = 0
+  let calendar: { _id: string; startDate: string; current: boolean; type: string; title: string; slug: string }[] = []
   const category = 'Свята & зустрічі'
   mock.method(client, 'fetch', async (query: string, params: Record<string, unknown>) => {
     if (query === NEWS_CATEGORIES_QUERY) return { categories: total ? [category] : [] }
     if (query === NEWS_COUNT_QUERY || query === NEWS_PAGINATED_QUERY) assert.equal(params.category, category)
-    if (query === NEWS_COUNT_QUERY || query === EVENTS_COUNT_QUERY) return total
+    if (query === NEWS_COUNT_QUERY) return total
+    if (query === EVENTS_SUMMARY_QUERY) return {
+      total, current: calendar.filter(item => item.current).length, featuredId: calendar[0]?._id ?? null,
+    }
+    if (query === EVENTS_PAGINATED_QUERY && calendar.length) {
+      assert.equal(params.featuredId, calendar[0]._id)
+      assert.equal(Number(params.end) - Number(params.start), 6)
+      return calendar.slice(Number(params.start), Number(params.end))
+    }
     if (query !== NEWS_PAGINATED_QUERY && query !== EVENTS_PAGINATED_QUERY) return []
     reads++
     if (!total) return []
@@ -58,7 +67,7 @@ async function check() {
     assert.equal(reads, 0)
     total = 7
     const html = renderToStaticMarkup(await page(props('2')))
-    assert.deepEqual(html.match(/<h[1-6]\b/g), headings)
+    assert.deepEqual(html.match(/<h[1-6]\b/g), path === '/news' ? headings : ['<h1', '<h2', '<h3', '<h4', '<h2'])
     if (path === '/news') {
       assert.doesNotMatch(html, /<aside|has-recent/)
       assert.ok(html.includes(first))
@@ -72,6 +81,36 @@ async function check() {
     assert.equal(url.searchParams.get('category'), path === '/news' ? category : null)
     await expectFirst('3')
   }
+  calendar = Array.from({ length: 121 }, (_, i) => ({
+    _id: String(i), title: `Зустріч ${i}`, slug: `meeting-${i}`,
+    current: i < 13, type: i === 1 ? 'оголошення' : 'подія',
+    startDate: i < 13 ? '2026-12-31T22:30:00Z' : '2026-03-01T08:00:00Z',
+  }))
+  total = calendar.length
+  const render = async (number: number) => renderToStaticMarkup(await EventsPage({
+    searchParams: Promise.resolve({ page: number === 1 ? undefined : String(number) }),
+  }))
+  const pages = await Promise.all(Array.from({ length: 21 }, (_, i) => render(i + 1)))
+  assert.deepEqual(Array.from(pages.join('').matchAll(/<article[^>]*>[\s\S]*?href="\/events\/(meeting-\d+)"/g), m => m[1]),
+    calendar.map(item => item.slug))
+  assert.equal(pages.join('').match(/Найближча подія/g)?.length, 1)
+  assert.match(pages[0], /Далі в календарі/)
+  assert.match(pages[0], /Оголошення/)
+  assert.match(pages[0], /href="\/events\?page=3#archive"/)
+  assert.match(pages[0], /січень <small>2027/)
+  assert.match(pages[0], /<strong>00:30<\/strong>/)
+  assert.match(pages[2], /href="#archive"/)
+  assert.match(pages[2], /id="archive"/)
+  assert.match(pages[10], /href="\/events#events-list"/)
+  assert.match(pages[10], /href="\/events\?page=21#events-list"/)
+  assert.match(pages[10], /aria-current="page"/)
+  assert.match(pages[10], /aria-label="Перша сторінка"/)
+  assert.match(pages[10], /aria-label="Остання сторінка"/)
+  assert.match(pages[10], /11<span class="event-total"> з 21/)
+  assert.doesNotMatch(pages[20], /rel="next"|До архіву|Найближча подія/)
+  calendar[12].current = false
+  assert.match(await render(1), /href="\/events\?page=3#archive"/)
+  assert.doesNotMatch(await render(3), /До архіву|Далі в календарі/)
   console.log('News and events pagination OK')
 }
 
