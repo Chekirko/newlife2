@@ -1,9 +1,6 @@
-'use client'
-
 import { clsx } from 'clsx'
 import { ImageWithFallback } from './ImageWithFallback'
 import Link from 'next/link'
-import { ImagePlaceholder } from './ImagePlaceholder'
 
 // =====================
 // Ministry Card Component
@@ -11,7 +8,6 @@ import { ImagePlaceholder } from './ImagePlaceholder'
 
 export interface MinistryCardProps {
   title: string
-  shortDescription?: string
   /** Image URL (Sanity CDN from urlFor() or static path); null → branded placeholder */
   image?: string | null
   href?: string
@@ -25,28 +21,17 @@ export const MinistryCard = ({
   className,
 }: MinistryCardProps) => {
   return (
-    <Link href={href} className={clsx('group block overflow-hidden rounded-lg relative', className)}>
-      {/* Image */}
-      <div className="relative overflow-hidden" style={{ aspectRatio: '4 / 3' }}>
-        {image ? (
-          <ImageWithFallback
-            src={image}
-            alt={title}
-            width={600}
-            height={450}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <ImagePlaceholder className="absolute inset-0 transition-transform duration-500 group-hover:scale-105" />
-        )}
+    <Link href={href} className={clsx('ministry-print relative block bg-white text-center', className)}>
+      <div className="relative aspect-4/3">
+        <ImageWithFallback
+          src={image ?? null}
+          alt=""
+          fill
+          sizes="(min-width: 1200px) 348px, (min-width: 992px) 30vw, (min-width: 576px) 45vw, 100vw"
+          className="object-cover"
+        />
       </div>
-
-      {/* Opaque gradient keeps white titles readable over any photo. */}
-      <div
-        className="bg-grad-readable absolute bottom-0 left-0 right-0 px-5 py-5 z-10"
-      >
-        <h3 className="card-title text-white m-0">{title}</h3>
-      </div>
+      <h2 className="card-title relative z-10 mx-1.5 mt-4 mb-0">{title}</h2>
     </Link>
   )
 }
@@ -76,7 +61,7 @@ export const MinistryCardGrid = ({
 }: MinistryCardGridProps) => {
   return (
     <div className={clsx(
-      'grid gap-4',
+      'grid items-start gap-[clamp(22px,2.4vw,36px)]',
       gridClasses[columns],
       className
     )}>

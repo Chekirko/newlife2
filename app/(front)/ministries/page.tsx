@@ -35,15 +35,7 @@ export default async function MinistriesPage() {
         ]}
       />
 
-      {/* Ministry Grid */}
-      <MinistryGridSection
-        preTitle="Напрями діяльності"
-        title="Чим ми займаємося"
-        description={description}
-        items={ministries}
-        columns={3}
-        className="py-16 lg:py-24"
-      />
+      <MinistryGridSection description={description} items={ministries} />
     </>
   )
 }

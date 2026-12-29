@@ -57,11 +57,20 @@ async function check() {
 
   const broken = { asset: { _ref: 'invalid' } }
   const card = { _id: 'choir', title: ministry.title, slug: ministry.slug, shortDescription: '', order: 1 }
-  const grid = renderToStaticMarkup(<MinistryGridSection title="Чим ми займаємося" items={[{ ...card, image: broken }]} />)
-  assert.deepEqual(grid.match(/<h[1-6]\b/g), ['<h2', '<h3'])
-  assert.match(grid, /<h3\b[^>]*>Хор<\/h3>/)
-  assert.match(grid, /href="\/ministries\/choir"/)
-  assert.doesNotMatch(grid, /<img/)
+  const grid = renderToStaticMarkup(
+    <MinistryGridSection description="Оберіть служіння" items={[
+      { ...card, image: broken },
+      { ...card, _id: 'kids', title: 'Дитяче служіння', slug: 'kids', image: photo },
+    ]} />,
+  )
+  assert.match(grid, /<p\b[^>]*>Оберіть служіння<\/p>/)
+  assert.deepEqual(grid.match(/<h[1-6]\b/g), ['<h2', '<h2'])
+  assert.deepEqual(grid.match(/href="\/ministries\/[^"]+"/g), ['href="/ministries/choir"', 'href="/ministries/kids"'])
+  assert.match(grid, /<h2\b[^>]*>Хор<\/h2>/)
+  assert.match(grid, /<h2\b[^>]*>Дитяче служіння<\/h2>/)
+  assert.equal(grid.match(/<img /g)?.length, 1)
+  assert.match(grid, /<img [^>]*alt=""/)
+  assert.doesNotMatch(grid, /bg-grad-readable|Чим ми займаємося|Напрями діяльності/)
   news.push({ _id: 'news', title: 'Концерт', slug: 'concert', publishedAt: '2026-01-01', image: broken })
   ministry.gallery = [null, {}, broken]
   for (const image of [null, {}, broken]) {
