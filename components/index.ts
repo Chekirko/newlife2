@@ -21,8 +21,8 @@ export { NewsSlider } from './sections/NewsSlider'
 // Section Components - LiveBanner (shared: homepage + /media live banner)
 export { LiveBanner } from './sections/LiveBanner'
 
-// Section Components - PageHero (shared: history, ministry detail)
-export { PageHero, type PageHeroProps, type Breadcrumb } from './sections/PageHero'
+// Section Components - Photo hero for sections and light intro for detail pages
+export { PageHero, PageIntro, type PageHeroProps, type Breadcrumb } from './sections/PageHero'
 
 // Rich-text (Portable Text) body renderer (shared: news/event/ministry/team detail)
 export { PortableTextBody } from './PortableTextBody'

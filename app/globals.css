@@ -8,6 +8,7 @@
 @import "./(front)/news/news.css";
 @import "./(front)/events/events.css";
 @import "./headings.css";
+@import "./page-intro.css";
 
 /* =========================================
    TAILWIND v4 THEME CONFIGURATION

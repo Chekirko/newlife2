@@ -43,7 +43,6 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
 `)
 
 /** Page heroes singleton (editable hero background images for section pages)
- *  Used on: /news + /news/[slug] (newsHero), /events + /events/[slug] (eventsHero).
  *  Read through `getPageHeroes()` in `lib/page-heroes.ts`, which falls back to
  *  the static `/public/images` files when a field is empty.
  */
@@ -56,8 +55,7 @@ export const PAGE_HEROES_QUERY = defineQuery(`
     historyHero,
     contactHero,
     aboutHero,
-    "mediaHero": select(defined(mediaHero.asset->url) => mediaHero),
-    privacyHero
+    "mediaHero": select(defined(mediaHero.asset->url) => mediaHero)
   }
 `)
 

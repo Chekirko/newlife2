@@ -70,6 +70,11 @@ async function check() {
     assert.doesNotMatch(html, /placeholder\.jpg/)
     assert.equal(html.includes('0123456789abcdef'), image === photo)
     const article = await detail()
+    assert.match(list, /class="page-hero /)
+    assert.doesNotMatch(list, /backdrop-filter|backdropFilter/)
+    assert.doesNotMatch(article, /page-hero/)
+    assert.equal(article.match(/<h1\b/g)?.length, 1)
+    assert.match(article, /<h1 class="page-title">Зустріч<\/h1>/)
     const trail = article.match(/<nav aria-label="Хлібні крихти">(.*?)<\/nav>/)?.[1]
     assert.ok(trail)
     assert.deepEqual(trail.match(/href="[^"]+"/g), ['href="/"', 'href="/news"'])

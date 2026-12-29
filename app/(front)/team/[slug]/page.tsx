@@ -3,9 +3,8 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { pageUrls } from '@/lib/site'
 import { toPlainText } from '@portabletext/react'
-import { PageHero, PhotoViewer, PortableTextBody } from '@/components'
+import { PageIntro, PhotoViewer, PortableTextBody } from '@/components'
 import { client } from '@/sanity/lib/client'
-import { getPageHeroes } from '@/lib/page-heroes'
 import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
 import { TEAM_MEMBER_BY_SLUG_QUERY, TEAM_MEMBER_SLUGS_QUERY } from './queries'
 import type { SanityTeamMember } from '@/sanity/lib/types'
@@ -41,10 +40,7 @@ export default async function TeamMemberPage({
   params,
 }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const [member, heroes] = await Promise.all([
-    client.fetch<SanityTeamMember | null>(TEAM_MEMBER_BY_SLUG_QUERY, { slug }),
-    getPageHeroes(),
-  ])
+  const member = await client.fetch<SanityTeamMember | null>(TEAM_MEMBER_BY_SLUG_QUERY, { slug })
   if (!member) notFound()
 
   const photo = hasImageAsset(member.photo) ? member.photo : null
@@ -75,30 +71,20 @@ export default async function TeamMemberPage({
         }}
       />
 
-      <PageHero
-        title={member.name}
-        backgroundImage={heroes.teamHero}
-        breadcrumbs={[
-          { label: 'Головна', href: '/' },
-          { label: 'Команда', href: '/team' },
-          { label: member.name },
-        ]}
-      />
-
-      <section className="py-12 lg:py-20">
+      <section className="detail-page pb-12 lg:pb-20">
         <div className="container-larexa">
-          <div className="flex flex-wrap -mx-4">
-            {/* Photo */}
-            <div className="w-full md:w-1/3 px-4 mb-8 md:mb-0">
-              <div className="relative rounded-xl overflow-hidden bg-gray-100" style={{ aspectRatio: '3/4' }}>
-                <PhotoViewer photos={fullUrl ? [{
+          <div className={fullUrl ? 'profile-with-photo' : 'max-w-3xl'}>
+            <PageIntro title={member.name} parent={{ label: 'Команда', href: '/team' }} />
+            {fullUrl && (
+              <div className="portrait relative mx-auto mb-8 aspect-[3/4] w-full max-w-[420px] overflow-hidden rounded-xl bg-gray-100 md:mb-0">
+                <PhotoViewer photos={[{
                   id: member._id,
                   thumbUrl: fullUrl,
                   fullUrl,
                   alt: member.name,
                   width: member.photoDimensions?.width ?? 800,
                   height: member.photoDimensions?.height ?? 1000,
-                }] : []} className="absolute inset-0 h-full">
+                }]} className="absolute inset-0 h-full">
                   <ImageWithFallback
                     src={fullUrl}
                     unoptimized
@@ -110,14 +96,9 @@ export default async function TeamMemberPage({
                   />
                 </PhotoViewer>
               </div>
-            </div>
+            )}
 
-            {/* Info */}
-            <div className="w-full md:w-2/3 px-4">
-              <h2 className="section-title mb-2">
-                {member.name}
-              </h2>
-
+            <div>
               {/* Roles */}
               <div className="flex flex-wrap gap-2 mb-6">
                 {member.title && (

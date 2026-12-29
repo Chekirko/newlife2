@@ -6,9 +6,8 @@ import { toPlainText } from '@portabletext/react'
 import { client } from '@/sanity/lib/client'
 import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
 import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
-import { PageHero, PhotoViewer, PortableTextBody } from '@/components'
+import { PageIntro, PhotoViewer, PortableTextBody } from '@/components'
 import { getSiteSettings } from '@/lib/site-settings'
-import { getPageHeroes } from '@/lib/page-heroes'
 import { pageUrls, SITE_URL } from '@/lib/site'
 import { formatEventDate, jsonLdHtml } from '@/lib/utils'
 import type { SanityEvent } from '@/sanity/lib/types'
@@ -47,10 +46,9 @@ export default async function EventDetailPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const [event, settings, heroes] = await Promise.all([
+  const [event, settings] = await Promise.all([
     getEvent(slug),
     getSiteSettings(),
-    getPageHeroes(),
   ])
 
   if (!event) notFound()
@@ -103,23 +101,14 @@ export default async function EventDetailPage({
         />
       )}
 
-      <PageHero
-        title={event.title}
-        backgroundImage={heroes.eventsHero}
-        breadcrumbs={[
-          { label: 'Головна', href: '/' },
-          { label: 'Події', href: '/events' },
-          { label: event.title },
-        ]}
-      />
-
       {/* Content */}
-      <section className="py-12 lg:py-20">
+      <section className="detail-page pb-12 lg:pb-20">
         <div className="container-larexa">
-          <div className="max-w-3xl mx-auto">
+          <PageIntro title={event.title} parent={{ label: 'Події', href: '/events' }} />
+          <div className={original ? 'event-with-poster' : 'max-w-3xl'}>
             {/* Meta */}
-            <div className="flex flex-wrap items-center gap-4 mb-8">
-              <span className="flex items-center gap-1.5 text-sm text-gray-500">
+            <div className="detail-meta">
+              <span className="flex items-center gap-1.5">
                 <i className="far fa-calendar-alt" />
                 {formatEventDate(event.startDate)}
               </span>
@@ -127,7 +116,7 @@ export default async function EventDetailPage({
                 {!event.current && 'Архів · '}{badge}
               </span>
               {location && (
-                <span className="flex items-center gap-1.5 text-sm text-gray-500">
+                <span className="flex items-center gap-1.5">
                   <i className="fas fa-map-marker-alt" />
                   {atChurch ? `${settings.name}, ${settings.address.full}` : location}
                 </span>
@@ -152,7 +141,7 @@ export default async function EventDetailPage({
                   alt={event.title}
                   width={event.imageDimensions?.width || 1200}
                   height={event.imageDimensions?.height || 675}
-                  sizes="(max-width: 768px) 100vw, 800px"
+                  sizes="(min-width: 850px) 37vw, 100vw"
                   className="w-full h-auto"
                   priority
                 />

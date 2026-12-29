@@ -5,10 +5,9 @@ import { toPlainText } from '@portabletext/react'
 import { client } from '@/sanity/lib/client'
 import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
 import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
-import { getPageHeroes } from '@/lib/page-heroes'
 import { getSiteSettings } from '@/lib/site-settings'
 import { pageUrls, SITE_URL } from '@/lib/site'
-import { PageHero, PhotoViewer, PortableTextBody, type PhotoItem } from '@/components'
+import { PageIntro, PhotoViewer, PortableTextBody, type PhotoItem } from '@/components'
 import type { SanityNews } from '@/sanity/lib/types'
 import { defineQuery } from 'next-sanity'
 import { jsonLdHtml } from '@/lib/utils'
@@ -63,9 +62,8 @@ export default async function NewsDetailPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const [news, heroes, settings] = await Promise.all([
+  const [news, settings] = await Promise.all([
     client.fetch<SanityNews | null>(NEWS_BY_SLUG_QUERY, { slug }),
-    getPageHeroes(),
     getSiteSettings(),
   ])
 
@@ -141,23 +139,14 @@ export default async function NewsDetailPage({
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(breadcrumbJsonLd) }}
       />
 
-      <PageHero
-        title={news.title}
-        backgroundImage={heroes.newsHero}
-        breadcrumbs={[
-          { label: 'Головна', href: '/' },
-          { label: 'Новини', href: '/news' },
-          { label: news.title },
-        ]}
-      />
-
       {/* Content */}
-      <section className="py-12 lg:py-20">
+      <section className="detail-page pb-12 lg:pb-20">
         <div className="container-larexa">
           <div className="max-w-3xl mx-auto">
+            <PageIntro title={news.title} parent={{ label: 'Новини', href: '/news' }} />
             {/* Meta */}
-            <div className="flex flex-wrap items-center gap-4 mb-8">
-              <span className="flex items-center gap-1.5 text-sm text-gray-500">
+            <div className="detail-meta">
+              <span className="flex items-center gap-1.5">
                 <i className="far fa-calendar-alt" />
                 {formatDate(news.publishedAt)}
               </span>
