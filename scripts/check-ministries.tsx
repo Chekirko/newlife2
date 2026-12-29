@@ -111,6 +111,10 @@ async function check() {
   assert.equal(ministryQuotes.match(/<figure\b[^>]*><svg aria-hidden="true"/g)?.length, 2)
   assert.match(ministryQuotes, /<blockquote[^>]*><em[^>]*>Співайте Господу нову пісню<\/em>/)
   assert.doesNotMatch(ministryQuotes, /<figcaption/)
+  const [description, sections] = ministryQuotes.split('<div class="container-larexa ministry-sections">')
+  assert.match(description, /Співайте Господу нову пісню/)
+  assert.doesNotMatch(description, /Невпинно моліться|Відповідальні за служіння|Фотогалерея/)
+  assert.match(sections, /Невпинно моліться!.*Відповідальні за служіння.*Фотогалерея.*Новини служіння/s)
   console.log('Ministry Bible and Portable Text quotes OK')
 
   assert.match(MINISTRY_NEWS_QUERY, /\$slug in ministries\[\]->slug.current/)
