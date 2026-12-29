@@ -1,23 +1,19 @@
-'use client'
-
 import Link from 'next/link'
+import { listPagination } from '@/lib/pagination'
 
 interface NewsPaginationProps {
   currentPage: number
   totalPages: number
   category?: string
+  ministry?: string
 }
 
-export function NewsPagination({ currentPage, totalPages, category }: NewsPaginationProps) {
+export function NewsPagination({ currentPage, totalPages, category, ministry }: NewsPaginationProps) {
   if (totalPages <= 1) return null
 
-  const buildHref = (page: number) => {
-    const params = new URLSearchParams()
-    if (page > 1) params.set('page', String(page))
-    if (category) params.set('category', category)
-    const qs = params.toString()
-    return `/news${qs ? `?${qs}` : ''}`
-  }
+  const buildHref = (page: number) => listPagination('/news', {
+    page: page > 1 ? String(page) : undefined, category, ministry,
+  }).canonical
 
   // Show at most 5 page numbers centered on current
   const getPageNumbers = (): number[] => {

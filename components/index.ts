@@ -15,9 +15,6 @@ export {
   type HeroGradientImageProps,
 } from './sections/Hero'
 
-// Section Components - NewsSlider (ministry detail)
-export { NewsSlider } from './sections/NewsSlider'
-
 // Section Components - LiveBanner (shared: homepage + /media live banner)
 export { LiveBanner } from './sections/LiveBanner'
 

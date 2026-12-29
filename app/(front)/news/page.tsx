@@ -11,6 +11,7 @@ import {
   NEWS_COUNT_QUERY,
   NEWS_RECENT_QUERY,
   NEWS_CATEGORIES_QUERY,
+  NEWS_MINISTRY_TITLE_QUERY,
 } from './queries'
 import type { SanityNews } from '@/sanity/lib/types'
 import { NewsCard } from './components/NewsCard'
@@ -35,19 +36,21 @@ export async function generateMetadata({ searchParams }: ListPageProps): Promise
 const ITEMS_PER_PAGE = 6
 
 export default async function NewsPage({ searchParams }: ListPageProps) {
-  const { currentPage, category, firstPage } = listPagination('/news', await searchParams)
+  const { currentPage, category, ministry, firstPage } = listPagination('/news', await searchParams)
   const start = (currentPage - 1) * ITEMS_PER_PAGE
-  const filter = { category: category || '' }
+  const filter = { category: category || '', ministry }
   const count = client.fetch<number>(NEWS_COUNT_QUERY, filter)
   if (currentPage > 1 && start >= await count) redirect(firstPage)
 
-  const [news, totalCount, recent, archive, heroes] = await Promise.all([
+  const [news, totalCount, recent, archive, ministryTitle, heroes] = await Promise.all([
     client.fetch<SanityNews[]>(NEWS_PAGINATED_QUERY, { ...filter, start, end: start + ITEMS_PER_PAGE }),
     count,
-    client.fetch<Pick<SanityNews, '_id' | 'title' | 'slug' | 'publishedAt' | 'image'>[]>(NEWS_RECENT_QUERY),
-    client.fetch(NEWS_CATEGORIES_QUERY),
+    ministry ? [] : client.fetch<Pick<SanityNews, '_id' | 'title' | 'slug' | 'publishedAt' | 'image'>[]>(NEWS_RECENT_QUERY),
+    ministry ? null : client.fetch(NEWS_CATEGORIES_QUERY),
+    ministry ? client.fetch<string | null>(NEWS_MINISTRY_TITLE_QUERY, { ministry }) : null,
     getPageHeroes(),
   ])
+  if (ministry && !ministryTitle) redirect('/news')
   if (currentPage > 1 && !news.length) redirect(firstPage)
 
   const recentPosts = recent
@@ -67,7 +70,15 @@ export default async function NewsPage({ searchParams }: ListPageProps) {
       />
       <section className="news-archive">
         <div className="container-larexa">
-          <NewsCategories categories={categoryList(archive)} activeCategory={category || ''} />
+          {ministryTitle && (
+            <div className="news-categories flex-wrap justify-between pb-4">
+              <Link href={`/ministries/${ministry}`} className="subheading text-gray-800 hover:underline">
+                {ministryTitle}
+              </Link>
+              <Link href="/news" className="updates-link">Усі новини церкви</Link>
+            </div>
+          )}
+          {archive && <NewsCategories categories={categoryList(archive)} activeCategory={category || ''} />}
           <div className={`news-edition${recentPosts.length ? ' has-recent' : ''}`}>
             <div className="news-list">
               {news.length ? news.map((item, index) => (
@@ -89,7 +100,8 @@ export default async function NewsPage({ searchParams }: ListPageProps) {
                   {category && <Link className="news-action" href="/news">Скинути фільтр</Link>}
                 </div>
               )}
-              <NewsPagination currentPage={currentPage} totalPages={Math.ceil(totalCount / ITEMS_PER_PAGE)} category={category} />
+              <NewsPagination currentPage={currentPage} totalPages={Math.ceil(totalCount / ITEMS_PER_PAGE)}
+                category={category} ministry={ministry} />
             </div>
             <SidebarRecentPosts posts={recentPosts} />
           </div>

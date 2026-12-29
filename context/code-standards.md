@@ -70,7 +70,7 @@
 - `app/(front)/[page]/components/` — Components used ONLY by that page
 - `app/(front)/[page]/queries.ts` — GROQ queries scoped to that page
 - `components/` — Shared components (barrel via `index.ts`)
-- `components/sections/` — Shared section components (Hero, NewsSlider, PageHero)
+- `components/sections/` — Shared section components (Hero, PageHero)
 - `components/ui/` — Shared base UI components (MinistryCard)
 - `sanity/lib/` — Sanity utilities, shared queries, types
 - `sanity/schemaTypes/` — Sanity document schemas

@@ -4,9 +4,14 @@ import { defineQuery } from 'next-sanity'
 // NEWS LIST PAGE QUERIES (pagination, sidebar)
 // ============================================
 
-/** Paginated news (optional category filter). Params: $start, $end, $category (nullable) */
+export const NEWS_MINISTRY_TITLE_QUERY = defineQuery(`
+  *[_type == "ministry" && slug.current == $ministry][0].title
+`)
+
+/** The ministry archive and category tabs are separate views. */
 export const NEWS_PAGINATED_QUERY = defineQuery(`
   *[_type == "news" && select(
+    $ministry != "" => $ministry in ministries[]->slug.current,
     defined($category) && $category != "" => mainCategory == $category,
     true
   )] | order(publishedAt desc, _id asc) [$start...$end] {
@@ -20,9 +25,10 @@ export const NEWS_PAGINATED_QUERY = defineQuery(`
   }
 `)
 
-/** Count of news (optional category filter). Params: $category (nullable) */
+/** Keep the same filter as NEWS_PAGINATED_QUERY. */
 export const NEWS_COUNT_QUERY = defineQuery(`
   count(*[_type == "news" && select(
+    $ministry != "" => $ministry in ministries[]->slug.current,
     defined($category) && $category != "" => mainCategory == $category,
     true
   )])
