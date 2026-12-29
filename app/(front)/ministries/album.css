@@ -1,0 +1,47 @@
+.ministry-print {
+  /* Reposition columns immediately when the grid changes at a breakpoint. */
+  transition: none;
+  padding: 9px 9px 21px;
+  border: 1px solid rgb(0 0 0 / 6.67%);
+  box-shadow: 0 4px 12px rgb(32 39 44 / 5%);
+}
+
+@media (576px <= width < 992px) {
+  .ministry-album > :nth-child(even) { transform: translateY(22px); }
+}
+@media (min-width: 992px) {
+  .ministry-album > :nth-child(3n + 2) { transform: translateY(30px); }
+}
+
+/* Keep the four washes behind the caption and clear of the focus outline. */
+.ministry-print::after {
+  --wash: var(--gradient-end),
+    color-mix(in srgb, var(--color-primary) 86%, transparent) 12%,
+    color-mix(in srgb, var(--color-primary) 40%, transparent) 33%,
+    color-mix(in srgb, var(--gradient-start) 7%, transparent) 55%,
+    transparent 70%;
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top left, var(--wash)) top left,
+    radial-gradient(circle at top right, var(--wash)) top right,
+    radial-gradient(circle at bottom left, var(--wash)) bottom left,
+    radial-gradient(circle at bottom right, var(--wash)) bottom right;
+  background-size: clamp(68px, 24%, 96px) 88px;
+  background-repeat: no-repeat;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ministry-print::after { transition: opacity 260ms ease-out; }
+}
+
+.ministry-print:is(:hover, :focus-visible)::after { opacity: 1; }
+.ministry-print:is(:hover, :focus-visible) .card-title {
+  color: var(--color-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
