@@ -38,6 +38,11 @@ async function check() {
     const list = renderToStaticMarkup(await EventsPage({ searchParams: Promise.resolve({}) }))
     assert.deepEqual(list.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2'])
     const detail = renderToStaticMarkup(await EventDetailPage({ params: Promise.resolve({ slug: event.slug }) }))
+    assert.match(list, /class="page-hero /)
+    assert.doesNotMatch(list, /backdrop-filter|backdropFilter/)
+    assert.doesNotMatch(detail, /page-hero/)
+    assert.equal(detail.match(/<h1\b/g)?.length, 1)
+    assert.match(detail, /<h1 class="page-title">Зустріч<\/h1>/)
     const trail = detail.match(/<nav aria-label="Хлібні крихти">(.*?)<\/nav>/)?.[1]
     assert.ok(trail)
     assert.deepEqual(trail.match(/href="[^"]+"/g), ['href="/"', 'href="/events"'])

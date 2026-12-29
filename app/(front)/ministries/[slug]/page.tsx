@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 
-import { ImagePlaceholder, NewsSlider, PageHero, PhotoViewer, PortableTextBody, type PhotoItem } from '@/components'
+import { NewsSlider, PageIntro, PhotoViewer, PortableTextBody, type PhotoItem } from '@/components'
 import { PhotoGalleryGrid } from './components/PhotoGalleryGrid'
 import { MinistryQuote, MinistryTextQuote } from './components/MinistryQuote'
 import { client } from '@/sanity/lib/client'
@@ -14,7 +14,6 @@ import {
   OTHER_MINISTRIES_QUERY,
   MINISTRY_NEWS_QUERY,
 } from './queries'
-import { getPageHeroes } from '@/lib/page-heroes'
 import { pageUrls, SITE_URL } from '@/lib/site'
 import type { SanityMinistry, SanityMinistryLink, SanityNews } from '@/sanity/lib/types'
 
@@ -51,11 +50,10 @@ import { formatDate, jsonLdHtml } from '@/lib/utils'
 export default async function MinistryDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
 
-  const [ministry, otherMinistries, newsRaw, heroes] = await Promise.all([
+  const [ministry, otherMinistries, newsRaw] = await Promise.all([
     client.fetch<SanityMinistry | null>(MINISTRY_BY_SLUG_QUERY, { slug }),
     client.fetch<SanityMinistryLink[]>(OTHER_MINISTRIES_QUERY, { slug }),
     client.fetch<SanityNews[]>(MINISTRY_NEWS_QUERY, { slug }),
-    getPageHeroes(),
   ])
 
   if (!ministry) notFound()
@@ -98,16 +96,6 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
 
   return (
     <>
-      <PageHero
-        title={ministry.title}
-        backgroundImage={heroes.ministriesHero}
-        breadcrumbs={[
-          { label: 'Головна', href: '/' },
-          { label: 'Служіння', href: '/ministries' },
-          { label: ministry.title },
-        ]}
-      />
-
       {/* BreadcrumbList JSON-LD (schema-markup skill) */}
       <script
         type="application/ld+json"
@@ -125,8 +113,9 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
       />
 
       {/* Main Content + Sidebar */}
-      <section className="py-12 lg:py-20">
+      <section className="detail-page pb-12 lg:pb-20">
         <div className="container-larexa">
+          <PageIntro title={ministry.title} parent={{ label: 'Служіння', href: '/ministries' }} />
           <div className="flex flex-wrap -mx-4">
             {/* -------- SIDEBAR -------- */}
             <aside className="w-full md:w-1/4 px-4 order-last md:order-first">
@@ -170,29 +159,24 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
             {/* -------- CONTENT -------- */}
             <div className="w-full md:w-3/4 px-4 mb-10 md:mb-0">
               {/* Ministry Image */}
-              <div className="relative rounded-xl overflow-hidden mb-8" style={{ aspectRatio: '16 / 9' }}>
-                {mainPhoto ? (
+              {mainPhoto && (
+                <div className="relative rounded-xl overflow-hidden mb-8" style={{ aspectRatio: '16 / 9' }}>
                   <PhotoViewer photos={viewerPhotos} className="absolute inset-0 h-full">
-                  <ImageWithFallback
-                    src={mainPhoto.fullUrl}
-                    unoptimized
-                    alt={ministry.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 75vw"
-                    className="object-cover"
-                    priority
-                  />
+                    <ImageWithFallback
+                      src={mainPhoto.fullUrl}
+                      unoptimized
+                      alt={ministry.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 75vw"
+                      className="object-cover"
+                      priority
+                    />
                   </PhotoViewer>
-                ) : (
-                  <ImagePlaceholder className="absolute inset-0" />
-                )}
-              </div>
+                </div>
+              )}
 
               {/* Full Description */}
               <div className="max-w-none mb-8">
-                <h2 className="section-title mb-4">
-                  {ministry.title}
-                </h2>
                 <PortableTextBody value={ministry.fullDescription} blockquote={MinistryTextQuote} />
               </div>
 
@@ -216,16 +200,16 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
                   </div>
                   <div>
                     <p className="text-sm text-gray-500 mb-1">Відповідальний за служіння</p>
-                    <h3 className="card-title m-0 group-hover:text-primary-text transition-colors">
+                    <h2 className="card-title m-0 group-hover:text-primary-text transition-colors">
                       {leaders[0].name}
-                    </h3>
+                    </h2>
                   </div>
                 </Link>
               )}
 
               {leaders.length > 1 && (
                 <div className="bg-gray-50 rounded-xl p-6 mt-8">
-                  <h3 className="subheading mb-5">Відповідальні за служіння</h3>
+                  <h2 className="subheading mb-5">Відповідальні за служіння</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {leaders.map((leader) => (
                       <Link
@@ -242,9 +226,9 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
                             className="object-cover"
                           />
                         </div>
-                        <h4 className="card-title m-0 group-hover:text-primary-text transition-colors">
+                        <h3 className="card-title m-0 group-hover:text-primary-text transition-colors">
                           {leader.name}
-                        </h4>
+                        </h3>
                       </Link>
                     ))}
                   </div>

@@ -24,6 +24,8 @@ async function check() {
   for (const photo of [null, { asset: { _ref: 'broken' } }, portrait]) {
     member.photo = photo
     const html = renderToStaticMarkup(await TeamMemberPage({ params: Promise.resolve({ slug: member.slug }) }))
+    assert.doesNotMatch(html, /page-hero|<h2[^>]*>Анна/)
+    assert.equal(html.includes('profile-with-photo'), photo === portrait)
     assert.equal(html.match(/<h1\b/g)?.length, 1)
     assert.match(html, /<h1\b[^>]*>Анна<\/h1>/)
     const person = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1] ?? '')

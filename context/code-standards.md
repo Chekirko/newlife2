@@ -43,7 +43,7 @@
 - Use CSS custom property tokens from `globals.css` — no hardcoded hex values
 - Brand gradient: `--gradient-start: #97c74e` → `--gradient-end: #2ab9a5`
 - Primary color: `--color-primary: #4cbd89`
-- Frosted-glass pattern for hero sections — use `PageHero` shared component
+- Use [PageHero for sections and PageIntro for details](ui-context.md#вступи-сторінок). Keep a single H1 with `page-title`. Use the shared breadcrumb navigation. The homepage keeps HomeHero.
 - Follow the border radius scale defined in `globals.css` (`--radius`, `--radius-sm/md/lg`)
 - Button styles use `.btn-*` component classes from `globals.css`
 

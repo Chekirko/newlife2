@@ -30,8 +30,9 @@ async function check() {
   for (const leaders of [undefined, null, [], [null], [{ ...first, slug: ' ' }, { ...second, name: null }]]) {
     ministry.leaders = leaders
     const html = await render()
-    assert.ok(html.includes('Хор'))
-    assert.deepEqual(html.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2', '<h2'])
+    assert.match(html, /<h1 class="page-title">Хор<\/h1>/)
+    assert.doesNotMatch(html, /page-hero|aspect-ratio:16/)
+    assert.deepEqual(html.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2'])
     assert.match(html, /<h2\b[^>]*>Інші служіння<\/h2>/)
     assert.match(html, /<h2\b[^>]*>Хочете долучитися\?<\/h2>/)
     assert.match(html, /href="\/contact"/)
@@ -40,13 +41,13 @@ async function check() {
   ministry.leaders = [null, first, null]
   const single = await render()
   assert.match(single, /Відповідальний за служіння/)
-  assert.match(single, /<h3\b[^>]*>Анна<\/h3>/)
+  assert.match(single, /<h2\b[^>]*>Анна<\/h2>/)
   assert.equal(single.match(/href="\/team\/[^"]+"/g)?.join(), 'href="/team/anna"')
 
   ministry.leaders = [second, null, first]
   const multiple = await render()
-  assert.match(multiple, /<h3\b[^>]*>Відповідальні за служіння<\/h3>/)
-  assert.deepEqual(multiple.match(/<h[34]\b/g), ['<h3', '<h4', '<h4'])
+  assert.match(multiple, /<h2\b[^>]*>Відповідальні за служіння<\/h2>/)
+  assert.deepEqual(multiple.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2', '<h2', '<h3', '<h3'])
   assert.deepEqual(multiple.match(/href="\/team\/[^"]+"/g), ['href="/team/ivan"', 'href="/team/anna"'])
   console.log('Ministry leader references OK')
 
@@ -72,7 +73,7 @@ async function check() {
   const mixed = await render()
   assert.equal(mixed.match(/aria-haspopup="dialog"/g)?.length, 1)
   assert.match(mixed, /Фотогалерея/)
-  const album = (html: string) => html.match(/<h3 [^>]*><span aria-hidden="true"[^>]*>.*?<\/span>Фотогалерея<\/h3>/s)?.[0] ?? ''
+  const album = (html: string) => html.match(/<h2 [^>]*><span aria-hidden="true"[^>]*>.*?<\/span>Фотогалерея<\/h2>/s)?.[0] ?? ''
   assert.equal(album(mixed).match(/<img /g)?.length, 1)
   assert.match(album(mixed), /alt=""/)
   assert.doesNotMatch(album(mixed), /border-l-|<button/)

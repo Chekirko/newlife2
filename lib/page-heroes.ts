@@ -1,15 +1,4 @@
-// =========================================
-// getPageHeroes — editable hero (header) background images for every page
-// except the homepage (which has its own slider).
-//
-// Reads the `pageHeroes` Sanity singleton and resolves each image to a CDN URL
-// via `urlFor()`. When a field is empty, falls back to the static file that was
-// previously hardcoded, so the hero is never blank. Section pages (news,
-// events, ministries, team) share one image across their list + detail pages.
-//
-// Server-only (uses the Sanity client). Consumers: every (front) page hero.
-// =========================================
-
+// Section backgrounds only. Detail pages use the image on the record itself.
 import { client } from '@/sanity/lib/client'
 import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import { PAGE_HEROES_QUERY } from '@/sanity/lib/queries'
@@ -25,7 +14,6 @@ const FALLBACKS = {
   contactHero: '/images/hero-church-2.jpg',
   aboutHero: '/images/ministries-hero.jpg',
   mediaHero: '/images/ministries-hero.jpg',
-  privacyHero: '/images/ministries-hero.jpg',
 } as const
 
 type PageHeroKey = keyof typeof FALLBACKS
