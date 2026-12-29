@@ -8,9 +8,15 @@
 
 Номер сторінки проходить [спільну перевірку](../lib/pagination.ts). Перша адреса — `/events`, наступні — `/events?page=2` тощо. Переходи вказують на `#events-list` або `#archive`. Адреса зберігає позицію в каталозі за незмінного складу подій. Після нових публікацій чи зміни статусу склад сторінок може змінитися. Перевірки — [пагінація](../scripts/check-pagination.ts) і [афіші](../scripts/check-event-images.tsx).
 
+## Новини окремого служіння
+
+На `/ministries/[slug]` серверний `MINISTRY_NEWS_QUERY` відбирає до п’яти записів за `$slug in ministries[]->slug.current`, від найновіших, із сортуванням за `_id asc` за однакової дати. Враховано всі зв’язки новини, видалені слабкі посилання не дають збігу. `MinistryNews` виводить перший матеріал зі вступом та до чотирьох коротких. Порожня добірка не створює секцію.
+
 ## Каталог новин
 
-`/news` читає з URL `category` та `page`. Серверні запити в `app/(front)/news/queries.ts` відбирають шість публікацій на сторінку за `publishedAt desc, _id asc`. Фільтр використовує точне значення `news.mainCategory`. Із десяти останніх матеріалів відкидаємо ID поточної сторінки й показуємо до чотирьох інших. За порожньої добірки колонка не створюється.
+`/news` читає з URL `category`, `ministry` та `page`. За наявності `ministry` вибірка й підрахунок використовують ті самі зв’язки, що й сторінка служіння. Назва служіння та перехід до всіх новин замінюють загальні рубрики й бічну добірку. Параметр служіння має пріоритет над рубрикою, зберігається у пагінації, canonical і переході на першу сторінку. Невідоме служіння повертає на `/news`.
+
+У загальному каталозі працюють рубрики. Серверні запити в `app/(front)/news/queries.ts` відбирають шість публікацій на сторінку за `publishedAt desc, _id asc`. Фільтр використовує точне значення `news.mainCategory`. Із десяти останніх матеріалів відкидаємо ID поточної сторінки й показуємо до чотирьох інших. За порожньої добірки колонка не створюється.
 
 `NEWS_CATEGORIES_QUERY` читає лише основну категорію кожної новини та необов’язковий масив рядків `siteSettings.newsCategoryOrder`. Функція `categoryList` на сервері рахує кількість для всього архіву, прибирає невикористані пріоритети й додає решту рубрик за українською абеткою. Матеріали без категорії входять у «Усі новини». Браузер отримує готові назви й числа. Дані публікацій і фільтрація залишаються на сервері. Міграція не потрібна.
 
@@ -18,7 +24,7 @@
 
 `homepage.servicePoster` і `homepage.newsMagazine` — необов’язкові об’єкти в `HOMEPAGE_QUERY`. Для кожного порожнього або відсутнього підпису компоненти беруть текст із `lib/home-updates.ts`. Міграція не потрібна. `ServicePoster` отримує адресу та нормалізовані зустрічі через `getSiteSettings()`. Спільні правила `serviceSchedule` для розкладу й JSON-LD збережені.
 
-`NEWS_QUERY` відбирає максимум п’ять новин із заголовком, датою й адресою за `publishedAt desc, _id asc`. `NewsMagazine` виводить вступ лише першого матеріалу, використовує `ImageWithFallback` і пропускає порожню добірку. Каталог і `MINISTRY_NEWS_QUERY` мають власні запити. Слайдер залишається на сторінках служінь.
+`NEWS_QUERY` відбирає максимум п’ять новин із заголовком, датою й адресою за `publishedAt desc, _id asc`. `NewsMagazine` виводить вступ лише першого матеріалу, використовує `ImageWithFallback` і пропускає порожню добірку. Каталог і `MINISTRY_NEWS_QUERY` мають власні запити.
 
 `HomeUpdatesInput` використовує ті самі компоненти й стилі в `HomeSectionPreview`. Запити до опублікованих налаштувань або новин виконуються лише після відкриття перегляду. [Як редагувати](ui-context.md#афіша-й-журнал-на-головній).
 
@@ -101,7 +107,7 @@
 - `app/(front)/team/components/` — Компоненти для сторінки команди (TeamSection, HonorarySection, TeamPhotoBanner, TeamMemberCard)
 - `app/(front)/**/queries.ts` — GROQ-запити, локальні для кожної сторінки
 - `app/studio/` — Sanity Studio (не модифікувати вручну)
-- `components/` — Спільні компоненти (Header, Footer, HeroGradientImage, NewsSlider, PageHero, PageIntro, PlaceholderPage, NotFoundView, **PortableTextBody** — рендер Portable Text-тіла для детальних сторінок news/event/ministry/team, мапить блоки на типографіку сайту, fallback на `<p>` для legacy-рядка)
+- `components/` — Спільні компоненти (Header, Footer, HeroGradientImage, PageHero, PageIntro, PlaceholderPage, NotFoundView, **PortableTextBody** — рендер Portable Text-тіла для детальних сторінок news/event/ministry/team, мапить блоки на типографіку сайту, fallback на `<p>` для legacy-рядка)
 - `ChurchFooter` — async Server Component: підтягує топ-5 служінь із Sanity для колонки футера (динамічні посилання, без хардкоду slug)
 - `app/not-found.tsx` — глобальний 404 для незіставлених URL (додає Header/Footer вручну, бо root layout без хрому); `app/(front)/not-found.tsx` — 404 для `notFound()` усередині сайту (хром із (front)-layout); `app/(front)/error.tsx` — error-межа сегмента (Client Component)
 - `components/sections/` — Спільні секційні компоненти
@@ -147,7 +153,7 @@
 6. `npm run build` ПОВИНЕН проходити перед кожним push/deploy
 7. Sanity TypeGen (`npm run typegen`) запускається при зміні GROQ-запитів або Sanity-схем
 8. CSS-кольори використовують ТІЛЬКИ токени з `globals.css` (`--color-primary`, `--gradient-start/end`) — жодних raw hex
-9. Відповідальні за служіння зв'язуються як **масив weak references** до `teamMember` (`ministry.leaders[]` — кілька осіб на служіння) — дозволяє видаляти служителів без блокування, фронтенд відсіює null усередині масиву та профілі без імені чи slug і ховає блок за відсутності чинних записів (1 особа → singular card; 2+ → сітка міні-карток)
+9. Відповідальні за служіння зв'язуються як **масив weak references** до `teamMember` (`ministry.leaders[]` — кілька осіб на служіння) — дозволяє видаляти служителів без блокування, фронтенд відсіює null усередині масиву та профілі без імені чи slug і ховає блок за відсутності чинних записів (одна або кілька осіб з портретами й переходами на профіль у порядку Studio)
 10. Усі `reference`-поля в Sanity-схемах ЗАВЖДИ використовують `weak: true` — фронтенд-компоненти ОБОВ'ЯЗКОВО перевіряють `null` перед рендером referenced-даних
 11. Дані церкви (NAP, розклад, соцмережі, гео) для UI та JSON-LD ЗАВЖДИ читаються через `getSiteSettings()` (`lib/site-settings.ts`) — Sanity-singleton `siteSettings` із fallback на `lib/church.ts`, крім розкладу. `lib/service-schedule.ts` перевіряє день і час у Studio й на сайті. Для переходу через північ потрібне `endsNextDay`. У JSON-LD передаємо тільки повні інтервали, які можна однозначно показати парою годин. Client Components не фетчать самі: layout/сторінка (Server Component) фетчить і передає `settings` пропсами (напр. `ChurchHeader`). Singleton-інваріант: рівно один документ `siteSettings` (enforced у `structure.ts` + `sanity.config.ts` document.actions)
 12. **Серверний пошук/фільтр великих колекцій**: для типів, що ростуть до тисяч (наразі `mediaItem`), пошук/фільтр/пагінація — на СЕРВЕРІ через GROQ (`match` + токенізований префікс `toMatchQuery`; порожній параметр = `''` → гілка `select(...,true)` без фільтра). **Початковий рендер** — Server Component із `searchParams` (прямий лінк/SEO). **Інтерактивна зміна фільтра** (таб/спікер/пошук) — НЕ навігація, а Server Action (`searchMedia → {cards,total}`) у `useTransition`, що оновлює лише грид (cross-fade); URL синхронізується шалов (`history.replaceState`). Підвантаження («Завантажити ще») — Server Action (`loadMoreMedia`), клієнт акумулює. Спільний трансформер raw→card живе в `lib/` (одне джерело правди для сторінки й екшенів). НЕ фетчити всю колекцію на клієнт для in-memory фільтрування; НЕ робити повну навігацію заради зміни фільтра.

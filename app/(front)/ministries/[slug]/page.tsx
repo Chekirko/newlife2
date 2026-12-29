@@ -3,7 +3,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 
-import { NewsSlider, PageIntro, PhotoViewer, PortableTextBody, type PhotoItem } from '@/components'
+import { PageIntro, PhotoViewer, PortableTextBody, type PhotoItem } from '@/components'
+import { MinistryDirectory } from './components/MinistryDirectory'
+import { MinistryNews } from './components/MinistryNews'
 import { PhotoGalleryGrid } from './components/PhotoGalleryGrid'
 import { MinistryQuote, MinistryTextQuote } from './components/MinistryQuote'
 import { client } from '@/sanity/lib/client'
@@ -42,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
-import { formatDate, jsonLdHtml } from '@/lib/utils'
+import { jsonLdHtml } from '@/lib/utils'
 
 // ============================================
 // PAGE (Server Component)
@@ -50,7 +52,7 @@ import { formatDate, jsonLdHtml } from '@/lib/utils'
 export default async function MinistryDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
 
-  const [ministry, otherMinistries, newsRaw] = await Promise.all([
+  const [ministry, otherMinistries, news] = await Promise.all([
     client.fetch<SanityMinistry | null>(MINISTRY_BY_SLUG_QUERY, { slug }),
     client.fetch<SanityMinistryLink[]>(OTHER_MINISTRIES_QUERY, { slug }),
     client.fetch<SanityNews[]>(MINISTRY_NEWS_QUERY, { slug }),
@@ -61,18 +63,6 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
   const leaders = (ministry.leaders ?? [])
     .filter((leader) => leader != null)
     .filter((leader) => leader.name?.trim() && leader.slug?.trim())
-
-  // Transform news for NewsSlider
-  const newsData = newsRaw.map((n) => ({
-    _id: n._id,
-    title: n.title,
-    slug: n.slug,
-    date: formatDate(n.publishedAt),
-    mainCategory: n.mainCategory,
-    ministry: n.ministry ?? null,
-    text: n.text,
-    image: hasImageAsset(n.image) ? urlFor(n.image).width(600).height(400).url() : null,
-  }))
 
   // Transform gallery images into lightbox-ready photos (thumb + full + lqip)
   const galleryPhotos: PhotoItem[] = (ministry.gallery ?? []).filter(hasImageAsset).map((img, i) => ({
@@ -112,154 +102,75 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
         }}
       />
 
-      {/* Main Content + Sidebar */}
-      <section className="detail-page pb-12 lg:pb-20">
+      <section className="detail-page ministry-detail">
         <div className="container-larexa">
           <PageIntro title={ministry.title} parent={{ label: 'Служіння', href: '/ministries' }} />
-          <div className="flex flex-wrap -mx-4">
-            {/* -------- SIDEBAR -------- */}
-            <aside className="w-full md:w-1/4 px-4 order-last md:order-first">
-              {/* All Ministries List */}
-              <div className="mb-8">
-                <h2 className="card-title sidebar-title mb-4">
-                  Інші служіння
-                </h2>
-                <ul className="space-y-1">
-                  {otherMinistries.map((m) => (
-                    <li key={m._id}>
-                      <Link
-                        href={`/ministries/${m.slug}`}
-                        className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-primary-text transition-colors text-sm font-medium"
-                      >
-                        <svg className="w-4 h-4 text-primary-text flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                        {m.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+        </div>
+        <div className="container-larexa ministry-layout">
+          {otherMinistries.length > 0 && <MinistryDirectory items={otherMinistries} />}
+          <div className="container-larexa ministry-content">
+            {/* Ministry Image */}
+            {mainPhoto && (
+              <div className="relative rounded-xl overflow-hidden mb-8" style={{ aspectRatio: '16 / 9' }}>
+                <PhotoViewer photos={viewerPhotos} className="absolute inset-0 h-full">
+                  <ImageWithFallback
+                    src={mainPhoto.fullUrl}
+                    unoptimized
+                    alt={ministry.title}
+                    fill
+                    sizes="(max-width: 999px) 100vw, 70vw"
+                    className="object-cover"
+                    priority
+                  />
+                </PhotoViewer>
               </div>
+            )}
 
-              {/* Quick Contact CTA */}
-              <div className="bg-grad-readable rounded-xl p-6 text-white text-center">
-                <h2 className="card-title text-white mb-2">Хочете долучитися?</h2>
-                <p className="text-white text-sm mb-4">
-                  Зв&apos;яжіться з нами, щоб дізнатися, як приєднатися до цього служіння.
-                </p>
-                <Link
-                  href="/contact"
-                  className="inline-block bg-white text-gray-800 font-semibold text-sm px-5 py-2.5 rounded-lg hover:bg-gray-100 transition-colors"
-                >
-                  Написати нам
-                </Link>
-              </div>
-            </aside>
-
-            {/* -------- CONTENT -------- */}
-            <div className="w-full md:w-3/4 px-4 mb-10 md:mb-0">
-              {/* Ministry Image */}
-              {mainPhoto && (
-                <div className="relative rounded-xl overflow-hidden mb-8" style={{ aspectRatio: '16 / 9' }}>
-                  <PhotoViewer photos={viewerPhotos} className="absolute inset-0 h-full">
-                    <ImageWithFallback
-                      src={mainPhoto.fullUrl}
-                      unoptimized
-                      alt={ministry.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 75vw"
-                      className="object-cover"
-                      priority
-                    />
-                  </PhotoViewer>
-                </div>
-              )}
-
-              {/* Full Description */}
-              <div className="max-w-none mb-8">
-                <PortableTextBody value={ministry.fullDescription} blockquote={MinistryTextQuote} />
-              </div>
-
-              {/* Bible Quote */}
-              <MinistryQuote text={ministry.bibleQuoteText} reference={ministry.bibleQuoteReference} />
-
-              {/* Responsible(s) — clickable link(s) to /team/[slug] */}
-              {leaders.length === 1 && (
-                <Link
-                  href={`/team/${leaders[0].slug}`}
-                  className="flex items-center gap-5 bg-gray-50 rounded-xl p-6 mt-8 group hover:bg-gray-100 transition-colors no-underline"
-                >
-                  <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full overflow-hidden bg-gray-200 flex-shrink-0 relative ring-2 ring-transparent group-hover:ring-primary transition-all">
-                    <ImageWithFallback
-                      src={hasImageAsset(leaders[0].photo) ? urlFor(leaders[0].photo).width(160).height(160).url() : null}
-                      alt={leaders[0].name}
-                      fill
-                      sizes="80px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500 mb-1">Відповідальний за служіння</p>
-                    <h2 className="card-title m-0 group-hover:text-primary-text transition-colors">
-                      {leaders[0].name}
-                    </h2>
-                  </div>
-                </Link>
-              )}
-
-              {leaders.length > 1 && (
-                <div className="bg-gray-50 rounded-xl p-6 mt-8">
-                  <h2 className="subheading mb-5">Відповідальні за служіння</h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {leaders.map((leader) => (
-                      <Link
-                        key={leader._id}
-                        href={`/team/${leader.slug}`}
-                        className="flex items-center gap-4 group no-underline"
-                      >
-                        <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full overflow-hidden bg-gray-200 flex-shrink-0 relative ring-2 ring-transparent group-hover:ring-primary transition-all">
-                          <ImageWithFallback
-                            src={hasImageAsset(leader.photo) ? urlFor(leader.photo).width(160).height(160).url() : null}
-                            alt={leader.name}
-                            fill
-                            sizes="80px"
-                            className="object-cover"
-                          />
-                        </div>
-                        <h3 className="card-title m-0 group-hover:text-primary-text transition-colors">
-                          {leader.name}
-                        </h3>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Photo Gallery */}
-              {galleryPhotos.length > 0 && (
-                <PhotoGalleryGrid
-                  photos={galleryPhotos}
-                  viewerPhotos={viewerPhotos}
-                  title="Фотогалерея"
-                  className="mt-10"
-                />
-              )}
-
+            {/* Full Description */}
+            <div className="ministry-description">
+              <PortableTextBody value={ministry.fullDescription} blockquote={MinistryTextQuote} />
             </div>
+
+            {/* Bible Quote */}
+            <MinistryQuote text={ministry.bibleQuoteText} reference={ministry.bibleQuoteReference} />
+
+            {leaders.length > 0 && (
+              <section className="ministry-leaders">
+                <h2 className="subheading">
+                  {leaders.length === 1 ? 'Відповідальний за служіння' : 'Відповідальні за служіння'}
+                </h2>
+                <div className="flex flex-wrap justify-center gap-8">
+                  {leaders.map(leader => (
+                    <Link key={leader._id} href={`/team/${leader.slug}`}>
+                      <div className="ministry-portrait">
+                        <ImageWithFallback
+                          src={hasImageAsset(leader.photo) ? urlFor(leader.photo).width(320).height(320).url() : null}
+                          alt={leader.name}
+                          fill
+                          sizes="144px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <h3 className="card-title m-0">{leader.name}</h3>
+                      <span className="updates-link"><span>Профіль</span></span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {galleryPhotos.length > 0 && (
+              <PhotoGalleryGrid
+                photos={galleryPhotos}
+                viewerPhotos={viewerPhotos}
+                title="Фотогалерея"
+                className="mt-10"
+              />
+            )}
           </div>
         </div>
+        <MinistryNews news={news} slug={slug} />
       </section>
-
-      {/* News Slider */}
-      {newsData.length > 0 && (
-        <NewsSlider
-          preTitle="Останні новини"
-          title="Новини служіння"
-          description={`Останні новини та оновлення, пов'язані зі служінням «${ministry.title}»`}
-          news={newsData}
-          className="bg-gray-50"
-        />
-      )}
     </>
   )
 }

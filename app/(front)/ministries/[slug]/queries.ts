@@ -39,7 +39,7 @@ export const MINISTRY_SLUGS_QUERY = defineQuery(`
 
 /** All ministries except one (for sidebar) */
 export const OTHER_MINISTRIES_QUERY = defineQuery(`
-  *[_type == "ministry" && slug.current != $slug] | order(order asc) {
+  *[_type == "ministry" && defined(slug.current) && slug.current != $slug] | order(order asc, _id asc) {
     _id,
     title,
     "slug": slug.current
@@ -48,14 +48,12 @@ export const OTHER_MINISTRIES_QUERY = defineQuery(`
 
 /** News tagged with this ministry (by slug) — newest first. Params: $slug */
 export const MINISTRY_NEWS_QUERY = defineQuery(`
-  *[_type == "news" && $slug in ministries[]->slug.current] | order(publishedAt desc) {
+  *[_type == "news" && $slug in ministries[]->slug.current] | order(publishedAt desc, _id asc)[0...5] {
     _id,
     title,
     "slug": slug.current,
     publishedAt,
     mainCategory,
-    categories,
-    "ministry": ministries[0]->title,
     text,
     "image": select(defined(image.asset->url) => image)
   }

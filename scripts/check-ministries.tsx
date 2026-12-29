@@ -4,7 +4,7 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import MinistryDetailPage from '@/app/(front)/ministries/[slug]/page'
 import { MinistryGridSection } from '@/app/(front)/ministries/components/MinistryGrid'
-import { MINISTRY_BY_SLUG_QUERY, MINISTRY_NEWS_QUERY } from '@/app/(front)/ministries/[slug]/queries'
+import { MINISTRY_BY_SLUG_QUERY, MINISTRY_NEWS_QUERY, OTHER_MINISTRIES_QUERY } from '@/app/(front)/ministries/[slug]/queries'
 import { client } from '@/sanity/lib/client'
 
 // The standalone tsx runner uses the classic JSX runtime for page components.
@@ -21,6 +21,7 @@ async function check() {
   mock.method(client, 'fetch', async (query: string) => {
     if (query === MINISTRY_BY_SLUG_QUERY) return ministry
     if (query === MINISTRY_NEWS_QUERY) return news
+    if (query === OTHER_MINISTRIES_QUERY) return [{ _id: '1', title: 'Молодь', slug: 'youth' }]
     return []
   })
   async function render() {
@@ -32,22 +33,25 @@ async function check() {
     const html = await render()
     assert.match(html, /<h1 class="page-title">Хор<\/h1>/)
     assert.doesNotMatch(html, /page-hero|aspect-ratio:16/)
-    assert.deepEqual(html.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2'])
-    assert.match(html, /<h2\b[^>]*>Інші служіння<\/h2>/)
-    assert.match(html, /<h2\b[^>]*>Хочете долучитися\?<\/h2>/)
-    assert.match(html, /href="\/contact"/)
+    assert.deepEqual(html.match(/<h[1-6]\b/g), ['<h1', '<h2'])
+    assert.match(html, /aria-label="Інші служіння"/)
+    assert.match(html, /aria-expanded="false" aria-controls="ministry-links"/)
+    assert.equal(html.match(/href="\/ministries\/youth"/g)?.length, 1)
+    assert.doesNotMatch(html, /Хочете долучитися|Написати нам|href="\/contact"|Новини служіння/)
     assert.doesNotMatch(html, /Відповідальн|href="\/team\//)
   }
   ministry.leaders = [null, first, null]
   const single = await render()
   assert.match(single, /Відповідальний за служіння/)
-  assert.match(single, /<h2\b[^>]*>Анна<\/h2>/)
+  assert.match(single, /<h3\b[^>]*>Анна<\/h3>/)
+  assert.match(single, /Профіль/)
+  assert.doesNotMatch(single, /href="\/contact"/)
   assert.equal(single.match(/href="\/team\/[^"]+"/g)?.join(), 'href="/team/anna"')
 
   ministry.leaders = [second, null, first]
   const multiple = await render()
   assert.match(multiple, /<h2\b[^>]*>Відповідальні за служіння<\/h2>/)
-  assert.deepEqual(multiple.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2', '<h2', '<h3', '<h3'])
+  assert.deepEqual(multiple.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2', '<h3', '<h3'])
   assert.deepEqual(multiple.match(/href="\/team\/[^"]+"/g), ['href="/team/ivan"', 'href="/team/anna"'])
   console.log('Ministry leader references OK')
 
@@ -108,6 +112,19 @@ async function check() {
   assert.match(ministryQuotes, /<blockquote[^>]*><em[^>]*>Співайте Господу нову пісню<\/em>/)
   assert.doesNotMatch(ministryQuotes, /<figcaption/)
   console.log('Ministry Bible and Portable Text quotes OK')
+
+  assert.match(MINISTRY_NEWS_QUERY, /\$slug in ministries\[\]->slug.current/)
+  assert.match(MINISTRY_NEWS_QUERY, /order\(publishedAt desc, _id asc\)\[0\.\.\.5\]/)
+  assert.match(mixed, /href="\/news\?ministry=choir"/)
+  assert.ok(mixed.indexOf('Фотогалерея') < mixed.indexOf('Новини служіння'))
+  for (let i = 2; i <= 5; i++) {
+    news.push({ _id: String(i), title: 'Зустріч', slug: 'post-' + i, publishedAt: '2025-12-01', image: photo })
+  }
+  const stories = await render()
+  assert.equal(stories.match(/Читати новину/g)?.length, 1)
+  assert.deepEqual(stories.match(/href="\/news\/[^"]+"/g),
+    ['concert', 'post-2', 'post-3', 'post-4', 'post-5'].map(slug => `href="/news/${slug}"`))
+  console.log('Ministry news OK')
 }
 
 void check()

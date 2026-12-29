@@ -4,7 +4,7 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import NewsPage, { generateMetadata as newsMetadata } from '@/app/(front)/news/page'
 import EventsPage, { generateMetadata as eventsMetadata } from '@/app/(front)/events/page'
-import { NEWS_CATEGORIES_QUERY, NEWS_COUNT_QUERY, NEWS_PAGINATED_QUERY } from '@/app/(front)/news/queries'
+import { NEWS_CATEGORIES_QUERY, NEWS_COUNT_QUERY, NEWS_MINISTRY_TITLE_QUERY, NEWS_PAGINATED_QUERY, NEWS_RECENT_QUERY } from '@/app/(front)/news/queries'
 import { EVENTS_SUMMARY_QUERY, EVENTS_PAGINATED_QUERY } from '@/app/(front)/events/queries'
 import { client } from '@/sanity/lib/client'
 
@@ -14,11 +14,17 @@ Object.assign(process.env, { NODE_ENV: 'test' })
 async function check() {
   let total = 0
   let reads = 0
+  let ministry = ''
   let calendar: { _id: string; startDate: string; current: boolean; type: string; title: string; slug: string }[] = []
   const category = 'Свята & зустрічі'
   mock.method(client, 'fetch', async (query: string, params: Record<string, unknown>) => {
     if (query === NEWS_CATEGORIES_QUERY) return { categories: total ? [category] : [] }
-    if (query === NEWS_COUNT_QUERY || query === NEWS_PAGINATED_QUERY) assert.equal(params.category, category)
+    if (ministry) assert.ok(query !== NEWS_CATEGORIES_QUERY && query !== NEWS_RECENT_QUERY)
+    if (query === NEWS_MINISTRY_TITLE_QUERY) return params.ministry === 'youth' ? 'Молодіжне служіння' : null
+    if (query === NEWS_COUNT_QUERY || query === NEWS_PAGINATED_QUERY) {
+      assert.equal(params.category, ministry ? '' : category)
+      assert.equal(params.ministry, ministry)
+    }
     if (query === NEWS_COUNT_QUERY) return total
     if (query === EVENTS_SUMMARY_QUERY) return {
       total, current: calendar.filter(item => item.current).length, featuredId: calendar[0]?._id ?? null,
@@ -81,6 +87,22 @@ async function check() {
     assert.equal(url.searchParams.get('category'), path === '/news' ? category : null)
     await expectFirst('3')
   }
+  ministry = 'youth'
+  total = 14
+  const filtered = (page?: string) => ({ searchParams: Promise.resolve({ ministry, category, page }) })
+  const filteredHtml = renderToStaticMarkup(await NewsPage(filtered('2')))
+  assert.match(filteredHtml, /Молодіжне служіння/)
+  assert.match(filteredHtml, /href="\/news\?ministry=youth"/)
+  assert.match(filteredHtml, /href="\/news\?page=3&amp;ministry=youth"/)
+  assert.match(filteredHtml, /href="\/news">Усі новини церкви/)
+  assert.doesNotMatch(filteredHtml, /category=|news-recent/)
+  assert.equal((await newsMetadata(filtered('2'))).alternates?.canonical, '/news?page=2&ministry=youth')
+  await assert.rejects(NewsPage(filtered('4')), { digest: 'NEXT_REDIRECT;replace;/news?ministry=youth;307;' })
+  total = 0
+  assert.match(renderToStaticMarkup(await NewsPage(filtered())), /Новин не знайдено/)
+  ministry = 'deleted'
+  await assert.rejects(NewsPage(filtered()), { digest: 'NEXT_REDIRECT;replace;/news;307;' })
+  ministry = ''
   calendar = Array.from({ length: 121 }, (_, i) => ({
     _id: String(i), title: `Зустріч ${i}`, slug: `meeting-${i}`,
     current: i < 13, type: i === 1 ? 'оголошення' : 'подія',
