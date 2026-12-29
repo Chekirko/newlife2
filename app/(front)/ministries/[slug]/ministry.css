@@ -6,11 +6,12 @@
 .ministry-layout {
   display: grid;
   grid-template-columns: 27% minmax(0, 1fr);
-  gap: clamp(28px, 3vw, 50px);
+  column-gap: clamp(28px, 3vw, 50px);
   align-items: start;
   margin-bottom: clamp(48px, 5.8vw, 92px);
 }
-.ministry-content:only-child { grid-column: 1 / -1; }
+.ministry-content:first-child,
+.ministry-sections { grid-column: 1 / -1; }
 .ministry-directory h2 { margin: 0 0 15px; }
 .ministry-directory button { display: none; }
 .ministry-directory ul { list-style: none; padding: 0; margin: 0; }
@@ -37,6 +38,7 @@
   line-height: 1.625;
 }
 .ministry-description li + li { margin-top: 7px; }
+.ministry-description > :last-child { margin-bottom: 0; }
 .ministry-description li::marker { color: var(--color-primary-text); }
 
 .ministry-leaders {
@@ -93,7 +95,7 @@
   .ministry-detail { display: flex; flex-direction: column; reading-flow: flex-visual; }
   .ministry-detail .container-larexa { width: 100%; }
   .ministry-layout { display: contents; }
-  .ministry-content { margin-bottom: 48px; }
+  .ministry-sections { margin-bottom: 48px; }
   .ministry-directory { order: 1; padding-block: 22px 32px; }
   .ministry-directory h2 { margin: 0; }
   .ministry-directory h2 > span, .ministry-directory ul { display: none; }

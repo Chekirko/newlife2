@@ -130,7 +130,9 @@ export default async function MinistryDetailPage({ params }: { params: Promise<{
             <div className="ministry-description">
               <PortableTextBody value={ministry.fullDescription} blockquote={MinistryTextQuote} />
             </div>
+          </div>
 
+          <div className="container-larexa ministry-sections">
             {/* Bible Quote */}
             <MinistryQuote text={ministry.bibleQuoteText} reference={ministry.bibleQuoteReference} />
 
