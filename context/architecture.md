@@ -66,6 +66,10 @@
 
 **Служіння.** На `/ministries/[slug]` після перевірки активів `PhotoGalleryGrid` бере перші сім фото з `galleryPhotos`. Лише для заголовка вибирає до двох різних `thumbUrl` з цієї мозаїки. `AlbumPrint` повторно використовує ті самі URL. Відбитки не входять до `viewerPhotos` окремими елементами. Основне фото та вся галерея залишаються доступними в початковому порядку. Нових запитів GROQ, полів служіння або копій зображень у Sanity немає.
 
+## Контакти · Візит
+
+Сторінка `/contact` використовує наявні `getSiteSettings()` і `getPageHeroes()` з ISR 60 с. Координати для Google Maps і маршруту беруться з одного `geo`. Сервер повертає всі перевірені записи `serviceSchedule` у порядку Studio. Клієнтський `ContactSchedule` додає одну позначку за допомогою `nextServiceIndex` за часом Europe/Kyiv, оновлює вибір на межі хвилини й при поверненні на вкладку. Часова позначка не потрапляє в статичний HTML. Без JavaScript весь розклад залишається доступним. Схема Sanity та запити збережені.
+
 ## Контактна форма C1 (2026-10-25)
 
 `/contact/components/ContactForm` → page-local `actions.ts` (Server Action) → Zod-validation/honeypot → адреса одержувача з серверного env або `getSiteSettings()` → `delivery.ts` (server-only) → Upstash REST EVAL (атомарні ліміти між instances) → Resend HTTP API. Ключі тільки в server env, plain-text лист, visitor email лише Reply-To. Звернення не зберігаються у CMS/browser/application logs; Redis має тільки HMAC keys/counts із TTL. Конфігурація відсутня/сервіс не відповідає → помилка, без удаваного успіху. Докладно: `docs/contact-form.md`; реальний email/Redis QA потребує конфігурації. Нових Sanity-схем або API routes немає.

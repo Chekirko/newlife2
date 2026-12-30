@@ -13,14 +13,17 @@ for (const page of ['history', 'contact']) {
     const map = main.indexOf('<iframe')
     assert.ok(target >= 0 && target < address && address < phone && phone < map,
       'The mobile #map link must lead to the address and phone before the iframe')
+    assert.match(main, /Завітайте до нас/)
+    assert.match(main, /Прокласти маршрут/)
+    assert.match(main, /Молитовна підтримка.*Загальні питання.*<form/s)
+    assert.equal(html.match(/href="\/contact#map"/g)?.length, 2)
   }
   const headings = [...main.matchAll(/<h([1-6])\b[^>]*>(.*?)<\/h\1>/gs)]
   const levels = headings.map(([, level]) => Number(level))
   assert.deepEqual(levels.slice(0, 2), [1, 2], page)
   assert.ok(headings.every(([, , title]) => title.trim()), page)
-  const endSections = page === 'history' ? 1 : 2
-  assert.deepEqual(levels.slice(-endSections), Array(endSections).fill(2), page)
-  const cards = levels.slice(2, -endSections)
+  assert.equal(levels.at(-1), 2, page)
+  const cards = levels.slice(2, -1)
   assert.ok(cards.length && cards.every(level => level === 3), page)
   const footer = html.match(/<footer\b[^>]*>(.*?)<\/footer>/s)?.[1]
   assert.ok(footer, page)

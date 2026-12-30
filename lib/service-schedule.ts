@@ -1,3 +1,5 @@
+import { EVENT_TIME_ZONE } from './utils'
+
 export const serviceDays = new Map([
   ['Понеділок', 'Monday'],
   ['Вівторок', 'Tuesday'],
@@ -70,6 +72,33 @@ export function serviceSchedule(rows?: (ServiceRow | null)[] | null) {
     return [{ dayOfWeek, opens: time, closes: endTime }]
   })
   return { services, openingHours }
+}
+
+const kyivClock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: EVENT_TIME_ZONE, weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+})
+
+/** Compare weekly wall times in Kyiv, keeping the current start minute inclusive. */
+export function nextServiceIndex(services: { day: string; time: string }[], now: Date) {
+  const parts = kyivClock.formatToParts(now)
+  const part = (type: string) => parts.find(p => p.type === type)!.value
+  const days = [...serviceDays.values()]
+  const current = days.indexOf(part('weekday')) * 1440 + Number(part('hour')) * 60 + Number(part('minute'))
+  const week = 7 * 1440
+  let best = week
+  let next = -1
+  services.forEach(({ day, time }, index) => {
+    const weekday = serviceDays.get(day)
+    if (!weekday || !isServiceTime(time)) return
+    const [hour, minute] = time.split(':').map(Number)
+    const start = days.indexOf(weekday) * 1440 + hour * 60 + minute
+    const distance = (start - current + week) % week
+    if (distance < best) {
+      best = distance
+      next = index
+    }
+  })
+  return next
 }
 
 export function scheduleSummary(services: ReturnType<typeof serviceSchedule>['services']) {

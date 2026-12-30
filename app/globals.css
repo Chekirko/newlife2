@@ -10,6 +10,7 @@
 @import "./(front)/team/photobook.css";
 @import "./(front)/ministries/[slug]/ministry.css";
 @import "./(front)/events/events.css";
+@import "./(front)/contact/visit.css";
 @import "./headings.css";
 @import "./page-intro.css";
 
