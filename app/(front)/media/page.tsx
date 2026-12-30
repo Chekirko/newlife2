@@ -9,13 +9,26 @@ import { jsonLdHtml } from '@/lib/utils'
 import { getYouTubeId, getYouTubeThumbnail, getYouTubeEmbedUrl } from '@/lib/youtube'
 import { getMediaSearchText, toMediaCard, toMatchQuery, type RawMediaItem } from '@/lib/media'
 import {
+  MEDIA_CATEGORIES_QUERY,
   MEDIA_SEARCH_QUERY,
   MEDIA_COUNT_QUERY,
   MEDIA_SPEAKERS_QUERY,
   MEDIA_PER_PAGE,
 } from './queries'
 import { getLiveVideoId } from '@/lib/live-stream'
+import type { Category } from '../components/CategoryNav'
 import { MediaGallery } from './components/MediaGallery'
+
+const MEDIA_CATEGORIES = [
+  { name: '', label: 'Всі' },
+  { name: 'трансляція', label: 'Трансляції' },
+  { name: 'проповідь', label: 'Проповіді' },
+  { name: 'пісня', label: 'Пісні' },
+  { name: 'свідчення', label: 'Свідчення' },
+  { name: 'вірші', label: 'Вірші' },
+  { name: 'програми', label: 'Програми' },
+  { name: 'різне', label: 'Різне' },
+] as const
 
 export const revalidate = 60 // Revalidate page every 60 seconds
 
@@ -41,10 +54,11 @@ export default async function MediaPage({
     end: MEDIA_PER_PAGE,
   }
 
-  const [itemsRaw, total, speakers, heroes, settings] = await Promise.all([
+  const [itemsRaw, total, speakers, categories, heroes, settings] = await Promise.all([
     client.fetch<RawMediaItem[]>(MEDIA_SEARCH_QUERY, params),
     client.fetch<number>(MEDIA_COUNT_QUERY, { category, speaker, q: params.q }),
     client.fetch<string[]>(MEDIA_SPEAKERS_QUERY),
+    client.fetch<Category[]>(MEDIA_CATEGORIES_QUERY, { categories: MEDIA_CATEGORIES }),
     getPageHeroes(),
     getSiteSettings(),
   ])
@@ -106,6 +120,7 @@ export default async function MediaPage({
             initialCards={cards}
             total={total}
             speakers={speakers}
+            categories={categories}
             category={category}
             speaker={speaker}
             q={q}

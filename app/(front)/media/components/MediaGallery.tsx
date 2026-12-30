@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
+import { CategoryNav, type Category } from '../../components/CategoryNav'
 import { clsx } from 'clsx'
 import { MediaCard, type MediaCardItem } from './MediaCard'
 import { Lightbox } from './Lightbox'
@@ -17,21 +18,11 @@ import { useBatchFocus } from './useBatchFocus'
 // appends the next batch via loadMoreMedia. Clicking a card opens the Lightbox.
 // =========================================
 
-const CATEGORIES = [
-  { value: '', label: 'Всі' },
-  { value: 'трансляція', label: 'Трансляції' },
-  { value: 'проповідь', label: 'Проповіді' },
-  { value: 'пісня', label: 'Пісні' },
-  { value: 'свідчення', label: 'Свідчення' },
-  { value: 'вірші', label: 'Вірші' },
-  { value: 'програми', label: 'Програми' },
-  { value: 'різне', label: 'Різне' },
-] as const
-
 interface MediaGalleryProps {
   initialCards: MediaCardItem[]
   total: number
   speakers: string[]
+  categories: Category[]
   category: string
   speaker: string
   q: string
@@ -41,13 +32,14 @@ export function MediaGallery({
   initialCards,
   total: initialTotal,
   speakers,
+  categories,
   category: initialCategory,
   speaker: initialSpeaker,
   q: initialQ,
 }: MediaGalleryProps) {
   const [isPending, startTransition] = useTransition()
   const filterVersion = useRef(0)
-  const selectedCategory = useRef<HTMLButtonElement>(null)
+  const searchBox = useRef<HTMLInputElement>(null)
 
   // Committed filter state (drives the server action + the shallow URL).
   const [category, setCategory] = useState(initialCategory)
@@ -55,6 +47,7 @@ export function MediaGallery({
   const [q, setQ] = useState(initialQ)
   const [search, setSearch] = useState(initialQ) // search-box value (debounced into q)
 
+  const [resultCategory, setResultCategory] = useState(initialCategory)
   const [cards, setCards] = useState(initialCards)
   const { grid, focusNextBatch } = useBatchFocus(cards.length)
   const [failure, setFailure] = useState<'filter' | 'more' | null>(null)
@@ -74,6 +67,7 @@ export function MediaGallery({
       setFailure(null)
       // Replacing history during an in-flight action can interrupt Next's action queue.
       window.history.replaceState(null, '', buildUrl(next))
+      setResultCategory(next.category)
       setCards(res.cards)
       setTotal(res.total)
     })
@@ -140,85 +134,57 @@ export function MediaGallery({
 
   return (
     <>
-      {/* Search */}
-      <div className="mx-auto mb-6 max-w-xl">
-        <label htmlFor="media-search" className="sr-only">
-          Пошук по медіатеці
-        </label>
-        <div className="relative">
-          <i className="fas fa-search pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-          <input
-            id="media-search"
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Пошук за назвою, проповідником, темою…"
-            className="w-full rounded-full border border-gray-200 bg-white py-3 pl-11 pr-4 text-sm text-gray-700 shadow-sm focus:border-primary-text focus:ring-2 focus:ring-primary-text"
-          />
-        </div>
-      </div>
-
-      {/* Category filters */}
-      <div className="flex justify-center">
-        <div
-          role="group"
-          aria-label="Фільтр медіа за категорією"
-          className="inline-flex flex-wrap justify-center gap-1 rounded-full border border-gray-200 bg-white p-1.5 shadow-sm"
-        >
-          {CATEGORIES.map((option) => {
-            const isActive = category === option.value
-            return (
-              <button
-                key={option.value}
-                ref={isActive ? selectedCategory : null}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => onCategory(option.value)}
-                className={clsx(
-                  'rounded-full px-5 py-2 text-sm font-semibold transition-colors',
-                  isActive ? 'bg-grad-readable text-white' : 'text-gray-600 hover:text-gray-900',
-                )}
-              >
-                {option.label}
-              </button>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* Speaker filter — sermons only */}
-      {category === 'проповідь' && speakers.length > 0 && (
-        <div className="mt-6 flex items-center justify-center gap-2">
-          <label htmlFor="speaker-filter" className="text-sm text-gray-500">
-            Проповідник:
+      <div className="media-filters">
+        <CategoryNav categories={categories} activeCategory={category} onSelect={onCategory} />
+        <div className="media-tools">
+          <label className="media-search">
+            <span className="sr-only">Пошук по медіатеці</span>
+            <i className="fas fa-search" aria-hidden="true" />
+            <input
+              ref={searchBox}
+              id="media-search"
+              type="search"
+              value={search}
+              onChange={event => setSearch(event.target.value)}
+              placeholder="Назва, проповідник, тема…"
+            />
           </label>
-          <select
-            id="speaker-filter"
-            value={speaker}
-            onChange={(e) => onSpeaker(e.target.value)}
-            className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 focus:border-primary-text"
-          >
-            <option value="">Усі</option>
-            {speakers.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
+          {category === 'проповідь' && speakers.length > 0 && (
+            <select
+              id="speaker-filter"
+              aria-label="Проповідник"
+              value={speaker}
+              onChange={event => onSpeaker(event.target.value)}
+            >
+              <option value="">Усі проповідники</option>
+              {speakers.map(name => <option key={name} value={name}>{name}</option>)}
+            </select>
+          )}
+          <div className="media-status">
+            <p role="status" aria-atomic="true">{status}</p>
+            {(category || search || speaker) && (
+              <button
+                type="button"
+                className="min-h-8 font-medium text-primary-text underline underline-offset-4"
+                onClick={() => {
+                  searchBox.current?.focus()
+                  setSearch('')
+                  applyFilter({ category: '', speaker: '', q: '' })
+                }}
+              >
+                Скинути
+              </button>
+            )}
+          </div>
         </div>
-      )}
-
-      {/* Results count — announced to screen readers */}
-      <p className="mt-6 text-center text-sm text-gray-500" role="status" aria-atomic="true">
-        {status}
-      </p>
+      </div>
       {failure === 'filter' && (
         <button
           type="button"
           className="mx-auto mt-2 block text-primary-text underline"
           disabled={isPending}
           onClick={() => {
-            selectedCategory.current?.focus()
+            searchBox.current?.focus()
             applyFilter({ category, speaker, q: search })
           }}
         >
@@ -232,14 +198,14 @@ export function MediaGallery({
       <div
         aria-busy={isPending}
         className={clsx(
-          'mt-4 transition-opacity duration-200 motion-reduce:transition-none',
+          'transition-opacity duration-200 motion-reduce:transition-none',
           isPending && 'pointer-events-none opacity-50',
         )}
       >
         {cards.length > 0 ? (
-          <div ref={grid} className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div ref={grid} className="grid grid-cols-1 items-start gap-x-6 gap-y-7 sm:gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {cards.map((item) => (
-              <MediaCard key={item._id} item={item} onPlay={setActive} />
+              <MediaCard key={item._id} item={item} showCategory={!resultCategory} onPlay={setActive} />
             ))}
           </div>
         ) : (

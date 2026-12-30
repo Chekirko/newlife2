@@ -17,7 +17,7 @@ import type { SanityNews } from '@/sanity/lib/types'
 import { NewsCard } from './components/NewsCard'
 import { NewsPagination } from './components/NewsPagination'
 import { SidebarRecentPosts } from './components/SidebarRecentPosts'
-import { NewsCategories } from './components/NewsCategories'
+import { CategoryNav } from '../components/CategoryNav'
 import Link from 'next/link'
 
 import { categoryList } from './category-list'
@@ -78,7 +78,7 @@ export default async function NewsPage({ searchParams }: ListPageProps) {
               <Link href="/news" className="updates-link">Усі новини церкви</Link>
             </div>
           )}
-          {archive && <NewsCategories categories={categoryList(archive)} activeCategory={category || ''} />}
+          {archive && <CategoryNav categories={categoryList(archive)} activeCategory={category || ''} />}
           <div className={`news-edition${recentPosts.length ? ' has-recent' : ''}`}>
             <div className="news-list">
               {news.length ? news.map((item, index) => (

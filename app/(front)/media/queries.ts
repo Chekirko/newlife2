@@ -37,6 +37,14 @@ export const MEDIA_SEARCH_QUERY = defineQuery(`
 
 export const MEDIA_COUNT_QUERY = defineQuery(`count(*[${MEDIA_FILTER}])`)
 
+// Archive counts stay independent of the current search and include empty categories.
+export const MEDIA_CATEGORIES_QUERY = defineQuery(`
+  $categories[]{
+    name, label,
+    "count": count(*[_type == "mediaItem" && (^.name == "" || category == ^.name)])
+  }
+`)
+
 export const MEDIA_SPEAKERS_QUERY = defineQuery(`
   array::unique(*[_type == "mediaItem" && category == "проповідь" && defined(speaker)].speaker)
 `)
