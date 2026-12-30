@@ -2,14 +2,23 @@
 
 import Link from 'next/link'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { visibleCategories, type NewsCategory } from '../category-list'
+import { visibleCategories } from '../news/category-list'
 
-interface Props {
-  categories: NewsCategory[]
-  activeCategory: string
+export interface Category {
+  name: string
+  label?: string
+  count: number
 }
 
-export function NewsCategories({ categories, activeCategory }: Props) {
+interface Props {
+  categories: Category[]
+  activeCategory: string
+  onSelect?: (name: string) => void
+}
+
+export function CategoryNav({ categories, activeCategory, onSelect }: Props) {
+  const heading = onSelect ? 'Рубрики відео' : 'Категорії новин'
+  const Heading = onSelect ? 'p' : 'h2'
   const nav = useRef<HTMLElement>(null)
   const measure = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
@@ -43,7 +52,7 @@ export function NewsCategories({ categories, activeCategory }: Props) {
 
   useLayoutEffect(() => {
     const row = track.current
-    const selected = row?.querySelector<HTMLElement>('[aria-current]')
+    const selected = row?.querySelector<HTMLElement>('[aria-current], [aria-pressed=true]')
     if (row && selected) {
       row.scrollLeft = selected.offsetLeft + (selected.offsetWidth - row.clientWidth) / 2
     }
@@ -64,24 +73,39 @@ export function NewsCategories({ categories, activeCategory }: Props) {
     sheet.current?.close()
   }
 
-  function link({ name, count }: NewsCategory, inList = false) {
+  function option({ name, label, count }: Category, inList = false) {
+    const selected = name === activeCategory
+    const className = inList ? 'news-option' : 'news-tab'
+    const content = (
+      <>
+        {label ?? (name || 'Усі новини')}
+        {inList && (
+          <>
+            {selected && <i className="fas fa-check ml-auto" aria-hidden="true" />}
+            <span className="text-gray-600 text-sm tabular-nums">{count}</span>
+          </>
+        )}
+      </>
+    )
+    if (onSelect) {
+      return (
+        <button type="button" key={name} className={className} aria-pressed={selected}
+          onClick={() => { closeMenus(); onSelect(name) }}>
+          {content}
+        </button>
+      )
+    }
     return (
       <Link
         key={name}
-        className={inList ? 'news-option' : 'news-tab'}
+        className={className}
         href={name ? `/news?category=${encodeURIComponent(name)}` : '/news'}
         aria-current={name === activeCategory ? 'page' : undefined}
         prefetch={false}
         scroll={false}
         onClick={closeMenus}
       >
-        {name || 'Усі новини'}
-        {inList && (
-          <>
-            {name === activeCategory && <i className="fas fa-check ml-auto" aria-hidden="true" />}
-            <span className="text-gray-600 text-sm tabular-nums">{count}</span>
-          </>
-        )}
+        {content}
       </Link>
     )
   }
@@ -92,7 +116,7 @@ export function NewsCategories({ categories, activeCategory }: Props) {
   return (
     <nav
       className="news-categories"
-      aria-label="Категорії новин"
+      aria-label={heading}
       ref={nav}
       onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
@@ -103,9 +127,9 @@ export function NewsCategories({ categories, activeCategory }: Props) {
     >
       <div className="absolute inset-x-0 h-0 overflow-hidden invisible" aria-hidden="true">
         <div ref={measure} className="news-ruler">
-          {categories.map(({ name }) => (
+          {categories.map(({ name, label }) => (
             <span key={name} className="news-tab" aria-current={name === activeCategory ? 'page' : undefined}>
-              {name || 'Усі новини'}
+              {label ?? (name || 'Усі новини')}
             </span>
           ))}
           <span className="news-more">{label}</span>
@@ -132,7 +156,7 @@ export function NewsCategories({ categories, activeCategory }: Props) {
         onPointerUp={() => { drag.current = null }}
         onPointerCancel={() => { drag.current = null }}
       >
-        {categories.map((item, i) => visible[i] !== false && link(item))}
+        {categories.map((item, i) => visible[i] !== false && option(item))}
       </div>
       {hidden.length > 0 && (
         <div className="news-overflow">
@@ -141,7 +165,7 @@ export function NewsCategories({ categories, activeCategory }: Props) {
             {label}
           </button>
           <div className="news-menu" id="news-other" hidden={!open}>
-            {hidden.map(item => link(item, true))}
+            {hidden.map(item => option(item, true))}
           </div>
         </div>
       )}
@@ -152,7 +176,7 @@ export function NewsCategories({ categories, activeCategory }: Props) {
         aria-haspopup="dialog"
         onClick={() => {
           sheet.current?.showModal()
-          sheet.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' })
+          sheet.current?.querySelector('[aria-current], [aria-pressed=true]')?.scrollIntoView({ block: 'nearest' })
         }}
       >
         <i className="fas fa-list" aria-hidden="true" />
@@ -166,12 +190,12 @@ export function NewsCategories({ categories, activeCategory }: Props) {
         }}
       >
         <div className="flex items-center justify-between pb-2">
-          <h2 className="subheading" id="news-sheet-title">Категорії новин</h2>
+          <Heading className="subheading" id="news-sheet-title">{heading}</Heading>
           <button type="button" aria-label="Закрити" className="size-11" onClick={closeMenus}>
             <i className="fas fa-times" aria-hidden="true" />
           </button>
         </div>
-        <div className="news-options">{categories.map(item => link(item, true))}</div>
+        <div className="news-options">{categories.map(item => option(item, true))}</div>
       </dialog>
     </nav>
   )

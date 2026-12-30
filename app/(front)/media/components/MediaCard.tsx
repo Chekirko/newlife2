@@ -3,12 +3,6 @@
 import { useId } from 'react'
 import { MediaCover } from './MediaCover'
 
-// =========================================
-// MediaCard — a full-card button labelled by the visible heading opens
-// the lightbox player. Cover image falls back to the YouTube
-// thumbnail (resolved server-side). Speaker / scripture show for sermons.
-// =========================================
-
 export interface MediaCardItem {
   _id: string
   title: string
@@ -24,70 +18,48 @@ export interface MediaCardItem {
 
 interface MediaCardProps {
   item: MediaCardItem
+  showCategory?: boolean
   onPlay: (item: MediaCardItem) => void
 }
 
-export function MediaCard({ item, onPlay }: MediaCardProps) {
+export function MediaCard({ item, showCategory = true, onPlay }: MediaCardProps) {
   const titleId = useId()
+  const unavailableId = useId()
   return (
-    <div className="group relative min-w-0 rounded-2xl bg-white text-left shadow-sm ring-1 ring-gray-100 transition-shadow hover:shadow-md">
-      {/* Cover with play overlay */}
-      <div className="relative aspect-video w-full overflow-hidden rounded-t-2xl bg-gray-100">
+    <article className="media-card relative min-w-0">
+      <div className="relative aspect-video overflow-hidden rounded-[6px] bg-gray-100">
         <MediaCover
           item={item}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes="(min-width: 1200px) 374px, (min-width: 992px) 31vw, (min-width: 576px) 48vw, 100vw"
         />
         {item.youtubeId && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/15 transition-colors group-hover:bg-black/30">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-primary-text shadow-md transition-transform group-hover:scale-110">
-              <i className="fas fa-play ml-0.5 text-xl" />
-            </span>
-          </div>
-        )}
-        <span className="bg-grad-readable absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold capitalize text-white">
-          {item.category}
-        </span>
-      </div>
-
-      {/* Body */}
-      <div className="p-5">
-        <div className="mb-2 flex h-5 items-center gap-x-3 overflow-hidden text-xs text-gray-500">
-          <span className="flex flex-shrink-0 items-center gap-1.5">
-            <i className="far fa-calendar-alt" />
-            {item.date}
+          <span className="media-play" aria-hidden="true">
+            <i className="fas fa-play" />
           </span>
-          {item.speaker && (
-            <span className="flex items-center gap-1.5 truncate">
-              <i className="far fa-user flex-shrink-0" />
-              <span className="truncate">{item.speaker}</span>
-            </span>
-          )}
-        </div>
-        <h2 id={titleId} className="mb-2 line-clamp-2 min-h-[2.5em] card-title transition-colors group-hover:text-primary-text">
-          {item.title}
-        </h2>
-        <p className="line-clamp-2 h-11 text-sm text-gray-600">{item.description}</p>
-        {item.tags && item.tags.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {item.tags.slice(0, 3).map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-600"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
         )}
+      </div>
+      <div className="mt-3 sm:mt-4">
+        {((showCategory && item.category) || item.date) && (
+          <p className="media-byline">
+            {showCategory && item.category && <span className="font-semibold text-primary-text first-letter:uppercase">{item.category}</span>}
+            {item.date && <span>{item.date}</span>}
+          </p>
+        )}
+        <h2 id={titleId} className="card-title">{item.title}</h2>
+        {item.speaker && <p>{item.speaker}</p>}
+        {item.description && <p>{item.description}</p>}
+        {!!item.tags?.length && <p className="media-tags">{item.tags.join(' · ')}</p>}
+        {!item.youtubeId && <p id={unavailableId} className="font-semibold">Відео недоступне</p>}
       </div>
       <button
         type="button"
         aria-labelledby={titleId}
-        aria-haspopup="dialog"
+        aria-haspopup={item.youtubeId ? 'dialog' : undefined}
         aria-disabled={!item.youtubeId}
+        aria-describedby={item.youtubeId ? undefined : unavailableId}
         onClick={() => item.youtubeId && onPlay(item)}
-        className="absolute inset-0 rounded-2xl"
+        className="absolute inset-0 aria-disabled:cursor-default"
       />
-    </div>
+    </article>
   )
 }

@@ -6,6 +6,7 @@
 @import "./(front)/components/community-life.css";
 @import "./(front)/components/home-updates.css";
 @import "./(front)/news/news.css";
+@import "./(front)/media/media.css";
 @import "./(front)/ministries/album.css";
 @import "./(front)/team/photobook.css";
 @import "./(front)/ministries/[slug]/ministry.css";

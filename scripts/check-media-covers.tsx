@@ -6,7 +6,7 @@ import { FeaturedSermon } from '@/app/(front)/components/FeaturedSermon'
 import { MediaCard } from '@/app/(front)/media/components/MediaCard'
 import MediaPage from '@/app/(front)/media/page'
 import PhotosPage from '@/app/(front)/media/photos/page'
-import { MEDIA_SEARCH_QUERY } from '@/app/(front)/media/queries'
+import { MEDIA_CATEGORIES_QUERY, MEDIA_SEARCH_QUERY } from '@/app/(front)/media/queries'
 import { toMediaCard, type RawMediaItem } from '@/lib/media'
 import { client } from '@/sanity/lib/client'
 
@@ -42,15 +42,38 @@ async function check() {
           assert.equal(html.match(/<button\b/g)?.length, 1)
           assert.equal(html.match(/<button\b[^>]* aria-labelledby="([^"]+)"/)?.[1], titleId)
           assert.ok(html.includes('aria-disabled="' + !item.youtubeId + '"'))
+          assert.equal(html.includes('Відео недоступне'), !item.youtubeId)
+          assert.equal(html.includes('aria-haspopup="dialog"'), Boolean(item.youtubeId))
+          assert.doesNotMatch(html, /<p[^>]*><\/p>|line-clamp/)
           assert.doesNotMatch(html, /<button\b[^>]*>.*?<h2\b/s)
         }
       }
     }
   }
   const items = [empty, { ...video, _id: '2', image: broken }, { ...video, _id: '3', image: photo }]
-  mock.method(client, 'fetch', async (query: string) => query === MEDIA_SEARCH_QUERY ? items : [])
+  mock.method(client, 'fetch', async (query: string, params?: { categories: { name: string }[] }) => {
+    if (query === MEDIA_SEARCH_QUERY) return items
+    if (query === MEDIA_CATEGORIES_QUERY) {
+      return params?.categories.map(category => ({
+        ...category, count: items.filter(item => !category.name || item.category === category.name).length,
+      }))
+    }
+    return []
+  })
   const page = await MediaPage({ searchParams: Promise.resolve({}) })
   const results = renderToStaticMarkup(page)
+  assert.match(results, /aria-pressed="true">Всі/)
+  assert.match(results, /class="media-byline">.*?проповідь/)
+  const filtered = renderToStaticMarkup(await MediaPage({ searchParams: Promise.resolve({ category: 'проповідь' }) }))
+  assert.match(filtered, /aria-pressed="true">Проповіді/)
+  assert.doesNotMatch(filtered, /class="media-byline"/)
+  assert.match(filtered, /Скинути/)
+  const full = renderToStaticMarkup(
+    <MediaCard item={{ ...toMediaCard(video), speaker: 'Ім’я', date: '12 червня 2026',
+      description: 'Докладний опис', tags: ['віра', 'любов'] }} showCategory={false} onPlay={() => {}} />,
+  )
+  assert.match(full, /12 червня 2026.*Ім’я.*Докладний опис.*віра · любов/)
+  assert.doesNotMatch(full, />проповідь</)
   assert.deepEqual(results.match(/<h[1-6]\b/g), ['<h1', '<h2', '<h2', '<h2'])
   const ids = [...results.matchAll(/<h2\b[^>]* id="([^"]+)"/g)].map(match => match[1])
   assert.equal(new Set(ids).size, 3, 'Cards with identical titles need distinct IDs')
