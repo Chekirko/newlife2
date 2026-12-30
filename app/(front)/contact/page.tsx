@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import { pageUrls } from '@/lib/site'
 import { PageHero } from '@/components'
-import { ContactInfoCard } from './components/ContactInfoCard'
-import { ContactForm } from './components/ContactForm'
-import { MapEmbed } from './components/MapEmbed'
+import { ChurchIllustration } from '../about/ChurchIllustration'
+import { ContactForm, ContactSchedule, MapEmbed } from './components'
 import { getSiteSettings } from '@/lib/site-settings'
 import { getPageHeroes } from '@/lib/page-heroes'
 
@@ -14,29 +13,17 @@ export const metadata: Metadata = {
   ...pageUrls('/contact'),
 }
 
-// SVG icons for contact cards
-const MapIcon = () => (
-  <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-  </svg>
-)
+export const revalidate = 60
 
 const EmailIcon = () => (
-  <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+  <svg aria-hidden="true" className="size-[19px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
     <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
   </svg>
 )
 
 const PhoneIcon = () => (
-  <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+  <svg aria-hidden="true" className="size-[19px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
     <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-  </svg>
-)
-
-const ClockIcon = () => (
-  <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
   </svg>
 )
 
@@ -44,8 +31,7 @@ export default async function ContactPage() {
   const [settings, heroes] = await Promise.all([getSiteSettings(), getPageHeroes()])
   const { address, email, phone, phoneDisplay, geo, services } = settings
 
-  // Google Maps embed centered on the church's exact pin (no API key needed).
-  const googleMapsEmbed = `https://maps.google.com/maps?q=${geo.lat},${geo.lng}&z=17&hl=uk&output=embed`
+  const coordinates = `${geo.lat},${geo.lng}`
 
   return (
     <>
@@ -58,111 +44,55 @@ export default async function ContactPage() {
         ]}
       />
 
-      {/* Main Contact Section */}
-      <section className="py-12 md:py-20">
+      <section className="py-12 md:py-20 text-gray-700">
         <div className="container-larexa">
-          {/* Section Title */}
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="section-title mb-4">
-              Як ми можемо допомогти?
-            </h2>
-            <p className="section-intro">
-              Ми завжди раді вітати нових людей. Зв&apos;яжіться з нами будь-яким зручним способом
-              або завітайте на богослужіння.
-            </p>
+          <div className="flex flex-col items-center justify-between gap-y-5 gap-x-[5%] mb-14 text-center md:mb-10 md:flex-row md:text-left">
+            <div className="max-w-2xl">
+              <h2 className="section-title mb-4">Завітайте до нас</h2>
+              <p className="section-intro mb-0">
+                Ми завжди раді вітати нових людей. Зв&apos;яжіться з нами будь-яким зручним способом
+                або завітайте на богослужіння.
+              </p>
+            </div>
+            <div className="w-[78%] max-w-[300px] md:w-[35%] md:max-w-[400px] shrink-0 text-primary-text">
+              <ChurchIllustration />
+            </div>
           </div>
 
-          {/* 3-Column Grid: Info | Map | Form */}
-          <div id="map" className="grid grid-cols-1 md:grid-cols-12 gap-6 scroll-mt-[140px] lg:scroll-mt-[180px]">
-            {/* Contact Info Card — dark background with image overlay */}
-            <div className="md:col-span-3">
-              <div
-                className="relative h-full rounded-xl overflow-hidden px-5 py-7 flex flex-col justify-between"
-                style={{
-                  backgroundImage: 'url(/images/hero-church-1.jpg)',
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                }}
-              >
-                {/* Dark overlay */}
-                <div className="absolute inset-0 bg-black/70 z-0" />
+          <div id="map" className="contact-columns scroll-mt-[140px] lg:scroll-mt-[180px] md:border-t md:border-gray-300 md:pt-9">
+            <div className="contact-directory">
+              <div>
+                <h3 className="card-title mb-2.5">Адреса</h3>
+                <p className="mb-[3px] text-[1.125rem] font-semibold text-gray-800">{address.street}</p>
+                <p className="mb-0">{address.city}, {address.region}</p>
+                <a
+                  className="mt-2"
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${coordinates}`}
+                  target="_blank" rel="noopener noreferrer"
+                >
+                  <svg className="size-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+                    <path d="M21 3 3 10l8 3 3 8Z" />
+                  </svg>
+                  Прокласти маршрут
+                </a>
+              </div>
 
-                <div className="relative z-10">
-                  <ContactInfoCard icon={<MapIcon />} title="Адреса">
-                    <p>{address.street},<br />{address.city},<br />{address.region}</p>
-                  </ContactInfoCard>
+              {services.length > 0 && <ContactSchedule services={services} />}
 
-                  <ContactInfoCard icon={<EmailIcon />} title="E-mail">
-                    <a href={`mailto:${email}`} className="hover:text-white transition-colors">
-                      {email}
-                    </a>
-                  </ContactInfoCard>
-
-                  <ContactInfoCard icon={<PhoneIcon />} title="Телефон">
-                    <p>
-                      <a href={`tel:${phone}`} className="hover:text-white transition-colors">
-                        {phoneDisplay}
-                      </a>
-                    </p>
-                  </ContactInfoCard>
-
-                  {services.length > 0 && (
-                    <ContactInfoCard icon={<ClockIcon />} title="Розклад">
-                      <p>
-                        {services.map((s, idx) => (
-                          <span key={idx}>
-                            {s.day}: {s.time}
-                            {idx < services.length - 1 && <br />}
-                          </span>
-                        ))}
-                      </p>
-                    </ContactInfoCard>
-                  )}
-                </div>
+              <div>
+                <h3 className="card-title mb-2.5">Телефон і пошта</h3>
+                <div><a href={`tel:${phone}`}><PhoneIcon />{phoneDisplay}</a></div>
+                <div><a href={`mailto:${email}`}><EmailIcon />{email}</a></div>
               </div>
             </div>
-
-            {/* Google Map */}
-            <div className="md:col-span-3">
-              <MapEmbed
-                src={googleMapsEmbed}
-                className="h-full min-h-[400px] md:min-h-0"
-              />
-            </div>
-
-            {/* Contact Form */}
-            <div className="md:col-span-6">
-              <div className="h-full bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-gray-100 p-6 md:p-8">
-                <ContactForm email={email} />
-              </div>
-            </div>
+            <MapEmbed src={`https://maps.google.com/maps?q=${coordinates}&z=17&hl=uk&output=embed`} />
           </div>
         </div>
       </section>
 
-      {/* More Info Section */}
-      <section className="pb-12 md:pb-16">
-        <div className="container-larexa">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto text-center">
-            <div>
-              <h2 className="card-title mb-2">Молитовна підтримка</h2>
-              <p className="text-gray-500 text-sm">
-                Якщо вам потрібна молитва, напишіть на{' '}
-                <a href={`mailto:${email}`} className="text-primary-text hover:underline">
-                  {email}
-                </a>
-              </p>
-            </div>
-            <div>
-              <h2 className="card-title mb-2">Загальні питання</h2>
-              <p className="text-gray-500 text-sm">
-                Для загальних запитань або пропозицій{' '}
-                <a href={`mailto:${email}`} className="text-primary-text hover:underline">
-                  {email}
-                </a>
-              </p>
-            </div>
-          </div>
+      <section className="bg-gray-100 py-12 md:py-20 text-gray-700">
+        <div className="container-larexa contact-columns items-start">
+          <ContactForm email={email} />
         </div>
       </section>
     </>

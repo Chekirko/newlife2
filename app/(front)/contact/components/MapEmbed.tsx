@@ -1,27 +1,14 @@
-// =========================================
-// MapEmbed — Google Maps iframe wrapper
-// Used on: Contact page
-// =========================================
-
-interface MapEmbedProps {
-  src: string
-  className?: string
-}
-
-export function MapEmbed({ src, className = '' }: MapEmbedProps) {
+export function MapEmbed({ src }: { src: string }) {
   return (
-    <div className={`w-full h-full min-h-[300px] rounded-xl overflow-hidden ${className}`}>
+    <div className="relative min-h-[300px] min-[480px]:min-h-[360px] overflow-hidden rounded-xl bg-gray-100">
       <iframe
         src={src}
-        className="w-full h-full grayscale hover:grayscale-0 transition-all duration-500"
-        style={{ border: 0, minHeight: '100%' }}
+        className="absolute inset-0 size-full border-0 grayscale-[.45] hover:grayscale-0 focus:grayscale-0 transition-[filter] duration-500"
         allowFullScreen
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
-        title="Google Maps"
+        title="Google Maps · Як знайти церкву"
       />
     </div>
   )
 }
-
-export default MapEmbed

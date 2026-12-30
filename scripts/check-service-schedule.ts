@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {
-  checkServiceEnd, isServiceTime, scheduleSummary, serviceDay, serviceDays,
+  checkServiceEnd, isServiceTime, nextServiceIndex, scheduleSummary, serviceDay, serviceDays,
   servicePreview, serviceSchedule,
 } from '../lib/service-schedule'
 
@@ -30,6 +30,14 @@ assert.equal(checkServiceEnd('22:00', '01:00', true), true)
 assert.equal(servicePreview('Субота', '22:00', '01:00', true), 'Субота · 22:00–01:00 наступного дня')
 
 const sunday = { day: 'Неділя', time: '11:00' }
+const weekly = [sunday, { day: 'Вівторок', time: '19:00' }, { ...sunday, time: '12:00' }]
+assert.equal(nextServiceIndex([], new Date()), -1)
+assert.equal(nextServiceIndex(weekly, new Date('2026-12-27T09:00:59Z')), 0)
+assert.equal(nextServiceIndex(weekly, new Date('2026-12-27T09:01:00Z')), 2)
+assert.equal(nextServiceIndex(weekly, new Date('2026-12-27T10:01:00Z')), 1)
+assert.equal(nextServiceIndex(weekly, new Date('2026-07-05T08:01:00Z')), 2)
+assert.equal(nextServiceIndex(weekly, new Date('2026-07-05T21:00:00Z')), 1)
+assert.equal(nextServiceIndex([sunday, sunday], new Date('2026-12-26T23:00:00Z')), 0)
 for (const rows of [undefined, null, [], [null, {}, { day: 'Неділя', endTime: '13:00' },
   { day: 'Неділя', time: '11:60' }, { day: 'Завтра', time: '11:00' }]]) {
   const result = serviceSchedule(rows)

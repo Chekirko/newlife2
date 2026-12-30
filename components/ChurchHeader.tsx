@@ -45,6 +45,8 @@ export default function ChurchHeader({ settings }: { settings: SiteSettings }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const mobileToggle = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
+  // Native same-page anchors also scroll when the URL already ends in #map.
+  const VisitLink = pathname === '/contact' ? 'a' : Link
 
   const { phone, phoneDisplay, email, social } = settings
   // Sunday service time for the top bar (falls back to the first service).
@@ -187,9 +189,9 @@ export default function ChurchHeader({ settings }: { settings: SiteSettings }) {
                 ))}
               </ul>
 
-              <Link href="/contact" className="btn btn-grad ml-4">
+              <VisitLink href="/contact#map" className="btn btn-grad ml-4">
                 Відвідати
-              </Link>
+              </VisitLink>
             </nav>
 
             {/* Mobile Toggle */}
@@ -266,13 +268,13 @@ export default function ChurchHeader({ settings }: { settings: SiteSettings }) {
               ))}
             </ul>
             <div className="mt-4 pt-4 border-t">
-              <Link 
-                href="/contact" 
+              <VisitLink
+                href="/contact#map"
                 className="btn btn-grad w-full text-center block"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Відвідати
-              </Link>
+              </VisitLink>
             </div>
           </div>
         </nav>
