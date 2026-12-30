@@ -1,0 +1,125 @@
+.team-book {
+  --team-rule: 1px solid var(--color-gray-300);
+  padding-block: clamp(44px, 5.85vw, 80px);
+}
+.team-heading {
+  margin-bottom: clamp(28px, 3.25vw, 46px);
+  text-align: center;
+}
+.team-person {
+  min-width: 0;
+  transition: none;
+  scroll-margin-top: 132px;
+  overflow-wrap: anywhere;
+  color: var(--color-gray-800);
+}
+.team-person h3 { margin: 0 0 5px; text-wrap: balance; hyphens: none; }
+.team-role {
+  display: block;
+  font: 400 1rem/1.48 var(--font-base);
+  color: var(--color-primary-text);
+  text-wrap: pretty;
+}
+.team-person:is(:hover, :focus-visible) :is(h3, .updates-link span) {
+  color: var(--color-primary-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.team-person:focus-visible { outline-offset: 5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .team-face img { transition: transform .28s ease; }
+  .team-person:is(:hover, :focus-visible) img { transform: scale(1.035); }
+}
+
+/* Equal portraits, including the centered last row. */
+.team-portraits {
+  --columns: 2;
+  --gap: clamp(20px, 2.5vw, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(30px, 3.6vw, 56px) var(--gap);
+  max-width: 1050px;
+  margin-inline: auto;
+}
+.team-portraits .team-person {
+  display: flex;
+  flex-direction: column;
+  /* Allow for subpixel rounding when a row divides into thirds. */
+  width: calc((100% + var(--gap)) / var(--columns) - var(--gap) - .05px);
+}
+.team-portraits[data-columns="2"] .team-person { max-width: 328px; }
+.team-portraits .team-caption {
+  flex: 1;
+  padding: 15px 0 17px;
+  border-bottom: var(--team-rule);
+}
+@media (min-width: 700px) {
+  .team-portraits[data-columns="3"] { --columns: 3; }
+}
+@media (700px <= width < 940px) {
+  .team-portraits[data-columns="4"] { max-width: 640px; }
+}
+@media (min-width: 940px) {
+  .team-portraits[data-columns="4"] { --columns: 4; max-width: none; }
+}
+@media (max-width: 639px) {
+  .team-portraits { --gap: 16px; text-align: center; }
+  .team-heading { padding-inline: 2px; }
+}
+@media (max-width: 389px) {
+  .team-portraits h3 { min-height: 2.5em; display: grid; place-items: center; }
+  .team-portraits .team-role { text-wrap: balance; }
+}
+@media (max-width: 319px) {
+  .team-portraits { --columns: 1; }
+}
+
+/* The portrait and caption share one focusable link on both layouts. */
+.team-solo {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  max-width: 950px;
+  margin-inline: auto;
+}
+.team-solo .team-person { width: min(100%, 248px); text-align: center; }
+.team-solo .team-caption { padding-top: 16px; }
+.team-solo .team-role { color: var(--color-gray-700); font-size: 1.0625rem; }
+.team-solo .updates-link { margin-top: 18px; min-height: 0; }
+.team-solo .updates-link::after { line-height: 18px; }
+@media (max-width: 699px) {
+  .team-solo .section-label { justify-content: center; text-align: center; }
+  .team-solo .section-label::after { content: ''; }
+}
+@media (min-width: 700px) {
+  .team-solo {
+    grid-template-columns: 36% minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(32px, 5.3vw, 84px);
+  }
+  .team-solo .team-heading {
+    grid-area: 1 / 2;
+    align-self: end;
+    justify-self: stretch;
+    z-index: 1;
+    pointer-events: none;
+    margin-bottom: clamp(20px, 2vw, 30px);
+    padding-bottom: clamp(20px, 2vw, 30px);
+    border-bottom: var(--team-rule);
+    text-align: left;
+  }
+  .team-solo .team-person {
+    grid-area: 1 / 1 / 3 / 3;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    align-self: stretch;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+  }
+  .team-solo .team-face { grid-area: 1 / 1 / 3 / 2; width: 100%; }
+  .team-solo .team-caption { grid-area: 2 / 2; align-self: start; padding: 0; }
+}

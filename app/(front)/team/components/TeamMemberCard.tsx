@@ -1,33 +1,37 @@
-import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import Link from 'next/link'
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
+import { hasImageAsset, urlFor } from '@/sanity/lib/image'
+import type { SanityTeamMemberCard } from '@/sanity/lib/types'
 
 interface TeamMemberCardProps {
-  slug: string
-  name: string
-  subtitle: string
-  photoUrl: string | null
+  member: SanityTeamMemberCard
+  subtitle?: string | null
+  solo: boolean
+  honorary: boolean
 }
 
-export function TeamMemberCard({ slug, name, subtitle, photoUrl }: TeamMemberCardProps) {
+export function TeamMemberCard({ member, subtitle, solo, honorary }: TeamMemberCardProps) {
+  const { slug, photo, name } = member
+  const src = hasImageAsset(photo)
+    ? urlFor(photo).width(600).height(honorary ? 600 : 800).url()
+    : null
+
   return (
-    <Link href={`/team/${slug}`} className="group block text-center">
-      {/* Photo container with hover gradient overlay */}
-      <div className="relative overflow-hidden rounded-xl mb-4 bg-gray-100" style={{ aspectRatio: '3/4' }}>
+    <Link href={`/team/${slug}`} className="team-person">
+      <div className={`team-face relative overflow-hidden rounded-xl bg-gray-200 ${solo || honorary ? 'aspect-square' : 'aspect-4/5'}`}>
         <ImageWithFallback
-          src={photoUrl}
-          alt={name}
+          src={src}
+          alt=""
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes={solo ? '(min-width: 700px) 342px, 248px' : '(min-width: 700px) 328px, 46vw'}
+          className="object-cover object-[center_25%]"
         />
-        {/* Gradient overlay on hover — Larexa team-overlay style */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--gradient-start)]/80 via-[var(--gradient-end)]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       </div>
-      {/* Name + subtitle */}
-      <h3 className="card-title mb-1">{name}</h3>
-      {subtitle && (
-        <span className="text-primary-text text-sm font-semibold block">{subtitle}</span>
-      )}
+      <div className="team-caption">
+        <h3 className={solo ? 'subheading' : 'card-title'}>{name}</h3>
+        {subtitle && <span className="team-role">{subtitle}</span>}
+        {solo && <span className="updates-link"><span>До профілю</span></span>}
+      </div>
     </Link>
   )
 }

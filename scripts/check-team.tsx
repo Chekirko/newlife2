@@ -44,12 +44,35 @@ async function check() {
       assert.match(card, /<h3\b[^>]*>Анна<\/h3>/)
       assert.match(card, /href="\/team\/anna"/)
       assert.doesNotMatch(card, /placeholder\.jpg/)
-      assert.equal(card.includes('alt="Анна"'), photo === portrait)
+      // The visible name already labels the link, including when the image fails.
+      assert.equal(card.includes('<img '), photo === portrait)
+      if (photo === portrait) assert.match(card, /<img [^>]*alt=""/)
+      assert.match(card, /До профілю/)
     }
   }
   member.category = ['ordained', 'candidate', 'responsible']
   member.candidateTitle = 'Кандидат в пресвітери'
   member.responsibility = ['Освіта', 'Хор']
+  assert.equal(renderToStaticMarkup(<HonorarySection members={[]} />), '')
+  for (const [count, columns] of [0, 0, 2, 3, 4, 3, 3, 4, 4, 4].entries()) {
+    const members = Array.from({ length: count }, (_, i) => ({ ...member, _id: String(i), slug: `anna-${i}` }))
+    const group = renderToStaticMarkup(
+      <TeamSection members={members} preTitle="Напрями" title="Відповідальні" subtitleField="responsibility" />
+    )
+    assert.equal(group.includes('Поки що немає'), count === 0)
+    assert.equal(group.includes('team-solo'), count === 1)
+    assert.equal(group.includes('До профілю'), count === 1)
+    if (columns) assert.ok(group.includes(`data-columns="${columns}"`))
+    assert.deepEqual([...group.matchAll(/href="\/team\/([^"]+)"/g)].map(match => match[1]), members.map(m => m.slug))
+    assert.equal(group.match(/>Освіта</g)?.length ?? 0, count)
+    assert.doesNotMatch(group, /Хор/)
+  }
+  const candidate = renderToStaticMarkup(
+    <TeamSection members={[member]} preTitle="На шляху служіння" title="Кандидати" subtitleField="candidateTitle" />
+  )
+  assert.ok(candidate.includes(member.candidateTitle))
+  assert.doesNotMatch(candidate, /Диякон|Освіта/)
+  console.log('Team photobook layouts and group-specific captions OK')
   const profile = renderToStaticMarkup(await TeamMemberPage({ params: Promise.resolve({ slug: member.slug }) }))
   const roles = [member.title, member.candidateTitle, ...member.responsibility]
   const person = JSON.parse(profile.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1] ?? '')

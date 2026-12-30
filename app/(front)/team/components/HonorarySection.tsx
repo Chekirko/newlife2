@@ -1,7 +1,5 @@
-import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
-import Link from 'next/link'
-import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import type { SanityTeamMemberCard } from '@/sanity/lib/types'
+import { TeamSection } from './TeamSection'
 
 interface HonorarySectionProps {
   members: SanityTeamMemberCard[]
@@ -9,61 +7,16 @@ interface HonorarySectionProps {
 }
 
 export function HonorarySection({ members, bgClass = 'bg-gray-50' }: HonorarySectionProps) {
-  if (members.length === 0) return null
+  if (!members.length) return null
 
   return (
-    <section className={`py-12 lg:py-20 ${bgClass}`}>
-      <div className="container-larexa">
-        {/* Section heading */}
-        <div className="text-center mb-12">
-          <span className="section-label section-label-center">
-            Шана та повага
-          </span>
-          <h2 className="section-title">
-            Почесні служителі церкви
-          </h2>
-        </div>
-
-        {/* Grid — centered, harmonious sizing */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 max-w-5xl mx-auto">
-          {members.map((member) => {
-            const photoUrl = hasImageAsset(member.photo)
-              ? urlFor(member.photo).width(352).height(352).url()
-              : null
-
-            return (
-              <Link
-                key={member._id}
-                href={`/team/${member.slug}`}
-                className="group block text-center"
-              >
-                {/* Rounded photo with hover ring effect */}
-                <div className="relative w-36 h-36 lg:w-44 lg:h-44 mx-auto mb-5 rounded-full overflow-hidden ring-2 ring-primary/30 group-hover:ring-primary group-hover:ring-4 transition-all duration-300">
-                  <ImageWithFallback
-                    src={photoUrl}
-                    alt={member.name}
-                    fill
-                    sizes="(max-width: 1024px) 144px, 176px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-
-                {/* Name */}
-                <h3 className="card-title mb-1 group-hover:text-primary-text transition-colors">
-                  {member.name}
-                </h3>
-
-                {/* Title (Сан) */}
-                {member.title && (
-                  <span className="text-primary-text text-sm font-semibold block">
-                    {member.title}
-                  </span>
-                )}
-              </Link>
-            )
-          })}
-        </div>
-      </div>
-    </section>
+    <TeamSection
+      honorary
+      preTitle="Шана та повага"
+      title="Почесні служителі церкви"
+      subtitleField="title"
+      members={members}
+      bgClass={bgClass}
+    />
   )
 }
