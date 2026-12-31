@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PageHero } from '@/components'
 import { Beliefs } from './Beliefs'
-import { AboutWithStats } from '../components/AboutWithStats'
+import { AboutGuide } from './AboutGuide'
 import { getPageHeroes } from '@/lib/page-heroes'
 import { getSiteSettings } from '@/lib/site-settings'
 import { getAboutPage } from '@/lib/about'
@@ -162,89 +162,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* WHAT TO EXPECT */}
-      <section className="py-16 lg:py-24">
-        <div className="container-larexa">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="section-label section-label-center">
-              {about.whatToExpect.preTitle}
-            </span>
-            <h2 className="section-title mb-4">
-              {about.whatToExpect.title}
-            </h2>
-            <p className="section-intro">
-              {about.whatToExpect.description}
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {about.whatToExpect.items.map((item) => (
-              <div key={item.title} className="flex gap-4 items-start">
-                <div className="shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <i className={`${item.icon} text-primary-text text-lg`} aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="card-title mb-1">{item.title}</h3>
-                  <p className="text-gray-600 text-base leading-relaxed m-0">{item.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-10">
-            <Link href="/contact" className="btn btn-grad">
-              {about.whatToExpect.ctaText}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* LEADERSHIP */}
-      <section className="py-16 lg:py-24 bg-gray-100">
-        <div className="container-larexa max-w-3xl text-center">
-          <span className="section-label section-label-center">
-            {about.leadership.preTitle}
-          </span>
-          <h2 className="section-title mb-4">
-            {about.leadership.title}
-          </h2>
-          <p className="section-intro mb-6">
-            {about.leadership.intro}
-          </p>
-          <Link href="/team" className="btn btn-outline-grad">
-            {about.leadership.ctaText}
-          </Link>
-        </div>
-      </section>
-
-      {/* STATS (moved here from the homepage) */}
-      <AboutWithStats
-        preTitle={about.stats.preTitle}
-        title={about.stats.title}
-        description={about.stats.description}
-        stats={about.stats.items}
-        className="@container py-16 lg:py-24"
-      />
-
-      {/* CTA */}
-      <section className="py-16 lg:py-20">
-        <div className="container-larexa">
-          <div
-            className="bg-grad-readable rounded-2xl p-10 lg:p-14 text-center text-white"
-          >
-            <h2 className="section-title text-white mb-4">{about.finalCta.title}</h2>
-            <p className="section-intro text-white mb-8 max-w-2xl mx-auto">
-              {about.finalCta.text}
-            </p>
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Link href="/contact" className="btn btn-white">
-                {about.finalCta.primaryText}
-              </Link>
-              <Link href="/ministries" className="btn btn-outline-white">
-                {about.finalCta.secondaryText}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <AboutGuide about={about} settings={settings} />
     </>
   )
 }

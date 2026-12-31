@@ -10,6 +10,7 @@
 // Stats numbers live here too (moved off the homepage singleton) — `stats.items`.
 // =========================================
 
+import { internalPath } from './internal-path'
 import { client } from '@/sanity/lib/client'
 import { getBeliefSymbol } from './belief-symbols'
 import { ABOUT_PAGE_QUERY } from '@/sanity/lib/queries'
@@ -34,14 +35,20 @@ function str(value: string | null | undefined, fallback: string): string {
 }
 
 export async function getAboutPage(): Promise<AboutContent> {
-  const data = await client.fetch<ABOUT_PAGE_QUERYResult>(
+  const { page: data, ministryCount } = await client.fetch<ABOUT_PAGE_QUERYResult>(
     ABOUT_PAGE_QUERY,
     {},
     { next: { revalidate: 60 } },
   )
 
   const fb = ABOUT_FALLBACK
-  if (!data) return fb
+  const counters = data?.stats?.length ? data.stats : fb.stats.items
+  const stats = counters.flatMap((item): AboutStat[] => {
+    if (!item?.label?.trim()) return []
+    const value = item.fromCatalog ? String(ministryCount) : item.value?.trim()
+    return value ? [{ value, label: item.label.trim() }] : []
+  })
+  if (!data) return { ...fb, stats: { ...fb.stats, items: stats } }
 
   const paragraphs = (data.historyParagraphs ?? []).filter(
     (p): p is string => typeof p === 'string' && p.trim().length > 0,
@@ -68,12 +75,8 @@ export async function getAboutPage(): Promise<AboutContent> {
     }))
 
   const whatToExpect = (data.whatToExpect ?? [])
-    .filter((w) => w.icon && w.title && w.text)
-    .map((w): AboutIconItem => ({ icon: w.icon!, title: w.title!, text: w.text! }))
-
-  const stats = (data.stats ?? [])
-    .filter((s) => s.value && s.label)
-    .map((s): AboutStat => ({ value: s.value!, label: s.label! }))
+    .filter((w) => w?.title?.trim() && w.text?.trim())
+    .map((w): AboutIconItem => ({ icon: w.icon?.trim() || 'fas fa-handshake', title: w.title!, text: w.text! }))
 
   return {
     heroTitle: str(data.heroTitle, fb.heroTitle),
@@ -101,6 +104,8 @@ export async function getAboutPage(): Promise<AboutContent> {
       items: values.length > 0 ? values : fb.values.items,
     },
     whatToExpect: {
+      photo: data.expectPhoto,
+      ctaPath: internalPath(data.expectCtaPath) ?? fb.whatToExpect.ctaPath,
       preTitle: str(data.expectPreTitle, fb.whatToExpect.preTitle),
       title: str(data.expectTitle, fb.whatToExpect.title),
       description: str(data.expectDescription, fb.whatToExpect.description),
@@ -108,6 +113,8 @@ export async function getAboutPage(): Promise<AboutContent> {
       items: whatToExpect.length > 0 ? whatToExpect : fb.whatToExpect.items,
     },
     leadership: {
+      photo: data.leadershipPhoto,
+      ctaPath: internalPath(data.leadershipCtaPath) ?? fb.leadership.ctaPath,
       preTitle: str(data.leadershipPreTitle, fb.leadership.preTitle),
       title: str(data.leadershipTitle, fb.leadership.title),
       intro: str(data.leadershipIntro, fb.leadership.intro),
@@ -117,9 +124,13 @@ export async function getAboutPage(): Promise<AboutContent> {
       preTitle: str(data.statsPreTitle, fb.stats.preTitle),
       title: str(data.statsTitle, fb.stats.title),
       description: str(data.statsDescription, fb.stats.description),
-      items: stats.length > 0 ? stats : fb.stats.items,
+      items: stats,
     },
     finalCta: {
+      photo: data.ctaPhoto,
+      day: str(data.ctaDay, fb.finalCta.day),
+      primaryPath: internalPath(data.ctaPrimaryPath) ?? fb.finalCta.primaryPath,
+      secondaryPath: internalPath(data.ctaSecondaryPath) ?? fb.finalCta.secondaryPath,
       title: str(data.ctaTitle, fb.finalCta.title),
       text: str(data.ctaText, fb.finalCta.text),
       primaryText: str(data.ctaPrimaryText, fb.finalCta.primaryText),

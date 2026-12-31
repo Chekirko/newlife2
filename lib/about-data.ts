@@ -13,10 +13,16 @@
 // all of this in /studio.
 // =========================================
 
-import type { AboutStat } from '@/app/(front)/components/AboutWithStats'
+import type { ABOUT_PAGE_QUERYResult } from '@/sanity/lib/sanity.types'
 import type { BeliefIconKey } from './belief-symbols'
 
-export type { AboutStat }
+export type GuidePhoto = NonNullable<ABOUT_PAGE_QUERYResult['page']>['expectPhoto']
+
+export interface AboutStat {
+  value: string
+  label: string
+  fromCatalog?: boolean
+}
 
 export interface AboutBelief {
   _key: string
@@ -71,6 +77,8 @@ export interface AboutContent {
     title: string
     description: string
     ctaText: string
+    ctaPath: string
+    photo?: GuidePhoto
     items: AboutIconItem[]
   }
   leadership: {
@@ -78,6 +86,8 @@ export interface AboutContent {
     title: string
     intro: string
     ctaText: string
+    ctaPath: string
+    photo?: GuidePhoto
   }
   stats: {
     preTitle: string
@@ -90,6 +100,10 @@ export interface AboutContent {
     text: string
     primaryText: string
     secondaryText: string
+    primaryPath: string
+    secondaryPath: string
+    day: string
+    photo?: GuidePhoto
   }
 }
 
@@ -220,6 +234,7 @@ export const ABOUT_FALLBACK: AboutContent = {
     title: 'Чого очікувати',
     description:
       'Ми розуміємо, що перший візит може хвилювати. Ось що на вас чекає.',
+    ctaPath: '/contact#map',
     ctaText: 'Розклад і як нас знайти',
     items: [
       {
@@ -255,6 +270,7 @@ export const ABOUT_FALLBACK: AboutContent = {
     title: 'Наше керівництво',
     intro:
       'Церкву ведуть рукопокладені служителі — пастори, диякони та відповідальні за різні напрями служіння, які з любов’ю піклуються про спільноту.',
+    ctaPath: '/team',
     ctaText: 'Познайомитися з командою',
   },
 
@@ -266,7 +282,7 @@ export const ABOUT_FALLBACK: AboutContent = {
     items: [
       { value: '19+', label: 'Років служіння' },
       { value: '350+', label: 'Членів церкви' },
-      { value: '6', label: 'Служінь' },
+      { value: '', label: 'Служінь', fromCatalog: true },
       { value: '50+', label: 'Волонтерів' },
     ],
   },
@@ -274,6 +290,9 @@ export const ABOUT_FALLBACK: AboutContent = {
   finalCta: {
     title: 'Готові зробити наступний крок?',
     text: 'Будемо раді познайомитися з вами особисто. Заплануйте свій перший візит або напишіть нам.',
+    day: 'Неділя',
+    primaryPath: '/contact',
+    secondaryPath: '/ministries',
     primaryText: 'Запланувати візит',
     secondaryText: 'Наші служіння',
   },

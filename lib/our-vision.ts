@@ -10,10 +10,7 @@ export type Vision = Omit<StoredVision, 'heading' | 'intro' | 'mission' | 'mainP
   detailPhoto?: StoredVision['detailPhoto'] | null
 }
 
-export function visionPath(path?: string) {
-  const value = path?.trim()
-  return value?.startsWith('/') && !value.startsWith('//') && !/[\\\s]/.test(value) ? value : null
-}
+export { internalPath as visionPath } from './internal-path'
 
 export const initialVision = {
   visible: true,
