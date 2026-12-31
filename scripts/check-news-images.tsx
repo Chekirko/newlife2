@@ -85,6 +85,7 @@ async function check() {
     assert.equal(data['@type'], 'NewsArticle')
     assert.equal('image' in data, image === photo)
     assert.equal(article.includes('aria-haspopup="dialog"'), image === photo)
+    assert.doesNotMatch(article, /news-album|Фотогалерея/)
     assert.match(article, /Текст новини/)
   }
   news.image = null
@@ -118,6 +119,30 @@ async function check() {
   const gallery = await detail()
   assert.match(gallery, /alt="Фото зустрічі"/)
   assert.equal(gallery.match(/aria-haspopup="dialog"/g)?.length, 1)
+  assert.match(gallery, /news-body.*Текст новини.*news-album.*data-count="1"/s)
+  assert.doesNotMatch(gallery, /news-lead|news-portrait/)
+
+  Object.assign(news, {
+    mainCategory: 'Подія', categories: ['Свято', 'Молодь'],
+    image: photo, imageDimensions: { width: 600, height: 800 },
+    gallery: Array.from({ length: 11 }, (_, i) => ({
+      ...photo, _key: String(i), alt: `Кадр ${i + 1}`,
+      asset: { _ref: `image-${String(i).padStart(40, 'a')}-800x600-jpg` },
+    })),
+    body: ['Вступ', 'Цитата»', 'Завершення'].map((text, i) => ({
+      _type: 'block', _key: String(i), style: i === 1 ? 'blockquote' : 'normal', markDefs: [],
+      children: [{ _type: 'span', _key: 'text', marks: i === 1 ? ['strong'] : [], text }],
+    })),
+  })
+  const combined = (await detail()).split('<article')[1]
+  assert.ok(combined.includes(`href="/news?category=${encodeURIComponent('Подія')}"`))
+  assert.match(combined, /news-lead.*<time.*Свято · Молодь.*news-portrait.*news-body.*Вступ.*<blockquote>«<strong[^>]*>Цитата»<\/strong><\/blockquote>.*Завершення.*news-album.*Повернутися до новин/s)
+  assert.equal(combined.match(/Вступ/g)?.length, 1)
+  assert.equal(combined.match(/aria-haspopup="dialog"/g)?.length, 11)
+  const heading = combined.match(/<h2 id="news-gallery-title".*?<\/h2>/s)?.[0] ?? ''
+  assert.equal(heading.match(/alt=""/g)?.length, 2)
+  assert.doesNotMatch(heading, /0123456789abcdef/)
+  assert.deepEqual(combined.match(/alt="Кадр \d+"/g), Array.from({ length: 10 }, (_, i) => `alt="Кадр ${i + 1}"`))
   console.log('News images OK')
 }
 
