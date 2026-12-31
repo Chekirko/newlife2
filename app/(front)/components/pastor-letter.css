@@ -85,6 +85,7 @@
 
 a.letter-author strong::after {
   content: '↗' / '';
+  display: inline-block;
   font: 18px Arial, sans-serif;
   margin-left: 10px;
   color: var(--color-primary-text);

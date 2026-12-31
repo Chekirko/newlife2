@@ -71,7 +71,7 @@ export function AboutGuide({ about, settings }: {
             <p className="section-intro m-0">{leadership.intro}</p>
           </div>
           <GuideImage photo={leadership.photo} team />
-          <Link className="updates-link" href={leadership.ctaPath}>{leadership.ctaText}</Link>
+          <Link className="updates-link" href={leadership.ctaPath}><span>{leadership.ctaText}</span></Link>
         </div>
       </section>
 

@@ -2,7 +2,7 @@
 // getSiteSettings — single entry point for the church's site-wide data.
 //
 // Fetches the `siteSettings` Sanity singleton and merges it OVER the
-// `lib/church.ts` defaults: fields other than the schedule fall back to
+// `lib/church.ts` defaults: fields other than the schedule and footer fall back to
 // church.ts, so the UI and JSON-LD never break if the document is missing or
 // a field is cleared. `church.ts` remains the source of the data SHAPE.
 //
@@ -35,6 +35,8 @@ export interface SiteSettings extends ReturnType<typeof serviceSchedule> {
   }
   geo: { lat: number; lng: number }
   social: SocialLink[]
+  footerMinistries: NonNullable<SITE_SETTINGS_QUERYResult>['footerMinistries']
+  footerHeading: NonNullable<SITE_SETTINGS_QUERYResult>['footerHeading']
   /** Live broadcast config for /media. `null` when no channel is configured.
    *  Liveness is resolved at request time via lib/live-stream.ts. */
   liveStream: { channelId: string; label: string } | null
@@ -84,6 +86,8 @@ export async function getSiteSettings(): Promise<SiteSettings> {
         ? { lat: data.geo.lat, lng: data.geo.lng }
         : { ...CHURCH.geo },
     social,
+    footerMinistries: data?.footerMinistries ?? null,
+    footerHeading: data?.footerHeading ?? null,
     ...serviceSchedule(data?.services),
     // Surface the channel config when set; liveness is checked in lib/live-stream.ts.
     liveStream: data?.liveStream?.channelId

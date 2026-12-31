@@ -26,7 +26,7 @@
   text-decoration: none;
 }
 .updates-link::after { content: '→' / ''; font: 22px Arial, sans-serif; }
-.updates-link:is(:hover, :focus-visible),
+.updates-link:is(:hover, :focus-visible) > span,
 .magazine-stories a:is(:hover, :focus-visible) h3 {
   text-decoration: underline;
   text-underline-offset: 4px;

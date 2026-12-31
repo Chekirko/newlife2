@@ -58,6 +58,7 @@ export default async function HomePage() {
   // otherwise fall back to the newest sermon. Null → section is hidden.
   const sermonRaw = homepage.featuredSermon ?? latestSermonRaw
   const featuredSermon = sermonRaw ? toMediaCard(sermonRaw) : null
+  const hasFaq = homepage.faq.length > 0
 
   // Live banner: auto-detect whether the configured YouTube channel is live now
   // (same cached check as /media → shared fetch, no extra quota). Null when no
@@ -171,20 +172,8 @@ export default async function HomePage() {
         />
       )}
 
-      {/* FAQ - FAQSplit з Larexa */}
-      <FAQSplit
-        title="Часті запитання"
-        description="Ми розуміємо, що перший візит до нової церкви може викликати питання. Ось відповіді на найпоширеніші з них."
-        items={homepage.faq}
-        contactTitle="Залишились питання?"
-        contactDescription="Не знайшли відповідь? Зв'яжіться з нами, і ми з радістю допоможемо!"
-        contactButtonText="Зв'язатися"
-        contactButtonHref="/contact"
-        className="py-16 lg:py-24"
-      />
-
       {/* ACTUAL WORD - «Актуальне слово» (ручний вибір у Studio або найновіша) */}
-      {featuredSermon && <FeaturedSermon sermon={featuredSermon} />}
+      {hasFaq && featuredSermon && <FeaturedSermon sermon={featuredSermon} />}
 
       {/* CONNECT CTA - ActionBoxFullWidth з Larexa (has subtitle and multiple buttons) */}
       <ActionBoxFullWidth
@@ -194,8 +183,21 @@ export default async function HomePage() {
         buttonHref="/contact"
         secondaryButtonText="Дізнатися більше"
         secondaryButtonHref="/about"
-        isGradient={true}
+        isGradient={hasFaq || !!featuredSermon}
         className="py-16 lg:py-20"
+      />
+
+      {/* Keep a light section between the invitation and the green footer. */}
+      {!hasFaq && featuredSermon && <FeaturedSermon sermon={featuredSermon} />}
+      <FAQSplit
+        title="Часті запитання"
+        description="Ми розуміємо, що перший візит до нової церкви може викликати питання. Ось відповіді на найпоширеніші з них."
+        items={homepage.faq}
+        contactTitle="Залишились питання?"
+        contactDescription="Не знайшли відповідь? Зв'яжіться з нами, і ми з радістю допоможемо!"
+        contactButtonText="Зв'язатися"
+        contactButtonHref="/contact"
+        className="py-16 lg:py-24"
       />
     </>
   )

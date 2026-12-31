@@ -40,7 +40,7 @@ export function ServicePoster({ services, address, copy }: {
           <p>{address.city}, {address.street}</p>
           <div>
             <Link href="/contact" className="btn btn-white">{visit}</Link>
-            <Link href="/contact#map" className="updates-link">{copy?.mapLabel?.trim() || posterDefaults.mapLabel}</Link>
+            <Link href="/contact#map" className="updates-link"><span>{copy?.mapLabel?.trim() || posterDefaults.mapLabel}</span></Link>
           </div>
         </div>
       </div>
@@ -61,7 +61,7 @@ export function NewsMagazine({ news, copy }: {
             <span className="section-label">{copy?.preTitle?.trim() || magazineDefaults.preTitle}</span>
             <h2 className="section-title mb-0">{copy?.title?.trim() || magazineDefaults.title}</h2>
           </div>
-          <Link className="updates-link" href="/news">{copy?.archiveLabel?.trim() || magazineDefaults.archiveLabel}</Link>
+          <Link className="updates-link" href="/news"><span>{copy?.archiveLabel?.trim() || magazineDefaults.archiveLabel}</span></Link>
         </div>
         <div className="magazine-stories">
           {news.map(({ _id, title, image, slug, mainCategory, ministry, publishedAt, text }, index) => {

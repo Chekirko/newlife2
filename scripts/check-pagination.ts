@@ -94,7 +94,7 @@ async function check() {
   assert.match(filteredHtml, /Молодіжне служіння/)
   assert.match(filteredHtml, /href="\/news\?ministry=youth"/)
   assert.match(filteredHtml, /href="\/news\?page=3&amp;ministry=youth"/)
-  assert.match(filteredHtml, /href="\/news">Усі новини церкви/)
+  assert.match(filteredHtml, /href="\/news"><span>Усі новини церкви<\/span><\/a>/)
   assert.doesNotMatch(filteredHtml, /category=|news-recent/)
   assert.equal((await newsMetadata(filtered('2'))).alternates?.canonical, '/news?page=2&ministry=youth')
   await assert.rejects(NewsPage(filtered('4')), { digest: 'NEXT_REDIRECT;replace;/news?ministry=youth;307;' })
