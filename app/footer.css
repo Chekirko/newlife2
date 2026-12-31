@@ -1,0 +1,159 @@
+.church-footer {
+  --rule: 1px solid rgb(255 255 255 / 36%);
+  background: var(--color-primary-text);
+  color: white;
+  padding-top: clamp(36px, 4.1vw, 64px);
+  font: 400 16px/1.48 var(--font-base);
+  overflow-wrap: anywhere;
+}
+.church-footer :is(section, p, ul, h2, address) { margin: 0; padding: 0; }
+.church-footer h2 { color: inherit; margin-bottom: 16px; }
+.church-footer address { font-style: normal; }
+.church-footer a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 36px;
+  color: inherit;
+  line-height: 1.4;
+  padding-block: 5px;
+  transition-property: text-decoration-color;
+}
+.church-footer a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.church-footer a:focus-visible { outline: 2px solid white; outline-offset: 3px; box-shadow: none; }
+.church-footer .footer-action { font-weight: 500; text-decoration: underline 1px rgb(255 255 255 / 55%); text-underline-offset: 5px; }
+.church-footer .footer-action:is(:hover, :focus-visible) { text-decoration-thickness: 2px; text-decoration-color: white; }
+
+.footer-directory {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1.36fr .6fr .89fr 1.29fr 1.1fr;
+  grid-template-areas: "brand us community ministries contact";
+  gap: 32px clamp(22px, 2.65vw, 48px);
+  padding-bottom: 32px;
+  reading-flow: grid-rows;
+}
+.footer-directory > * { min-width: 0; }
+.footer-identity { grid-area: brand; }
+.church-footer .footer-mark { padding: 0; width: 224px; }
+.footer-mark img { width: 100%; height: auto; }
+.footer-identity p {
+  max-width: 24ch;
+  font: 600 20px/1.45 var(--font-heading);
+  margin: 20px 0 13px;
+  text-wrap: balance;
+}
+.footer-networks { display: flex; flex-wrap: wrap; gap: 4px; margin-inline-start: -10px; }
+.footer-networks a { justify-content: center; width: 44px; min-height: 44px; font-size: 21px; }
+.footer-networks a:hover { text-decoration: none; background: rgb(0 0 0 / 14%); border-radius: 50%; }
+.footer-church { grid-area: us; }
+.footer-community { grid-area: community; }
+.footer-community nav + nav { margin-top: 22px; }
+.footer-ministries { grid-area: ministries; }
+.footer-ministries .footer-action { margin-top: 8px; }
+.footer-contacts { grid-area: contact; }
+.footer-contacts address > span { display: block; padding-top: 5px; }
+.footer-contacts .footer-action { margin: 3px 0 10px; }
+
+.footer-directory .footer-hours {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6%;
+  border-top: var(--rule);
+  padding-top: 24px;
+}
+.footer-directory:has(.footer-hours) { padding-bottom: 24px; }
+.footer-hours h2 { margin: 0; }
+.footer-hours ul {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(164px, 1fr));
+  row-gap: 12px;
+}
+.footer-hours li {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(8px, 1.1vw, 18px);
+  padding-inline: 6px;
+}
+.footer-hours li + li { border-left: var(--rule); }
+.footer-hours time { font: 600 20px/1.4 var(--font-numeric); letter-spacing: -.02em; }
+.footer-legal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 24px;
+  border-top: var(--rule);
+  padding: 16px 0 22px;
+  font-size: 14px;
+}
+
+@media (992px <= width < 1200px) {
+  .footer-directory { grid-template-columns: 1fr 100px 156px 1.08fr minmax(194px, .93fr); column-gap: 2%; }
+  .footer-directory .footer-hours { gap: 3%; }
+}
+@media (width < 992px) {
+  .footer-directory {
+    grid-template-columns: 1.05fr .93fr 1fr;
+    grid-template-areas: "brand hours contact" "us community ministries";
+    gap: 30px 32px;
+  }
+  .footer-directory:not(:has(.footer-hours)) { grid-template-areas: "brand brand contact" "us community ministries"; }
+  .church-footer .footer-directory { padding-bottom: 26px; }
+  .footer-directory .footer-hours { grid-area: hours; display: block; padding: 0; border: 0; }
+  .footer-hours ul { display: block; margin-top: 14px; }
+  .footer-hours li { justify-content: space-between; padding: 9px 0; }
+  .footer-hours li + li { border-left: 0; border-top: var(--rule); }
+  .footer-directory > :is(nav, .footer-community) { border-top: var(--rule); padding-top: 24px; }
+}
+@media (width < 760px) {
+  .footer-directory {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "brand brand" "hours contact" "us community" "ministries ministries";
+    gap: 26px 24px;
+  }
+  .footer-directory:not(:has(.footer-hours)) { grid-template-areas: "brand brand" "contact contact" "us community" "ministries ministries"; }
+  .footer-identity { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px 24px; }
+  .footer-identity p { margin: 0; }
+  .footer-networks { grid-column: 1 / -1; }
+  .footer-ministries { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .footer-ministries h2 { grid-column: 1 / -1; }
+  .footer-ministries .footer-action { margin: 0; }
+  .footer-legal { flex-direction: column; text-align: center; padding-top: 22px; }
+  .church-footer a:not(.footer-mark) { min-height: 42px; }
+}
+@media (width < 520px) {
+  .footer-directory {
+    grid-template-areas: "brand brand" "hours hours" "contact contact" "us community" "ministries ministries";
+    gap: 24px 14px;
+  }
+  .footer-identity { display: block; text-align: center; }
+  .footer-identity .footer-mark { margin: auto; }
+  .footer-identity p { margin: 16px auto 10px; }
+  .footer-networks { margin: 0; justify-content: center; }
+  .church-footer h2 { margin-bottom: 10px; }
+  .footer-directory > :is(.footer-hours, .footer-contacts, nav, .footer-community) { border-top: var(--rule); padding-top: 21px; }
+  .footer-hours ul { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-top: 12px; }
+  .footer-hours li, .footer-hours li + li { padding: 0; border: 0; gap: 4px; }
+  .footer-hours time { font-size: 18px; }
+  .footer-community nav + nav { margin-top: 14px; }
+  .footer-community nav + nav a { display: inline-flex; }
+  .footer-community nav + nav a + a { margin-left: 20px; }
+  .footer-contacts address { display: grid; grid-template-columns: auto 1fr; align-items: center; }
+  .footer-contacts address a:not(.footer-action) { grid-column: 1 / -1; }
+  .footer-contacts address > span { padding: 0; }
+  .footer-contacts .footer-action { justify-self: end; margin: 0 0 3px; }
+  .footer-ministries { display: block; }
+  .church-footer a:not(.footer-mark) { min-height: 44px; }
+}
+@media (width < 370px) {
+  .footer-hours li { flex-direction: column; gap: 0; }
+  .footer-directory { grid-template-columns: 1fr 1.34fr; }
+  .footer-contacts address { display: block; }
+}

@@ -13,7 +13,7 @@ export function MinistryNews({ news, slug }: { news: SanityNews[]; slug: string 
         <div className="magazine-heading">
           <h2 className="section-title mb-0">Новини служіння</h2>
           <Link className="updates-link" href={`/news?ministry=${encodeURIComponent(slug)}`}>
-            Усі новини служіння
+            <span>Усі новини служіння</span>
           </Link>
         </div>
         <div className="ministry-stories">

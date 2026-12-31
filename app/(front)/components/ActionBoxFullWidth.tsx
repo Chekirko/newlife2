@@ -32,13 +32,14 @@ export const ActionBoxFullWidth = ({
   isGradient = false,
   className,
 }: ActionBoxFullWidthProps) => {
+  const light = !isGradient && !backgroundImage
   return (
     <section 
       className={clsx(
         'py-16',
         isGradient && 'bg-grad-readable',
         backgroundImage && `bg-overlay-dark-${overlayDark} bg-cover bg-center`,
-        'all-text-white',
+        light ? 'bg-gray-100' : 'all-text-white',
         className
       )}
       style={backgroundImage ? {
@@ -48,16 +49,16 @@ export const ActionBoxFullWidth = ({
       } : undefined}
     >
       <div className="container-larexa text-center">
-        <h2 className="section-title text-white mb-4">{title}</h2>
-        {subtitle && <p className="section-intro text-white mb-6">{subtitle}</p>}
+        <h2 className="section-title mb-4">{title}</h2>
+        {subtitle && <p className="section-intro mb-6">{subtitle}</p>}
         <div className="flex justify-center gap-4 flex-wrap">
           {buttonText && (
-            <a href={buttonHref || '#'} className="btn btn-white">
+            <a href={buttonHref || '#'} className={light ? 'btn btn-grad' : 'btn btn-white'}>
               {buttonText}
             </a>
           )}
           {secondaryButtonText && (
-            <a href={secondaryButtonHref || '#'} className="btn btn-outline-white">
+            <a href={secondaryButtonHref || '#'} className={light ? 'btn btn-outline-grad' : 'btn btn-outline-white'}>
               {secondaryButtonText}
             </a>
           )}

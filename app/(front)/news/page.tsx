@@ -75,7 +75,7 @@ export default async function NewsPage({ searchParams }: ListPageProps) {
               <Link href={`/ministries/${ministry}`} className="subheading text-gray-800 hover:underline">
                 {ministryTitle}
               </Link>
-              <Link href="/news" className="updates-link">Усі новини церкви</Link>
+              <Link href="/news" className="updates-link"><span>Усі новини церкви</span></Link>
             </div>
           )}
           {archive && <CategoryNav categories={categoryList(archive)} activeCategory={category || ''} />}

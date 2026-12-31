@@ -22,7 +22,7 @@ function PagePath({ items }: { items: Breadcrumb[] }) {
             {index > 0 && <span aria-hidden="true">/</span>}
             {href ? (
               <Link href={href}>
-                {items.length === 2 && <span aria-hidden="true" className="mr-2">←</span>}
+                {items.length === 2 && <span aria-hidden="true" className="mr-2 inline-block">←</span>}
                 {label}
               </Link>
             ) : (

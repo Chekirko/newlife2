@@ -37,6 +37,8 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     geo,
     social[]{ platform, url, label },
     services[]{ label, day, time, endTime, endsNextDay },
+    footerMinistries[]->{_id, title, "slug": slug.current},
+    "footerHeading": *[_type == "homepage"][0].ourVision.heading,
     liveStream{ channelId, label },
     defaultDescription
   }

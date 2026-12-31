@@ -23,6 +23,7 @@ export const siteSettingsType = defineType({
     { name: 'schedule', title: 'Розклад' },
     { name: 'live', title: 'Трансляція' },
     { name: 'news', title: 'Новини' },
+    { name: 'footer', title: 'Футер' },
     { name: 'social', title: 'Соцмережі' },
     { name: 'seo', title: 'SEO / OG' },
   ],
@@ -56,6 +57,15 @@ export const siteSettingsType = defineType({
       of: [{ type: 'string' }],
       description: 'Введіть точні назви основних категорій і перетягніть їх у потрібному порядку. Решта з’являться за абеткою. Рубрики без опублікованих новин не показуються.',
       validation: (rule) => rule.unique(),
+    }),
+    defineField({
+      name: 'footerMinistries',
+      title: 'Служіння у футері',
+      group: 'footer',
+      type: 'array',
+      of: [{ type: 'reference', to: [{ type: 'ministry' }], weak: true, options: { disableNew: true } }],
+      description: 'Оберіть до п’яти служінь і перетягніть їх у потрібному порядку. Без добірки залишиться посилання «Усі служіння». Порядок у каталозі не зміниться.',
+      validation: (rule) => rule.max(5).unique(),
     }),
     defineField({
       name: 'email',

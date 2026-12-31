@@ -116,7 +116,7 @@
 - `app/(front)/**/queries.ts` — GROQ-запити, локальні для кожної сторінки
 - `app/studio/` — Sanity Studio (не модифікувати вручну)
 - `components/` — Спільні компоненти (Header, Footer, HeroGradientImage, PageHero, PageIntro, PlaceholderPage, NotFoundView, **PortableTextBody** — рендер Portable Text-тіла для детальних сторінок news/event/ministry/team, мапить блоки на типографіку сайту, fallback на `<p>` для legacy-рядка)
-- `ChurchFooter` — async Server Component: підтягує топ-5 служінь із Sanity для колонки футера (динамічні посилання, без хардкоду slug)
+- [`ChurchFooter`](../components/ChurchFooter.tsx) — серверний компонент. Спільний `SITE_SETTINGS_QUERY` читає `siteSettings.footerMinistries[]->` у порядку редактора та `homepage.ourVision.heading` для гасла. `getSiteSettings()` передає їх разом із контактами, розкладом і соцмережами. Окремого запиту футера немає. Добірка містить до п’яти унікальних слабких посилань на `ministry`. Видалені документи, пусті назви та записи без slug пропускаються. Порядок каталогу незалежний. [Правила редагування](ui-context.md#футер--зелений-покажчик).
 - `app/not-found.tsx` — глобальний 404 для незіставлених URL (додає Header/Footer вручну, бо root layout без хрому); `app/(front)/not-found.tsx` — 404 для `notFound()` усередині сайту (хром із (front)-layout); `app/(front)/error.tsx` — error-межа сегмента (Client Component)
 - `components/sections/` — Спільні секційні компоненти
 - `components/ui/` — Базові UI-компоненти (MinistryCard)

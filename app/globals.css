@@ -15,6 +15,7 @@
 @import "./(front)/about/guide.css";
 @import "./headings.css";
 @import "./page-intro.css";
+@import "./footer.css";
 
 /* =========================================
    TAILWIND v4 THEME CONFIGURATION
@@ -1656,53 +1657,6 @@
   .items-5 .portfolio-card,
   .items-6 .portfolio-card {
     @apply w-full;
-  }
-}
-
-/* =========================================
-   FOOTER
-   ========================================= */
-@layer components {
-  .footer {
-    @apply py-16;
-    background-color: var(--color-gray-800);
-    color: var(--color-gray-400);
-  }
-
-  .footer-links {
-    @apply list-none p-0 m-0;
-  }
-
-  .footer-links li {
-    @apply mb-3;
-  }
-
-  .footer-links a {
-    color: var(--color-gray-400);
-    @apply transition-colors;
-  }
-
-  .footer-links a:hover {
-    color: white;
-  }
-
-  .footer-bottom {
-    @apply mt-12 pt-8;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    /* gray-400 (light) — gray-500 was darkened for AA on white, too dark on the dark footer */
-    color: var(--color-gray-400);
-  }
-
-  .footer a {
-    color: var(--color-gray-400);
-  }
-
-  .footer a:hover {
-    color: white;
-  }
-
-  .footer .text-primary {
-    color: var(--color-primary);
   }
 }
 

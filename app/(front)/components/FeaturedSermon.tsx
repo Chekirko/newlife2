@@ -90,9 +90,10 @@ export function FeaturedSermon({ sermon }: FeaturedSermonProps) {
               )}
               <Link
                 href="/media?category=проповідь"
-                className="text-primary-text inline-flex items-center gap-2 text-sm font-semibold hover:underline"
+                className="group text-primary-text inline-flex items-center gap-2 text-sm font-semibold"
               >
-                Усі проповіді <i className="fas fa-arrow-right text-xs" />
+                <span className="group-hover:underline group-focus-visible:underline">Усі проповіді</span>
+                <i className="fas fa-arrow-right text-xs" aria-hidden="true" />
               </Link>
             </div>
           </div>
