@@ -1,7 +1,6 @@
 'use client'
 
-import Image from 'next/image'
-import { useState } from 'react'
+import { AlbumPrints } from '@/components/ui/AlbumPrints'
 import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
 import { PhotoViewer, type PhotoItem } from '@/components'
 
@@ -35,39 +34,18 @@ const SPANS = [
   'col-span-1 sm:col-span-2 lg:col-span-1',
 ]
 
-function AlbumPrint({ src }: { src: string }) {
-  const [failed, setFailed] = useState(false)
-  if (failed) return null
-
-  return (
-    <Image
-      src={src}
-      alt=""
-      width={58}
-      height={46}
-      unoptimized
-      onError={() => setFailed(true)}
-      className="w-[58px] h-[46px] object-cover border-[3px] border-b-[7px] border-white shadow-[0_1px_5px] shadow-gray-800/25 -rotate-[14deg] even:-ml-[34px] even:rotate-[10deg] even:translate-y-[3px]"
-    />
-  )
-}
-
 export function PhotoGalleryGrid({ photos, viewerPhotos = photos, title, className = '' }: PhotoGalleryGridProps) {
 
   if (!photos || photos.length === 0) return null
 
   // Keep the compact mosaic; the viewer includes every photo, plus the main one.
   const gallery = photos.slice(0, 7)
-  // Reuse the mosaic's URLs, including when the editor repeats an image.
-  const prints = [...new Set(gallery.map(photo => photo.thumbUrl))].slice(0, 2)
 
   return (
     <div className={className}>
       {title && (
         <h2 className="mb-6 min-[701px]:mb-8 flex flex-wrap items-center justify-center gap-3 min-[701px]:gap-[18px] feature-title">
-          <span aria-hidden="true" className="flex items-center h-[55px] max-[701px]:scale-[0.82] empty:hidden">
-            {prints.map(src => <AlbumPrint key={src} src={src} />)}
-          </span>
+          <AlbumPrints photos={gallery} />
           {title}
         </h2>
       )}

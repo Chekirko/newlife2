@@ -139,86 +139,77 @@ export default async function NewsDetailPage({
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(breadcrumbJsonLd) }}
       />
 
-      {/* Content */}
-      <section className="detail-page pb-12 lg:pb-20">
-        <div className="container-larexa">
-          <div className="max-w-3xl mx-auto">
+      <article className="detail-page news-detail container-larexa pb-12 lg:pb-20">
+        <div className={mainPhoto ? 'news-lead' : 'mx-auto max-w-3xl'}>
+          <div>
             <PageIntro title={news.title} parent={{ label: 'Новини', href: '/news' }} />
-            {/* Meta */}
-            <div className="detail-meta">
-              <span className="flex items-center gap-1.5">
-                <i className="far fa-calendar-alt" />
-                {formatDate(news.publishedAt)}
-              </span>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[1rem] text-gray-700">
               {news.mainCategory && (
                 <Link
                   href={`/news?category=${encodeURIComponent(news.mainCategory)}`}
-                  className="bg-grad-readable text-white text-xs font-semibold px-3 py-1 rounded"
+                  className="news-label underline-offset-4 hover:underline focus-visible:underline"
                 >
                   {news.mainCategory}
                 </Link>
               )}
-              {news.categories &&
-                news.categories.map((cat) => (
-                  <span
-                    key={cat}
-                    className="text-xs text-gray-600 bg-gray-100 px-2.5 py-1 rounded"
-                  >
-                    {cat}
-                  </span>
-                ))}
+              <time dateTime={news.publishedAt}>{formatDate(news.publishedAt)}</time>
             </div>
-
-            {/* Image */}
-            {mainPhoto && (
-              <PhotoViewer photos={photos}
-                className="relative rounded-xl overflow-hidden mb-8"
-              >
-                <ImageWithFallback
-                  src={mainPhoto.fullUrl}
-                  alt={news.title}
-                  width={mainPhoto.width}
-                  height={mainPhoto.height}
-                  unoptimized
-                  sizes="(max-width: 768px) 100vw, 800px"
-                  className="w-full h-auto"
-                  priority
-                />
-              </PhotoViewer>
+            {!!news.categories?.length && (
+              <p className="mt-3 mb-0 text-base leading-[1.7] text-gray-700">
+                <span className="mr-3 font-medium text-gray-800">Теми</span>
+                {news.categories.join(' · ')}
+              </p>
             )}
-
-            {/* Body */}
-            <div className="max-w-none">
-              <PortableTextBody value={news.body ?? news.text} />
-            </div>
-
-            <NewsPhotoGallery photos={photos} startIndex={mainPhoto ? 1 : 0} />
-
-            {/* Back link */}
-            <div className="mt-10 pt-8 border-t border-gray-200">
-              <Link
-                href="/news"
-                className="inline-flex items-center gap-2 text-primary-text hover:text-primary-text font-semibold transition-colors"
-              >
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M7 16l-4-4m0 0l4-4m-4 4h18"
-                  />
-                </svg>
-                Повернутися до новин
-              </Link>
-            </div>
           </div>
+          {mainPhoto && (
+            <PhotoViewer
+              photos={photos}
+              className={`mx-auto overflow-hidden rounded-[6px] ${mainPhoto.height > mainPhoto.width ? 'news-portrait' : ''}`}
+            >
+              <ImageWithFallback
+                src={mainPhoto.fullUrl}
+                alt={news.title}
+                width={mainPhoto.width}
+                height={mainPhoto.height}
+                unoptimized
+                className="w-full h-auto"
+                priority
+              />
+            </PhotoViewer>
+          )}
         </div>
-      </section>
+
+        <div className="news-body mx-auto max-w-3xl border-t border-gray-300 empty:hidden">
+          <PortableTextBody
+            value={news.body ?? news.text}
+            blockquote={({ children, value }) => {
+              const text = toPlainText(value)
+              return <blockquote>{text.includes('»') && !text.includes('«') && '«'}{children}</blockquote>
+            }}
+          />
+        </div>
+
+        <NewsPhotoGallery photos={photos} startIndex={mainPhoto ? 1 : 0} />
+
+        <div className="mt-10 pt-5 border-t border-gray-300">
+          <Link
+            href="/news"
+            className="group inline-flex min-h-11 items-center gap-2 text-[1rem] font-semibold text-primary-text"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M7 16l-4-4m0 0l4-4m-4 4h18"
+              />
+            </svg>
+            <span className="underline-offset-4 group-hover:underline group-focus-visible:underline">
+              Повернутися до новин
+            </span>
+          </Link>
+        </div>
+      </article>
     </>
   )
 }
