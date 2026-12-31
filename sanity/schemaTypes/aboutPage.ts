@@ -2,19 +2,35 @@ import { defineType, defineField } from 'sanity'
 import { createElement } from 'react'
 import { beliefSymbols, getBeliefSymbol } from '../../lib/belief-symbols'
 import { BeliefSymbol } from '../../components/BeliefSymbol'
+import { internalPath } from '../../lib/internal-path'
+import { serviceDays } from '../../lib/service-schedule'
 import { TagInput } from '../components/TagInput'
 
 // =========================================
 // ABOUT PAGE — singleton document holding the /about page's editable content
-// (B1). Every section's headings AND content are editable here; section button
-// links/routes stay in code. Stats numbers come from the `homepage` singleton
-// (single source) — only the stats section headings live here.
-//
 // Enforced as a singleton via `sanity/structure.ts` (one fixed item) and
 // `sanity.config.ts` (create/delete/duplicate removed). The frontend reads it
 // through `getAboutPage()` (lib/about.ts), which merges CMS values over the
 // `ABOUT_FALLBACK` defaults (lib/about-data.ts) field-by-field.
 // =========================================
+
+function guidePhoto(name: string, group: string, title: string) {
+  return defineField({
+    name, group, title, type: 'image',
+    options: { hotspot: true },
+    description: 'Виберіть фото й точку фокуса. Якщо прибрати фото, залишиться текст.',
+    fields: [defineField({ name: 'alt', title: 'Опис фото для читачів екрана', type: 'string' })],
+  })
+}
+
+function guideLink(name: string, group: string, title: string, path: string) {
+  return defineField({
+    name, group, title, type: 'string', initialValue: path,
+    description: `Внутрішня адреса. Якщо порожньо, використовується ${path}.`,
+    validation: rule => rule.custom(value =>
+      !value || internalPath(value) ? true : 'Вкажіть шлях на сайті, наприклад /contact#map'),
+  })
+}
 
 export const aboutPageType = defineType({
   name: 'aboutPage',
@@ -173,6 +189,7 @@ export const aboutPageType = defineType({
     }),
 
     // --- WHAT TO EXPECT ---
+    guidePhoto('expectPhoto', 'whatToExpect', 'Фото богослужіння'),
     defineField({ name: 'expectPreTitle', title: 'Над-заголовок', type: 'string', group: 'whatToExpect' }),
     defineField({ name: 'expectTitle', title: 'Заголовок', type: 'string', group: 'whatToExpect' }),
     defineField({ name: 'expectDescription', title: 'Опис', type: 'text', rows: 2, group: 'whatToExpect' }),
@@ -190,11 +207,11 @@ export const aboutPageType = defineType({
               title: 'Іконка',
               type: 'string',
               description:
-                'Оберіть зі списку або впишіть свій клас Font Awesome (напр. fas fa-heart). Безкоштовні іконки: fontawesome.com/search?m=free',
+                'Перші п’ять символів контурні. Можна вписати інший клас Font Awesome, наприклад fas fa-heart.',
               options: {
                 list: [
-                  { title: 'Рукостискання', value: 'fas fa-handshake' },
-                  { title: 'Музика / Прославлення', value: 'fas fa-music' },
+                  { title: 'Двері / Зустріч', value: 'fas fa-handshake' },
+                  { title: 'Книга / Богослужіння', value: 'fas fa-music' },
                   { title: 'Діти', value: 'fas fa-child' },
                   { title: 'Одяг', value: 'fas fa-shirt' },
                   { title: 'Локація / Як знайти', value: 'fas fa-location-dot' },
@@ -229,25 +246,16 @@ export const aboutPageType = defineType({
         },
       ],
     }),
-    defineField({
-      name: 'expectCtaText',
-      title: 'Кнопка — текст',
-      type: 'string',
-      group: 'whatToExpect',
-      description: 'Веде на /contact (маршрут у коді).',
-    }),
+    defineField({ name: 'expectCtaText', title: 'Кнопка — текст', type: 'string', group: 'whatToExpect' }),
+    guideLink('expectCtaPath', 'whatToExpect', 'Кнопка — адреса', '/contact#map'),
 
     // --- LEADERSHIP ---
+    guidePhoto('leadershipPhoto', 'leadership', 'Спільне фото зі збільшенням'),
     defineField({ name: 'leadershipPreTitle', title: 'Над-заголовок', type: 'string', group: 'leadership' }),
     defineField({ name: 'leadershipTitle', title: 'Заголовок', type: 'string', group: 'leadership' }),
     defineField({ name: 'leadershipIntro', title: 'Текст', type: 'text', rows: 3, group: 'leadership' }),
-    defineField({
-      name: 'leadershipCtaText',
-      title: 'Кнопка — текст',
-      type: 'string',
-      group: 'leadership',
-      description: 'Веде на /team (маршрут у коді).',
-    }),
+    defineField({ name: 'leadershipCtaText', title: 'Посилання — текст', type: 'string', group: 'leadership' }),
+    guideLink('leadershipCtaPath', 'leadership', 'Посилання — адреса', '/team'),
 
     // --- STATS (headings + the numbers) ---
     defineField({ name: 'statsPreTitle', title: 'Над-заголовок', type: 'string', group: 'stats' }),
@@ -258,17 +266,29 @@ export const aboutPageType = defineType({
       title: 'Лічильники',
       type: 'array',
       group: 'stats',
-      description: 'Числа церкви (напр. 33+ / Років служіння).',
+      description: 'Один показник рахує служіння з каталогу. Інші числа введіть вручну. Перетягуйте пункти для зміни порядку.',
+      validation: rule => rule.required().custom(items =>
+        items?.filter(item => (item as { fromCatalog?: boolean })?.fromCatalog === true).length === 1
+          ? true : 'Позначте рівно один показник для автоматичного підрахунку служінь.'),
       of: [
         {
           type: 'object',
           fields: [
             defineField({
+              name: 'fromCatalog',
+              title: 'Автоматично рахувати служіння з каталогу',
+              type: 'boolean',
+              initialValue: false,
+            }),
+            defineField({
               name: 'value',
               title: 'Значення',
               type: 'string',
-              description: 'Напр.: 33+, 350+, 6',
-              validation: (rule) => rule.required().error("Значення обов'язкове"),
+              description: 'Наприклад 19+ або 350+',
+              hidden: ({ parent }) => parent?.fromCatalog === true,
+              validation: rule => rule.custom((value, { parent }) =>
+                (parent as { fromCatalog?: boolean })?.fromCatalog || value?.trim()
+                  ? true : 'Введіть значення'),
             }),
             defineField({
               name: 'label',
@@ -278,9 +298,9 @@ export const aboutPageType = defineType({
             }),
           ],
           preview: {
-            select: { title: 'value', subtitle: 'label' },
-            prepare({ title, subtitle }) {
-              return { title: title || '—', subtitle: subtitle || undefined }
+            select: { title: 'value', subtitle: 'label', fromCatalog: 'fromCatalog' },
+            prepare({ title, subtitle, fromCatalog }) {
+              return { title: fromCatalog ? 'Автоматично з каталогу' : title || '—', subtitle }
             },
           },
         },
@@ -288,22 +308,19 @@ export const aboutPageType = defineType({
     }),
 
     // --- FINAL CTA ---
+    defineField({
+      name: 'ctaDay', title: 'День богослужіння', group: 'finalCta', type: 'string',
+      options: { list: Array.from(serviceDays.keys()) },
+      initialValue: 'Неділя',
+      description: 'Типово неділя. Показуємо першу зустріч цього дня. Час і адресу змінюйте в налаштуваннях сайту. Якщо зустрічі немає, залишається адреса.',
+    }),
+    guidePhoto('ctaPhoto', 'finalCta', 'Фото біля запрошення'),
     defineField({ name: 'ctaTitle', title: 'Заголовок', type: 'string', group: 'finalCta' }),
     defineField({ name: 'ctaText', title: 'Текст', type: 'text', rows: 2, group: 'finalCta' }),
-    defineField({
-      name: 'ctaPrimaryText',
-      title: 'Кнопка 1 — текст',
-      type: 'string',
-      group: 'finalCta',
-      description: 'Веде на /contact (маршрут у коді).',
-    }),
-    defineField({
-      name: 'ctaSecondaryText',
-      title: 'Кнопка 2 — текст',
-      type: 'string',
-      group: 'finalCta',
-      description: 'Веде на /ministries (маршрут у коді).',
-    }),
+    defineField({ name: 'ctaPrimaryText', title: 'Кнопка 1 — текст', type: 'string', group: 'finalCta' }),
+    guideLink('ctaPrimaryPath', 'finalCta', 'Кнопка 1 — адреса', '/contact'),
+    defineField({ name: 'ctaSecondaryText', title: 'Кнопка 2 — текст', type: 'string', group: 'finalCta' }),
+    guideLink('ctaSecondaryPath', 'finalCta', 'Кнопка 2 — адреса', '/ministries'),
   ],
   preview: {
     prepare() {

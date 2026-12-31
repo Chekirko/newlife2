@@ -71,11 +71,13 @@ const doc = {
     title: w.title,
     text: w.text,
   })),
+  expectCtaPath: a.whatToExpect.ctaPath,
   expectCtaText: a.whatToExpect.ctaText,
 
   leadershipPreTitle: a.leadership.preTitle,
   leadershipTitle: a.leadership.title,
   leadershipIntro: a.leadership.intro,
+  leadershipCtaPath: a.leadership.ctaPath,
   leadershipCtaText: a.leadership.ctaText,
 
   statsPreTitle: a.stats.preTitle,
@@ -83,10 +85,13 @@ const doc = {
   statsDescription: a.stats.description,
   stats: a.stats.items.map((s, i) => ({
     _key: `stat-${i}`,
-    value: s.value,
+    ...(s.fromCatalog ? { fromCatalog: true } : { value: s.value }),
     label: s.label,
   })),
 
+  ctaDay: a.finalCta.day,
+  ctaPrimaryPath: a.finalCta.primaryPath,
+  ctaSecondaryPath: a.finalCta.secondaryPath,
   ctaTitle: a.finalCta.title,
   ctaText: a.finalCta.text,
   ctaPrimaryText: a.finalCta.primaryText,
