@@ -30,6 +30,7 @@
 
 .news-body p { margin: 0 0 1em; }
 .news-body blockquote { margin: 1.35em 0; }
+.news-body > h2:first-child { margin-top: 0; }
 .news-body > :last-child { margin-bottom: 0; }
 .news-body a { overflow-wrap: anywhere; }
 .news-album { margin-top: clamp(30px, 4vw, 62px); }
