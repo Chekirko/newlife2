@@ -1,12 +1,11 @@
-import Link from 'next/link'
 import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { toPlainText } from '@portabletext/react'
 import { client } from '@/sanity/lib/client'
 import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
-import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
-import { PageIntro, PhotoViewer, PortableTextBody } from '@/components'
+import { PortableTextBody } from '@/components'
+import { PublicationDetail } from '../../components/PublicationDetail'
 import { getSiteSettings } from '@/lib/site-settings'
 import { pageUrls, SITE_URL } from '@/lib/site'
 import { formatEventDate, jsonLdHtml } from '@/lib/utils'
@@ -55,6 +54,14 @@ export default async function EventDetailPage({
 
   const image = hasImageAsset(event.image) ? event.image : null
   const original = image ? originalImageUrl(image) : null
+  const poster = original ? {
+    id: event._id,
+    thumbUrl: original,
+    fullUrl: original,
+    alt: event.title,
+    width: event.imageDimensions?.width || 1200,
+    height: event.imageDimensions?.height || 675,
+  } : null
 
   // A free-text venue alone does not establish the church's postal address.
   const location = event.location?.trim()
@@ -101,78 +108,30 @@ export default async function EventDetailPage({
         />
       )}
 
-      {/* Content */}
-      <section className="detail-page pb-12 lg:pb-20">
-        <div className="container-larexa">
-          <PageIntro title={event.title} parent={{ label: 'Події', href: '/events' }} />
-          <div className={original ? 'event-with-poster' : 'max-w-3xl'}>
-            {/* Meta */}
-            <div className="detail-meta">
-              <span className="flex items-center gap-1.5">
-                <i className="far fa-calendar-alt" />
-                {formatEventDate(event.startDate)}
-              </span>
-              <span className="bg-grad-readable text-white text-xs font-semibold px-3 py-1 rounded">
-                {!event.current && 'Архів · '}{badge}
-              </span>
-              {location && (
-                <span className="flex items-center gap-1.5">
-                  <i className="fas fa-map-marker-alt" />
-                  {atChurch ? `${settings.name}, ${settings.address.full}` : location}
-                </span>
-              )}
+      <PublicationDetail
+        title={event.title}
+        parent={{ label: 'Події', href: '/events', backLabel: 'Повернутися до подій' }}
+        cover={poster}
+        metadata={
+          <>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[1rem] text-gray-700">
+              <span className="news-label">{!event.current && 'Архів · '}{badge}</span>
+              <time dateTime={event.startDate}>{formatEventDate(event.startDate)}</time>
             </div>
-
-            {/* Image */}
-            {original && (
-              <PhotoViewer photos={[{
-                id: event._id,
-                thumbUrl: original,
-                fullUrl: original,
-                alt: event.title,
-                width: event.imageDimensions?.width || 1200,
-                height: event.imageDimensions?.height || 675,
-              }]}
-                className="relative rounded-xl overflow-hidden mb-8"
-              >
-                <ImageWithFallback
-                  src={original}
-                  unoptimized
-                  alt={event.title}
-                  width={event.imageDimensions?.width || 1200}
-                  height={event.imageDimensions?.height || 675}
-                  sizes="(min-width: 850px) 37vw, 100vw"
-                  className="w-full h-auto"
-                  priority
-                />
-              </PhotoViewer>
+            {location && (
+              <p className="mt-3 mb-0 flex flex-wrap gap-x-3.5 gap-y-1.5 text-[1rem] leading-[1.7] text-gray-700">
+                <span className="font-medium text-gray-800">Місце</span>
+                <span>{atChurch ? `${settings.name}, ${settings.address.full}` : location}</span>
+              </p>
             )}
-
-            {/* Body */}
-            <div className="max-w-none">
-              <PortableTextBody value={event.body ?? event.description} />
-            </div>
-
-            {/* Back link */}
-            <div className="mt-10 pt-8 border-t border-gray-200">
-              <Link
-                href="/events"
-                className="inline-flex items-center gap-2 text-primary-text hover:text-primary-text font-semibold transition-colors"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M7 16l-4-4m0 0l4-4m-4 4h18"
-                  />
-                </svg>
-                Повернутися до подій
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      >
+        <PortableTextBody
+          value={event.body?.length ? event.body : event.description?.trim()}
+          blockquote={({ children }) => <blockquote>{children}</blockquote>}
+        />
+      </PublicationDetail>
     </>
   )
 }

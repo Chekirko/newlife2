@@ -52,7 +52,11 @@ async function check() {
     assert.equal(data.location.address.streetAddress, CHURCH.address.street)
     assert.ok(detail.includes(CHURCH.address.full))
     assert.equal(detail.includes('q=100'), image === photo)
-    assert.match(detail, /Запрошуємо/)
+    const article = detail.split('<article')[1]
+    assert.equal(article.includes('news-lead'), image === photo)
+    assert.equal(article.includes('aria-haspopup="dialog"'), image === photo)
+    assert.doesNotMatch(article, /news-portrait|news-album|Архів/)
+    assert.match(article, /news-label">Подія<.*<time dateTime="2026-12-20T09:00:00Z">20 грудня 2026, 11:00<.*Місце.*news-body.*Запрошуємо.*href="\/events".*Повернутися до подій/is)
     assert.doesNotMatch(list, /placeholder\.jpg/)
     assert.match(list, /href="\/events\/meeting"/)
     assert.doesNotMatch(list, /<aside/)
@@ -81,10 +85,13 @@ async function check() {
     assert.doesNotMatch(html, /"@type":"Event"/)
     assert.ok(!html.includes(CHURCH.address.street))
     if (location?.trim()) assert.ok(html.includes(location))
+    else assert.doesNotMatch(html, /Місце/)
   }
   event.location = CHURCH.address.full
   event.type = 'оголошення'
-  assert.doesNotMatch(await detail(), /"@type":"Event"/)
+  const announcement = await detail()
+  assert.doesNotMatch(announcement, /"@type":"Event"/)
+  assert.match(announcement, /news-label">Оголошення</)
   event.type = 'подія'
   event.current = false
   const archive = await detail()
@@ -98,6 +105,18 @@ async function check() {
   event.location = null
   assert.equal((await generateMetadata(props)).description, 'Зустріч — 20 грудня 2026, 11:00')
   assert.match(renderToStaticMarkup(await EventsPage({ searchParams: Promise.resolve({}) })), /Архів/)
+  assert.match(await detail(), /news-body[^"]*empty:hidden"><\/div>/)
+  Object.assign(event, {
+    tag: 'Свято', imageDimensions: { width: 512, height: 640 },
+    description: 'Короткий опис',
+    body: [{
+      _type: 'block', _key: 'quote', style: 'blockquote', markDefs: [],
+      children: [{ _type: 'span', _key: 'text', marks: ['strong'], text: 'Повний текст' }],
+    }],
+  })
+  const portrait = await detail()
+  assert.match(portrait, /news-lead.*Архів · Свято.*<time.*news-portrait.*news-body.*<blockquote><strong[^>]*>Повний текст<\/strong><\/blockquote>/s)
+  assert.doesNotMatch(portrait, /Короткий опис|news-album/)
   console.log('Event images, archive and venue OK')
 }
 

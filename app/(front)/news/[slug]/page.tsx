@@ -4,10 +4,10 @@ import type { Metadata } from 'next'
 import { toPlainText } from '@portabletext/react'
 import { client } from '@/sanity/lib/client'
 import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
-import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
+import { PublicationDetail } from '../../components/PublicationDetail'
 import { getSiteSettings } from '@/lib/site-settings'
 import { pageUrls, SITE_URL } from '@/lib/site'
-import { PageIntro, PhotoViewer, PortableTextBody, type PhotoItem } from '@/components'
+import { PortableTextBody, type PhotoItem } from '@/components'
 import type { SanityNews } from '@/sanity/lib/types'
 import { defineQuery } from 'next-sanity'
 import { jsonLdHtml } from '@/lib/utils'
@@ -139,10 +139,13 @@ export default async function NewsDetailPage({
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(breadcrumbJsonLd) }}
       />
 
-      <article className="detail-page news-detail container-larexa pb-12 lg:pb-20">
-        <div className={mainPhoto ? 'news-lead' : 'mx-auto max-w-3xl'}>
-          <div>
-            <PageIntro title={news.title} parent={{ label: 'Новини', href: '/news' }} />
+      <PublicationDetail
+        title={news.title}
+        parent={{ label: 'Новини', href: '/news', backLabel: 'Повернутися до новин' }}
+        cover={mainPhoto}
+        photos={photos}
+        metadata={
+          <>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[1rem] text-gray-700">
               {news.mainCategory && (
                 <Link
@@ -160,56 +163,18 @@ export default async function NewsDetailPage({
                 {news.categories.join(' · ')}
               </p>
             )}
-          </div>
-          {mainPhoto && (
-            <PhotoViewer
-              photos={photos}
-              className={`mx-auto overflow-hidden rounded-[6px] ${mainPhoto.height > mainPhoto.width ? 'news-portrait' : ''}`}
-            >
-              <ImageWithFallback
-                src={mainPhoto.fullUrl}
-                alt={news.title}
-                width={mainPhoto.width}
-                height={mainPhoto.height}
-                unoptimized
-                className="w-full h-auto"
-                priority
-              />
-            </PhotoViewer>
-          )}
-        </div>
-
-        <div className="news-body mx-auto max-w-3xl border-t border-gray-300 empty:hidden">
-          <PortableTextBody
-            value={news.body ?? news.text}
-            blockquote={({ children, value }) => {
-              const text = toPlainText(value)
-              return <blockquote>{text.includes('»') && !text.includes('«') && '«'}{children}</blockquote>
-            }}
-          />
-        </div>
-
-        <NewsPhotoGallery photos={photos} startIndex={mainPhoto ? 1 : 0} />
-
-        <div className="mt-10 pt-5 border-t border-gray-300">
-          <Link
-            href="/news"
-            className="group inline-flex min-h-11 items-center gap-2 text-[1rem] font-semibold text-primary-text"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M7 16l-4-4m0 0l4-4m-4 4h18"
-              />
-            </svg>
-            <span className="underline-offset-4 group-hover:underline group-focus-visible:underline">
-              Повернутися до новин
-            </span>
-          </Link>
-        </div>
-      </article>
+          </>
+        }
+        gallery={<NewsPhotoGallery photos={photos} startIndex={mainPhoto ? 1 : 0} />}
+      >
+        <PortableTextBody
+          value={news.body ?? news.text}
+          blockquote={({ children, value }) => {
+            const text = toPlainText(value)
+            return <blockquote>{text.includes('»') && !text.includes('«') && '«'}{children}</blockquote>
+          }}
+        />
+      </PublicationDetail>
     </>
   )
 }
