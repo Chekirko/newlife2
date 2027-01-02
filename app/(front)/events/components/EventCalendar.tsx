@@ -1,9 +1,6 @@
 import Link from 'next/link'
-import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder'
-import { ImageWithFallback } from '@/components/ui/ImageWithFallback'
-import { PhotoViewer } from '@/components/ui/PhotoViewer'
+import { EventPoster } from './EventPoster'
 import { EVENT_TIME_ZONE, formatEventDate } from '@/lib/utils'
-import { hasImageAsset, originalImageUrl, urlFor } from '@/sanity/lib/image'
 import type { SanityEvent } from '@/sanity/lib/types'
 
 export type CalendarEvent = Omit<SanityEvent, 'activeUntil' | 'body'> & { current: boolean }
@@ -14,29 +11,6 @@ const year = new Intl.DateTimeFormat('uk-UA', { ...kyiv, year: 'numeric' })
 const day = new Intl.DateTimeFormat('uk-UA', { ...kyiv, day: '2-digit' })
 const weekday = new Intl.DateTimeFormat('uk-UA', { ...kyiv, weekday: 'long' })
 const time = new Intl.DateTimeFormat('uk-UA', { ...kyiv, hour: '2-digit', minute: '2-digit' })
-
-function Poster({ event, featured }: { event: CalendarEvent; featured: boolean }) {
-  const { image, imageDimensions, title } = event
-  if (!hasImageAsset(image)) return <ImagePlaceholder className="event-poster" />
-
-  const width = imageDimensions?.width || 1200
-  const height = imageDimensions?.height || 675
-  const thumbUrl = urlFor(image).ignoreImageParams().width(900).fit('max').auto('format').url()
-  return (
-    <PhotoViewer
-      className={`event-poster${width > height ? ' event-landscape' : ''}`}
-      photos={[{ id: event._id, alt: title, width, height, thumbUrl, fullUrl: originalImageUrl(image) }]}
-    >
-      <ImageWithFallback
-        src={thumbUrl}
-        alt={title}
-        fill
-        sizes={featured ? '(max-width: 699px) 100vw, (max-width: 1200px) 44vw, 520px' : '(max-width: 699px) 100vw, 250px'}
-        className="object-contain"
-      />
-    </PhotoViewer>
-  )
-}
 
 function Entry({ event, featured = false }: { event: CalendarEvent; featured?: boolean }) {
   const { title, slug, startDate, description, location } = event
@@ -75,7 +49,10 @@ function Entry({ event, featured = false }: { event: CalendarEvent; featured?: b
           <span>Детальніше</span> <span aria-hidden="true">→</span>
         </Link>
       </div>
-      <Poster event={event} featured={featured} />
+      <EventPoster
+        event={event}
+        sizes={featured ? '(max-width: 699px) 100vw, (max-width: 1200px) 44vw, 520px' : '(max-width: 699px) 100vw, 250px'}
+      />
     </article>
   )
 }

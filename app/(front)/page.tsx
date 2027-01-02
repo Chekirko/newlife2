@@ -8,17 +8,15 @@ import { HomeHero } from './components/HomeHero'
 import { PastorGreeting } from './components/PastorGreeting'
 import { OurVision } from './components/OurVision'
 import { CommunityLife } from './components/CommunityLife'
-import { EventsSlider } from './components/EventsSlider'
+import { HomeEvents, ImportantEvent } from './components/HomeEvents'
 import { FeaturedSermon } from './components/FeaturedSermon'
 import { client } from '@/sanity/lib/client'
 import { ServicePoster, NewsMagazine } from './components/HomeUpdates'
 import { NEWS_QUERY } from '@/sanity/lib/queries'
-import { EVENTS_QUERY } from './queries'
+import { EVENTS_QUERY, eventTimeParams } from './events/queries'
 import { LATEST_SERMON_QUERY } from './media/queries'
-import type { SanityEvent } from '@/sanity/lib/types'
-import type { NEWS_QUERYResult } from '@/sanity/lib/sanity.types'
+import type { EVENTS_QUERYResult, NEWS_QUERYResult } from '@/sanity/lib/sanity.types'
 import { toMediaCard, type RawMediaItem } from '@/lib/media'
-import { hasImageAsset, urlFor } from '@/sanity/lib/image'
 import { pageUrls, SITE_URL } from '@/lib/site'
 import { getSiteSettings } from '@/lib/site-settings'
 import { getHomepage } from '@/lib/homepage'
@@ -29,7 +27,7 @@ import { getLiveVideoId } from '@/lib/live-stream'
 // Using actual Larexa components
 // ============================================
 
-import { formatEventDate, jsonLdHtml, startOfKyivDay } from '@/lib/utils'
+import { jsonLdHtml } from '@/lib/utils'
 
 export const metadata: Metadata = {
   ...pageUrls('/'),
@@ -38,17 +36,9 @@ export const metadata: Metadata = {
 export const revalidate = 60 // Revalidate page every 60 seconds
 
 export default async function HomePage() {
-  // Fetch news, events, site settings and homepage content from Sanity.
-  // Homepage events: type "подія" hides after its own day (startDate >= start of today),
-  // type "оголошення" stays until activeUntil/startDate >= now — see EVENTS_QUERY.
-  const _now = new Date()
-  const eventParams = {
-    now: _now.toISOString(),
-    today: startOfKyivDay(_now),
-  }
-  const [newsRaw, eventsRaw, settings, homepage, latestSermonRaw] = await Promise.all([
+  const [newsRaw, events, settings, homepage, latestSermonRaw] = await Promise.all([
     client.fetch<NEWS_QUERYResult>(NEWS_QUERY),
-    client.fetch<SanityEvent[]>(EVENTS_QUERY, eventParams),
+    client.fetch<EVENTS_QUERYResult>(EVENTS_QUERY, eventTimeParams()),
     getSiteSettings(),
     getHomepage(),
     client.fetch<RawMediaItem | null>(LATEST_SERMON_QUERY),
@@ -66,16 +56,6 @@ export default async function HomePage() {
   const liveVideoId = settings.liveStream
     ? await getLiveVideoId(settings.liveStream.channelId)
     : null
-
-  const eventsData = eventsRaw.map((e) => ({
-    _id: e._id,
-    title: e.title,
-    slug: e.slug,
-    image: hasImageAsset(e.image) ? urlFor(e.image).width(800).height(533).url() : null,
-    date: formatEventDate(e.startDate),
-    tag: e.tag,
-    description: e.description ?? '',
-  }))
 
   const churchJsonLd = {
     '@context': 'https://schema.org',
@@ -130,20 +110,10 @@ export default async function HomePage() {
 
       <HomeHero hero={homepage.hero} />
 
-      {/* LIVE BANNER — directly under the hero, only while the channel is live */}
+      {events.important && <ImportantEvent event={events.important} />}
+
       {liveVideoId && settings.liveStream && (
         <LiveBanner videoId={liveVideoId} label={settings.liveStream.label || 'Пряма трансляція'} />
-      )}
-
-      {/* EVENTS - EventsSlider (під Hero) */}
-      {eventsData.length > 0 && (
-        <EventsSlider
-          preTitle="Не пропустіть"
-          title="Найближчі події"
-          description="Анонси подій та заходів нашої церкви"
-          events={eventsData}
-          className="bg-gray-100"
-        />
       )}
 
       {/* OUR VISION - Before Pastor Greeting */}
@@ -156,6 +126,8 @@ export default async function HomePage() {
         services={settings.services}
         address={settings.address}
       />
+
+      <HomeEvents events={events.upcoming} />
 
       <CommunityLife blocks={homepage.communityLife} />
 

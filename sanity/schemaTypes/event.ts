@@ -44,11 +44,19 @@ export const eventType = defineType({
       validation: (rule) => rule.required().error('Дата обовʼязкова'),
     }),
     defineField({
+      name: 'isImportant',
+      title: 'Особливо важлива подія',
+      type: 'boolean',
+      initialValue: false,
+      description:
+        'Показувати під головним фото, доки запис актуальний. Якщо позначено кілька записів, видно перший за датою.',
+    }),
+    defineField({
       name: 'activeUntil',
       title: 'Актуально до',
       type: 'datetime',
       description:
-        'Необовʼязково. Доки показувати на головній. Якщо порожньо — до дати події. Корисно для оголошень із дедлайном.',
+        'Для оголошень. Без дедлайну діє до вказаної дати й часу. Подія завжди актуальна до кінця дня проведення за Києвом.',
     }),
     defineField({
       name: 'location',
@@ -79,7 +87,7 @@ export const eventType = defineType({
       title: 'Короткий опис',
       type: 'text',
       rows: 4,
-      description: 'Анонс для карток (списку та головної).',
+      description: 'Анонс для каталогу подій і сторінки без повного тексту.',
     }),
     defineField({
       name: 'body',
@@ -108,9 +116,10 @@ export const eventType = defineType({
       title: 'title',
       type: 'type',
       startDate: 'startDate',
+      isImportant: 'isImportant',
       media: 'image',
     },
-    prepare({ title, type, startDate, media }) {
+    prepare({ title, type, startDate, media, isImportant }) {
       const date = startDate
         ? new Date(startDate).toLocaleDateString('uk-UA', {
             timeZone: EVENT_TIME_ZONE,
@@ -121,7 +130,7 @@ export const eventType = defineType({
         : 'без дати'
       return {
         title: title || 'Без назви',
-        subtitle: [type, date].filter(Boolean).join(' · '),
+        subtitle: [isImportant && 'Важливо', type, date].filter(Boolean).join(' · '),
         media,
       }
     },

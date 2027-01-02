@@ -3,12 +3,14 @@ import { mock } from 'node:test'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import HomePage from '@/app/(front)/page'
-import { EventsSlider, type EventsSliderProps } from '@/app/(front)/components/EventsSlider'
-import { EVENTS_QUERY } from '@/app/(front)/queries'
+import { HomeEvents, ImportantEvent } from '@/app/(front)/components/HomeEvents'
+import { HomeHero } from '@/app/(front)/components/HomeHero'
+import { ServicePoster } from '@/app/(front)/components/HomeUpdates'
+import { CommunityLife } from '@/app/(front)/components/CommunityLife'
 import EventsPage from '@/app/(front)/events/page'
 import EventDetailPage, { generateMetadata } from '@/app/(front)/events/[slug]/page'
 import {
-  EVENT_BY_SLUG_QUERY, EVENTS_SUMMARY_QUERY, EVENTS_PAGINATED_QUERY,
+  EVENT_BY_SLUG_QUERY, EVENTS_QUERY, EVENTS_SUMMARY_QUERY, EVENTS_PAGINATED_QUERY,
 } from '@/app/(front)/events/queries'
 import { client } from '@/sanity/lib/client'
 import { CHURCH } from '@/lib/church'
@@ -24,13 +26,17 @@ async function check() {
     startDate: '2026-12-20T09:00:00Z', description: 'Запрошуємо', image: null as unknown,
   }
   let count = 1
+  let important = false
   mock.method(client, 'fetch', async (query: string) => {
     if (query === EVENT_BY_SLUG_QUERY) return event
     if (query === EVENTS_SUMMARY_QUERY) return {
       total: 1, current: Number(event.current), featuredId: event.current ? event._id : null,
     }
     if (query === EVENTS_PAGINATED_QUERY) return [event]
-    if (query === EVENTS_QUERY) return count === 1 ? [event] : [event, { ...event, _id: '2' }]
+    if (query === EVENTS_QUERY) return {
+      upcoming: Array.from({ length: count }, (_, i) => ({ ...event, _id: String(i) })),
+      important: important ? { ...event, title: 'Важлива зустріч', slug: 'special' } : null,
+    }
     return []
   })
   for (const image of [null, {}, { asset: { _ref: 'broken' } }, photo]) {
@@ -66,16 +72,32 @@ async function check() {
     assert.equal(list.includes('aria-haspopup="dialog"'), image === photo)
     assert.match(list, /<span>Детальніше<\/span> <span aria-hidden="true">→<\/span>/)
     assert.match(list, /<span>Написати нам<\/span> <span aria-hidden="true">→<\/span>/)
-    for (count of [1, 2]) {
+    for (count of [0, 1, 2, 3]) {
+      important = count === 3
       const home = await HomePage()
-      const slider = React.Children.toArray(home.props.children).find(
-        (child) => React.isValidElement<EventsSliderProps>(child) && child.type === EventsSlider,
-      )
-      assert.ok(slider)
-      const html = renderToStaticMarkup(slider)
-      assert.match(html, /Зустріч/)
-      assert.doesNotMatch(html, /placeholder\.jpg/)
+      const children = React.Children.toArray(home.props.children).filter(React.isValidElement)
+      const position = (type: React.ElementType) => children.findIndex(child => child.type === type)
+      const index = position(HomeEvents)
+      assert.ok(index > 0)
+      assert.equal(index, position(ServicePoster) + 1)
+      assert.equal(index + 1, position(CommunityLife))
+      assert.equal(position(ImportantEvent), important ? position(HomeHero) + 1 : -1)
+      if (important) {
+        const notice = renderToStaticMarkup(children[position(ImportantEvent)])
+        assert.match(notice, /Важливо.*20 грудня 2026, 11:00.*href="\/events\/special".*Важлива зустріч/s)
+      }
+      const html = renderToStaticMarkup(children[index])
+      if (!count) {
+        assert.equal(html, '')
+        continue
+      }
+      assert.equal(html.match(/<article/g)?.length, count)
+      assert.match(html, count === 1 ? /Найближча подія/ : /Найближчі події/)
+      assert.match(html, /Не пропустіть.*20 грудня 2026, 11:00.*Зустріч.*Усі події/s)
+      assert.doesNotMatch(html, /placeholder\.jpg|object-cover|Важлива зустріч/)
       assert.equal(html.includes('0123456789abcdef'), image === photo)
+      assert.equal(html.includes('aria-haspopup="dialog"'), image === photo)
+      assert.equal(html.includes('object-contain'), image === photo)
     }
   }
   const detail = async () => renderToStaticMarkup(await EventDetailPage({ params: Promise.resolve({ slug: event.slug }) }))
