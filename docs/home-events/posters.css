@@ -1,0 +1,61 @@
+html { scroll-behavior:auto }
+.posters {
+  padding-block:clamp(36px,4vw,64px);
+  color:var(--color-gray-800);
+  background:var(--color-gray-100);
+  overflow-wrap:anywhere;
+}
+.pastor-letter + .insert .posters { background:white }
+.posters h2,.posters h3 { margin:0 }
+.posters h3 a { color:inherit }
+.posters h3 a:is(:hover,:focus-visible) { color:var(--color-primary-text); text-decoration:underline; text-underline-offset:4px }
+.posters :is(button,a):focus-visible { outline:3px solid var(--color-primary-text); outline-offset:3px }
+.bill-head,.bill-end { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.bill-head { margin-bottom:clamp(22px,2.4vw,36px) }
+.bill-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,3vw,48px); margin:auto }
+.bill-list article { min-width:0; text-align:center }
+.bill-image {
+  display:flex; align-items:center; justify-content:center; cursor:zoom-in;
+  width:100%; height:clamp(215px,21vw,310px); border:0; padding:0;
+}
+.bill-image img { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; border-radius:8px }
+.bill-info { margin-top:18px }
+.bill-info time { display:block; color:var(--color-primary-text); font:600 17px/1.45 var(--font-base); margin-bottom:6px }
+.bill-info .card-title { max-width:31ch; margin:auto }
+.bill-list.two { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:805px }
+.bill-single { display:grid; grid-template-columns:36% 1fr; gap:clamp(30px,5vw,68px); align-items:center; max-width:970px; margin:auto }
+.bill-single .bill-image { height:clamp(250px,22vw,325px) }
+.bill-single .bill-info { margin-top:20px }
+.bill-single .bill-info time { font-size:19px }
+.bill-links { display:flex; flex-wrap:wrap; gap:0 30px; margin-top:12px }
+.bill-end { margin-top:18px }
+.paging { display:flex; gap:10px; align-items:center; font-variant-numeric:tabular-nums; font-weight:600 }
+.paging button { width:44px; height:44px; border-radius:100%; border:1px solid var(--color-primary-text); color:var(--color-primary-text); font-size:22px; cursor:pointer }
+.paging button:hover { color:white; background:var(--color-primary-text) }
+.paging button[aria-disabled=true] { border-color:var(--color-gray-400); color:var(--color-gray-600); background:transparent; cursor:default }
+@media(prefers-reduced-motion:no-preference) {
+  .bill-image img { transition:transform .22s ease }
+  .bill-image:is(:hover,:focus-visible) img { transform:scale(1.02) }
+}
+@media(max-width:699px) {
+  .bill-head { justify-content:center }
+  .bill-end:has(>a:only-child) { justify-content:center; margin-top:12px }
+  .bill-list,.bill-list.two { display:flex }
+  .swipe .bill-list {
+    overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+    padding:6px 16px; margin-inline:-16px; scroll-padding-inline:16px; gap:16px;
+  }
+  .swipe .bill-list::-webkit-scrollbar { display:none }
+  .swipe .bill-list article { flex:none; width:min(78%,350px); scroll-snap-align:start }
+  .swipe .bill-list article:only-child { width:100% }
+  .swipe .bill-list article:last-child { scroll-snap-align:end }
+  .swipe .bill-list .bill-image { height:clamp(228px,66vw,306px) }
+  .swipe .bill-info { margin-top:14px }
+  .rows .bill-list { flex-direction:column; gap:16px }
+  .rows article { display:grid; grid-template-columns:28% 1fr; gap:16px; align-items:center; text-align:left }
+  .rows article+article { border-top:1px solid var(--color-gray-300); padding-top:16px }
+  .rows .bill-image { height:auto; min-height:56px }
+  .rows .bill-image img { max-height:136px }
+  .rows .bill-info { margin:0 }
+  .rows .bill-info .card-title { margin:0 }
+}

@@ -1,0 +1,129 @@
+html { scroll-behavior:auto }
+.proposal {
+  background:var(--color-gray-100);
+  padding-block:clamp(44px,5vw,80px);
+  overflow-wrap:anywhere;
+  color:var(--color-gray-800);
+  --rule:1px solid var(--color-gray-300);
+  --space:clamp(24px,3vw,44px);
+}
+.proposal :is(h2,h3,p) { margin-bottom:0 }
+.proposal h3 a { color:inherit }
+.proposal h3 a:is(:hover,:focus-visible) { color:var(--color-primary-text) }
+.proposal :is(a,button):focus-visible { outline:3px solid var(--color-primary-text); outline-offset:5px }
+.proposal article > * { min-width:0 }
+.proposal .copy p { margin-top:14px; max-width:62ch; font:400 16px/1.6 var(--font-base); color:var(--color-gray-700) }
+.proposal .copy .updates-link { margin-top:8px }
+.when { display:flex; gap:4px 14px; align-items:baseline; flex-wrap:wrap; margin-bottom:10px }
+.when time { font:600 17px/1.5 var(--font-base); color:var(--color-primary-text) }
+.when span,.kind { color:var(--color-gray-600); font:400 15px/1.5 var(--font-base) }
+.print { cursor:zoom-in; display:flex; align-items:center; justify-content:center; max-width:100%; padding:0; border:0 }
+.print img { display:block; max-width:100%; border-radius:8px; height:auto; width:auto; object-fit:contain }
+@media(prefers-reduced-motion:no-preference) {
+  .print img { transition:transform .25s ease }
+  .print:is(:hover,:focus-visible) img { transform:scale(1.018) }
+}
+
+/* A — follow the featured event in the calendar, then a short reading list. */
+.lead { display:grid; grid-template-columns:44% 1fr; gap:clamp(30px,5vw,76px); align-items:center }
+.lead .print { grid-area:1 / 1; justify-self:center }
+.lead .print img { max-height:clamp(345px,33vw,470px) }
+.lead .when { margin:24px 0 12px }
+.lead .when time { font-size:20px }
+.proposal .lead .copy p { margin-top:18px; font-size:var(--text-lg) }
+.invitation > .section-label { margin:0 }
+.invitation .copy:has(+a) { display:contents }
+.invitation .updates-link { margin-top:14px; margin-right:28px }
+.next { display:flex; align-items:center; gap:18px; margin:var(--space) 0 12px }
+.next::after { content:''; flex:1; border-bottom:var(--rule) }
+.next a { order:2 }
+.following { display:grid; grid-template-columns:140px 1fr; gap:var(--space); align-items:center; padding-block:22px }
+.following+.following { border-top:var(--rule) }
+.following:last-child { padding-bottom:0 }
+.following img { max-height:138px }
+.following .copy { display:grid; grid-template-columns:1fr auto; align-items:center; column-gap:30px }
+.following .copy > :not(a) { grid-column:1 }
+.following .copy p { max-width:75ch }
+.following .copy .updates-link { grid-area:1 / 2 / 4; margin:0 }
+.following .when { margin-bottom:5px }
+
+/* Б — the date column stays visible even on a narrow phone. */
+.design2 .container-larexa { display:grid; grid-template-columns:26% 1fr; gap:4% }
+.agenda-head h2 { max-width:10ch }
+.agenda-head a { margin-top:18px }
+.agenda article { display:grid; grid-template-columns:116px 1fr 19%; gap:clamp(18px,2vw,34px); align-items:center }
+.agenda article+article { border-top:var(--rule); margin-top:26px; padding-top:26px }
+.agenda .print { justify-self:end }
+.agenda img { max-height:162px }
+.agenda .kind { display:block; margin-bottom:4px }
+.date { color:var(--color-primary-text); display:grid; text-align:center; justify-items:center; font:500 15px/1.5 var(--font-base) }
+.date b { font:600 clamp(44px,4.1vw,62px)/1.12 var(--font-numeric) }
+.date strong { font:600 19px/1.35 var(--font-numeric); margin-top:8px }
+.design2.n1 .agenda img { max-height:260px }
+.design2.n1 .agenda article { grid-template-columns:116px 1fr 25% }
+
+/* В — full posters with captions, without a carousel. */
+.wall-head { text-align:center; margin-bottom:var(--space) }
+.wall { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space) }
+.wall article { display:flex; flex-direction:column }
+.wall .print { height:clamp(275px,28vw,405px); width:100% }
+.wall img { max-height:100% }
+.wall .copy { margin-top:24px; display:flex; flex-direction:column; flex:1; align-items:start }
+.wall .copy p { margin-bottom:8px }
+.wall .copy .updates-link { margin-top:auto; padding-top:10px }
+.n2 .wall { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:880px; margin:auto; gap:clamp(28px,5vw,74px) }
+.n2 .wall .print { height:clamp(340px,36vw,460px) }
+.n1 .wall { display:block; max-width:925px; margin:auto }
+.n1 .wall article { display:grid; grid-template-columns:1fr 38%; gap:6%; align-items:center }
+.n1 .wall .print { grid-column:2; grid-row:1; height:auto }
+.n1 .wall .copy { margin:0 }
+.wall-end { margin-top:var(--space); border-top:var(--rule); text-align:center; padding-top:18px }
+
+@media(max-width:1099px) {
+  .design2 .container-larexa { display:block }
+  .agenda-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:26px }
+  .agenda-head h2 { max-width:none }
+  .agenda-head a { margin:0 }
+  .agenda article,.design2.n1 .agenda article { grid-template-columns:105px 1fr 22% }
+  .following { grid-template-columns:115px 1fr }
+}
+@media(min-width:700px) and (max-width:959px) {
+  .n3 .wall { display:flex; flex-direction:column }
+  .n3 .wall article { display:grid; grid-template-columns:36% 1fr; align-items:center; gap:6% }
+  .n3 .wall .print { height:auto; max-height:310px }
+  .n3 .wall img { max-height:310px }
+  .n3 .wall .copy { margin:0 }
+  .following .copy { display:block }
+}
+@media(max-width:699px) {
+  .lead,.following .copy,.n1 .wall article { display:flex; flex-direction:column; gap:0 }
+  .lead .print { margin-top:20px }
+  .lead .print img { max-height:430px }
+  .lead .when { margin-top:20px }
+  .invitation .updates-link { margin-right:16px }
+  .next { gap:10px; margin:30px 0 0; justify-content:space-between }
+  .next::after { display:none }
+  .next a,.agenda-head a { flex:none }
+  .following { display:block; padding-block:24px; border-top:var(--rule); margin-top:10px }
+  .following .print { float:right; width:25%; margin:0 0 12px 15px }
+  .following .copy { display:block }
+  .following .copy .updates-link { margin-top:6px }
+  .following::after { content:''; display:block; clear:both }
+  .agenda-head { flex-wrap:wrap; margin-bottom:17px }
+  .agenda article,.design2.n1 .agenda article { grid-template-columns:84px 1fr; align-items:start; gap:12px 16px }
+  .agenda .print { grid-area:2 / 1; width:100%; align-self:start }
+  .agenda .entry { grid-column:2; grid-row:1 / 4 }
+  .agenda .date { grid-area:1 / 1 }
+  .agenda .print img { max-height:130px }
+  .date span { max-width:8ch }
+  .wall,.n2 .wall { display:block }
+  .wall .print,.n2 .wall .print { height:auto }
+  .wall .print img { max-height:420px }
+  .wall .copy,.n1 .wall .copy { margin-top:18px; width:100% }
+  .wall article+article { border-top:var(--rule); margin-top:24px; padding-top:32px }
+}
+@media(max-width:385px) {
+  .agenda article,.design2.n1 .agenda article { grid-template-columns:76px 1fr; gap:10px 12px }
+  .agenda-head { display:block }
+  .agenda-head a { margin-top:6px }
+}

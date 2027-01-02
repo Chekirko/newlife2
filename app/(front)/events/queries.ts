@@ -15,6 +15,20 @@ const CURRENT = `select(
   dateTime(coalesce(activeUntil, startDate)) >= dateTime($now)
 )`
 
+const HOME_EVENT = `_type == "event" && defined(startDate) && defined(slug.current) && defined(title) && ${CURRENT}`
+
+/** The notice can refer to a later event, outside the first three posters. */
+export const EVENTS_QUERY = defineQuery(`{
+  "upcoming": *[${HOME_EVENT}] | order(dateTime(startDate) asc, _id asc)[0...3] {
+    _id, title, "slug": slug.current, startDate,
+    "image": select(defined(image.asset->url) => image),
+    "imageDimensions": image.asset->metadata.dimensions
+  },
+  "important": *[${HOME_EVENT} && isImportant == true] | order(dateTime(startDate) asc, _id asc)[0] {
+    title, "slug": slug.current, startDate
+  }
+}`)
+
 /** Pin the next dated item before slicing. Older notices can remain active past their start. */
 export const EVENTS_PAGINATED_QUERY = defineQuery(`
   *[_type == "event" && defined(startDate)] {

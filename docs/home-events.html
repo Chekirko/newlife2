@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Найближчі події · Порівняння на головній</title>
+  <link rel="stylesheet" href="home-events/controls.css">
+</head>
+<body>
+  <a class="skip" id="skip-content" href="#stage">До порівняння</a>
+  <header>
+    <div class="row">
+      <div class="title">
+        <h1>Найближчі події</h1>
+        <span>Макет · архівні записи 2026 року</span>
+      </div>
+      <nav class="choices" aria-label="Оформлення" id="views">
+        <button>Як зараз</button>
+        <button>А · Запрошення</button>
+        <button>Б · Календар</button>
+        <button>В · Афіші</button>
+      </nav>
+      <button id="pair" aria-pressed="false" title="Порівняти з чинним блоком на однаковій ширині">
+        <svg aria-hidden="true" width="17" height="16" viewBox="0 0 17 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="2" width="6" height="12" rx="1"/><rect x="10" y="2" width="6" height="12" rx="1"/></svg>
+        Поруч із чинним
+      </button>
+    </div>
+    <div class="row settings">
+      <div id="counts" class="choices" role="group" aria-label="Кількість подій">
+        <button>1 подія</button><button>2 події</button><button>3 події</button>
+      </div>
+      <select id="width" aria-label="Ширина сторінки в пікселях">
+        <option value="0">За вікном</option>
+        <option value="320">Телефон · 320</option>
+        <option value="390">Телефон · 390</option>
+        <option value="820">Планшет ↕ · 820</option>
+        <option value="1180">Планшет ↔ · 1180</option>
+        <option value="1366">Комп’ютер · 1366</option>
+        <option value="1920">Комп’ютер · 1920</option>
+      </select>
+      <button id="zoom" title="Перемкнути між вміщенням у вікно й натуральним масштабом">100 %</button>
+      <button id="jump">До подій ↓</button>
+      <button id="pause" hidden>Пауза</button>
+      <output aria-live="polite" id="metric"></output>
+    </div>
+  </header>
+  <main id="stage" tabindex="-1" aria-label="Фрагмент головної сторінки"></main>
+  <footer>Демонстрація на архівних матеріалах церкви. У записі «День батька» зазначено 22 червня, на афіші — 21 червня. Посилання ведуть на сайт. Натисніть афішу в ескізі, щоб збільшити її.</footer>
+  <dialog aria-label="Перегляд афіші">
+    <button id="close" aria-label="Закрити афішу">×</button>
+    <img alt="">
+  </dialog>
+  <script type="application/json" id="archive">[
+  {
+    "title": "День батька, 2026",
+    "slug": "den-batka-2026",
+    "date": "22 червня 2026, 11:00",
+    "iso": "2026-06-22T08:00:00.000Z",
+    "tag": "Свято",
+    "description": "",
+    "image": "home-events/poster0.webp",
+    "thumb": "home-events/crop0.webp"
+  },
+  {
+    "title": "Обід для родин загиблих Захисників",
+    "slug": "obid-dlya-rodin-zagiblikh-zakhisnikiv",
+    "date": "1 жовтня 2026, 16:00",
+    "iso": "2026-10-01T13:00:00.000Z",
+    "tag": "Подія",
+    "description": "",
+    "image": "home-events/poster1.webp",
+    "thumb": "home-events/crop1.webp"
+  },
+  {
+    "title": "Запрошуємо на святкове служіння до Дня подяки!",
+    "slug": "zaproshuyemo-na-svyatkove-sluzhinnya-do-dnya-podyaki",
+    "date": "11 жовтня 2026, 11:00",
+    "iso": "2026-10-11T08:00:00.000Z",
+    "tag": "Свято",
+    "description": "11 жовтня об 11:00 матимемо Свято подяки.\nБожа милість оновлюється щоранку і цей день - чудовий привід зупинитися, замислитися та сказати Господу щире «дякую» за кожну мить, за хліб на столі та за спокій у серці.",
+    "image": "home-events/poster2.webp",
+    "thumb": "home-events/crop2.webp"
+  }
+]</script>
+  <template id="hero"><section class="relative flex min-h-[500px] items-center overflow-hidden bg-gray-800 py-12 lg:min-h-[750px]"><picture><source media="(max-width: 767px)" sizes="(max-width: 400px) 400px, 100vw" srcset="home-events/scene0.webp"/><img alt="" loading="eager" fetchPriority="high" decoding="async" class="object-cover" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0" sizes="(min-width: 1334px) 100vw, (min-width: 1024px) 1334px, 1024px" srcset="home-events/scene1.webp" /></picture><div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/60 to-black/40"></div><div class="container-larexa relative text-center"><div class="mx-auto max-w-3xl [overflow-wrap:anywhere]"><p class="section-label section-label-center text-white">Ласкаво просимо до церкви «Нове Життя»</p><h1 class="page-title mb-4 text-white">Знайди надію, знайди дім</h1><p class="section-intro mx-auto mb-6 max-w-xl text-white">Місце, де ти можеш зустріти Бога, знайти друзів і стати частиною великої родини.</p><div class="flex flex-wrap items-center justify-center gap-4"><a target="_blank" rel="noopener" href="https://newlife2.vercel.app/contact#map" class="btn btn-grad max-w-full whitespace-normal">Як нас знайти</a><a target="_blank" rel="noopener" href="https://newlife2.vercel.app/about" class="btn btn-outline-white max-w-full whitespace-normal">Дізнатися більше</a></div></div></div></section></template>
+  <template id="vision"><section id="who-we-are" class="our-vision scroll-mt-[140px] lg:scroll-mt-[180px]" aria-label="Хто ми"><div class="vision-layout"><div class="vision-lead"><span class="section-label">Хто ми</span><h2 class="section-title mb-0">Люди, які знаходять <em>Щастя</em> і дарують Його іншим</h2><p class="section-intro">Церква «Нове Життя» — це спільнота людей, які вірять у силу Божої любові та прагнуть ділитися нею з кожним.</p></div><div class="vision-photos"><picture><source media="(max-width: 699px)" sizes="(max-width: 699px) 95vw, (min-width: 1200px) 570px, 46vw" srcset="home-events/scene2.webp"/><img alt="Фасад церкви «Нове Життя»" loading="lazy" decoding="async" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0" sizes="(max-width: 699px) 95vw, (min-width: 1200px) 570px, 46vw" srcset="home-events/scene3.webp" /></picture><picture><source media="(max-width: 699px)" sizes="(max-width: 699px) 49vw, (min-width: 1200px) 280px, 23vw" srcset="home-events/scene4.webp"/><img alt="Фасад церкви «Нове Життя»" loading="lazy" decoding="async" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0" sizes="(max-width: 699px) 49vw, (min-width: 1200px) 280px, 23vw" srcset="home-events/scene5.webp" /></picture></div><div class="vision-end"><div class="vision-mission"><span>Наша місія —</span><p>Допомагати кожній людині пізнати Бога як джерело істинного Щастя, відновлювати сім&#x27;ї та служити громаді через практичну любов, змінюючи атмосферу в Україні.</p></div><a target="_blank" rel="noopener" href="https://newlife2.vercel.app/about"><span>Дізнатися більше про нас</span><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a></div></div></section></template>
+  <template id="old1"><section class="py-16 lg:py-24 bg-gray-100"><div class="container-larexa"><div class="max-w-3xl mx-auto text-center mb-12"><span class="section-label section-label-center">Не пропустіть</span><h2 class="section-title mb-4">Найближчі події</h2><p class="section-intro mb-0">Анонси подій та заходів нашої церкви</p></div><div class="bg-white rounded-2xl shadow-lg overflow-hidden"><div class="grid md:grid-cols-2 gap-0"><div class="relative aspect-[3/2]"><img alt="Запрошуємо на святкове служіння до Дня подяки!" loading="eager" decoding="async" data-nimg="fill" class="object-cover" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0" sizes="(max-width: 768px) 100vw, 50vw" src="home-events/crop2.webp"/><span class="absolute top-4 left-4 bg-grad-readable text-white px-4 py-2 rounded-full text-sm font-medium">Свято</span></div><div class="p-8 lg:p-12 flex flex-col justify-center"><span class="text-primary-text font-medium mb-2">11 жовтня 2026, 11:00</span><h3 class="feature-title mb-4">Запрошуємо на святкове служіння до Дня подяки!</h3><p class="text-gray-600 mb-6 text-lg">11 жовтня об 11:00 матимемо Свято подяки.
+Божа милість оновлюється щоранку і цей день - чудовий привід зупинитися, замислитися та сказати Господу щире «дякую» за кожну мить, за хліб на столі та за спокій у серці.</p><a class="inline-flex items-center justify-center px-6 py-3 bg-grad-readable text-white font-medium rounded-lg transition-[background-position] duration-300 w-fit" target="_blank" rel="noopener" href="https://newlife2.vercel.app/events/zaproshuyemo-na-svyatkove-sluzhinnya-do-dnya-podyaki">Детальніше<svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a></div></div></div></div></section></template>
+  <template id="old2"><section class="py-16 lg:py-24 bg-gray-100"><div class="container-larexa"><div class="max-w-3xl mx-auto text-center mb-12"><span class="section-label section-label-center">Не пропустіть</span><h2 class="section-title mb-4">Найближчі події</h2><p class="section-intro mb-0">Анонси подій та заходів нашої церкви</p></div><div class="relative"><div class="overflow-hidden"><div class="flex transition-transform duration-500 ease-out" style="transform:translateX(-0%)"><div class="w-full md:w-1/2 flex-shrink-0 px-3 lg:px-4"><div class="bg-white rounded-xl shadow-md overflow-hidden h-full hover:shadow-xl transition-shadow"><div class="relative aspect-[3/2]"><img alt="Обід для родин загиблих Захисників" loading="eager" decoding="async" data-nimg="fill" class="object-cover" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0" sizes="(max-width: 768px) 100vw, 50vw" src="home-events/crop1.webp"/><span class="absolute top-4 left-4 bg-grad-readable text-white px-3 py-1 rounded-full text-sm font-medium">Подія</span></div><div class="p-5 lg:p-6"><span class="text-primary-text text-sm font-medium mb-2 block">1 жовтня 2026, 16:00</span><h3 class="card-title mb-3">Обід для родин загиблих Захисників</h3><p class="text-gray-600 text-sm mb-4 line-clamp-2"></p><a class="inline-flex items-center text-primary-text font-medium text-sm hover:underline" target="_blank" rel="noopener" href="https://newlife2.vercel.app/events/obid-dlya-rodin-zagiblikh-zakhisnikiv">Детальніше<svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a></div></div></div><div class="w-full md:w-1/2 flex-shrink-0 px-3 lg:px-4"><div class="bg-white rounded-xl shadow-md overflow-hidden h-full hover:shadow-xl transition-shadow"><div class="relative aspect-[3/2]"><img alt="Запрошуємо на святкове служіння до Дня подяки!" loading="eager" decoding="async" data-nimg="fill" class="object-cover" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0" sizes="(max-width: 768px) 100vw, 50vw" src="home-events/crop2.webp"/><span class="absolute top-4 left-4 bg-grad-readable text-white px-3 py-1 rounded-full text-sm font-medium">Свято</span></div><div class="p-5 lg:p-6"><span class="text-primary-text text-sm font-medium mb-2 block">11 жовтня 2026, 11:00</span><h3 class="card-title mb-3">Запрошуємо на святкове служіння до Дня подяки!</h3><p class="text-gray-600 text-sm mb-4 line-clamp-2">11 жовтня об 11:00 матимемо Свято подяки.
+Божа милість оновлюється щоранку і цей день - чудовий привід зупинитися, замислитися та сказати Господу щире «дякую» за кожну мить, за хліб на столі та за спокій у серці.</p><a class="inline-flex items-center text-primary-text font-medium text-sm hover:underline" target="_blank" rel="noopener" href="https://newlife2.vercel.app/events/zaproshuyemo-na-svyatkove-sluzhinnya-do-dnya-podyaki">Детальніше<svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a></div></div></div></div></div></div></div></section></template>
+  <template id="old3"><section class="py-16 lg:py-24 bg-gray-100"><div class="container-larexa"><div class="max-w-3xl mx-auto text-center mb-12"><span class="section-label section-label-center">Не пропустіть</span><h2 class="section-title mb-4">Найближчі події</h2><p class="section-intro mb-0">Анонси подій та заходів нашої церкви</p></div><div class="relative"><button class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 lg:-translate-x-6 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors" aria-label="Попередній"><svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button><div class="overflow-hidden"><div class="flex transition-transform duration-500 ease-out" style="transform:translateX(-0%)"><div class="w-full md:w-1/2 flex-shrink-0 px-3 lg:px-4"><div class="bg-white rounded-xl shadow-md overflow-hidden h-full hover:shadow-xl transition-shadow"><div class="relative aspect-[3/2]"><img alt="День батька, 2026" loading="eager" decoding="async" data-nimg="fill" class="object-cover" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0" sizes="(max-width: 768px) 100vw, 50vw" src="home-events/crop0.webp"/><span class="absolute top-4 left-4 bg-grad-readable text-white px-3 py-1 rounded-full text-sm font-medium">Свято</span></div><div class="p-5 lg:p-6"><span class="text-primary-text text-sm font-medium mb-2 block">22 червня 2026, 11:00</span><h3 class="card-title mb-3">День батька, 2026</h3><p class="text-gray-600 text-sm mb-4 line-clamp-2"></p><a class="inline-flex items-center text-primary-text font-medium text-sm hover:underline" target="_blank" rel="noopener" href="https://newlife2.vercel.app/events/den-batka-2026">Детальніше<svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a></div></div></div><div class="w-full md:w-1/2 flex-shrink-0 px-3 lg:px-4"><div class="bg-white rounded-xl shadow-md overflow-hidden h-full hover:shadow-xl transition-shadow"><div class="relative aspect-[3/2]"><img alt="Обід для родин загиблих Захисників" loading="eager" decoding="async" data-nimg="fill" class="object-cover" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0" sizes="(max-width: 768px) 100vw, 50vw" src="home-events/crop1.webp"/><span class="absolute top-4 left-4 bg-grad-readable text-white px-3 py-1 rounded-full text-sm font-medium">Подія</span></div><div class="p-5 lg:p-6"><span class="text-primary-text text-sm font-medium mb-2 block">1 жовтня 2026, 16:00</span><h3 class="card-title mb-3">Обід для родин загиблих Захисників</h3><p class="text-gray-600 text-sm mb-4 line-clamp-2"></p><a class="inline-flex items-center text-primary-text font-medium text-sm hover:underline" target="_blank" rel="noopener" href="https://newlife2.vercel.app/events/obid-dlya-rodin-zagiblikh-zakhisnikiv">Детальніше<svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a></div></div></div><div class="w-full md:w-1/2 flex-shrink-0 px-3 lg:px-4"><div class="bg-white rounded-xl shadow-md overflow-hidden h-full hover:shadow-xl transition-shadow"><div class="relative aspect-[3/2]"><img alt="Запрошуємо на святкове служіння до Дня подяки!" loading="eager" decoding="async" data-nimg="fill" class="object-cover" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0" sizes="(max-width: 768px) 100vw, 50vw" src="home-events/crop2.webp"/><span class="absolute top-4 left-4 bg-grad-readable text-white px-3 py-1 rounded-full text-sm font-medium">Свято</span></div><div class="p-5 lg:p-6"><span class="text-primary-text text-sm font-medium mb-2 block">11 жовтня 2026, 11:00</span><h3 class="card-title mb-3">Запрошуємо на святкове служіння до Дня подяки!</h3><p class="text-gray-600 text-sm mb-4 line-clamp-2">11 жовтня об 11:00 матимемо Свято подяки.
+Божа милість оновлюється щоранку і цей день - чудовий привід зупинитися, замислитися та сказати Господу щире «дякую» за кожну мить, за хліб на столі та за спокій у серці.</p><a class="inline-flex items-center text-primary-text font-medium text-sm hover:underline" target="_blank" rel="noopener" href="https://newlife2.vercel.app/events/zaproshuyemo-na-svyatkove-sluzhinnya-do-dnya-podyaki">Детальніше<svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a></div></div></div></div></div><button class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 lg:translate-x-6 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors" aria-label="Наступний"><svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button></div><div class="flex justify-center gap-2 mt-8"><button class="w-3 h-3 rounded-full transition-colors bg-primary" aria-label="Перейти до слайду 1"></button><button class="w-3 h-3 rounded-full transition-colors bg-gray-300 hover:bg-gray-400" aria-label="Перейти до слайду 2"></button></div></div></section></template>
+  <script src="home-events/preview.js"></script>
+</body>
+</html>
